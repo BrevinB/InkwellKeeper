@@ -167,7 +167,7 @@
       "name": "EPCOT Festival of the Arts",
       "setCode": "EFA",
       "setNumber": "EFA",
-      "releaseDate": "2025-01-17",
+      "releaseDate": "2026-01-16",
       "cardCount": 3,
       "description": "Exclusive cards from the EPCOT International Festival of the Arts",
       "isReleased": true
@@ -271,6 +271,46 @@
       "cardCount": 37,
       "description": "Co-op Illumineer's Quest box: battle the Vine to save the Hundred Acre Wood's hunny in The Great Hunny Rescue. Not legal in sanctioned formats.",
       "isReleased": true
+    },
+    {
+      "id": "promo_set_rph",
+      "name": "Promo Set RPH",
+      "setCode": "RPH",
+      "setNumber": "RPH",
+      "releaseDate": "2026-10-16",
+      "cardCount": 7,
+      "description": "Promo cards from the Hyperia City launch, printed n/RPH on the cards.",
+      "isReleased": true
+    },
+    {
+      "id": "into_the_inkdark",
+      "name": "Into the Inkdark",
+      "setCode": "ITD",
+      "setNumber": "15",
+      "releaseDate": "2027-02-12",
+      "cardCount": 0,
+      "description": "Set 15 of Disney Lorcana, releasing February 12, 2027. Card reveals begin in January.",
+      "isReleased": false
+    },
+    {
+      "id": "cosmic_quest",
+      "name": "Cosmic Quest",
+      "setCode": "CQ",
+      "setNumber": "16",
+      "releaseDate": null,
+      "cardCount": 0,
+      "description": "Set 16 of Disney Lorcana, coming in 2027. Release date not yet announced.",
+      "isReleased": false
+    },
+    {
+      "id": "epcot_festival_of_the_arts_2027",
+      "name": "EPCOT Festival of the Arts 2027",
+      "setCode": "EFA27",
+      "setNumber": null,
+      "releaseDate": "2027-01-15",
+      "cardCount": 0,
+      "description": "Exclusive cards from the 2027 EPCOT International Festival of the Arts (Jan 15 – Mar 1, 2027): the Festival Collection, Collection Quest and Scavenger Hunt promos. Placeholder until card databases list them.",
+      "isReleased": false
     }
   ]
 }

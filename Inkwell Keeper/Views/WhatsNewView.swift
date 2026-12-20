@@ -153,10 +153,12 @@ struct ChangelogEntry {
 private let changelogEntries: [ChangelogEntry] = [
     ChangelogEntry(
         version: "3.6.1",
-        date: "November 2026",
+        date: "December 2026",
         features: [
             "One-tap price alerts: tap −10% next to any card's price to hear when it gets cheaper, no setup needed",
-            "New promo cards from Promo Set PD1"
+            "New promo cards from Promo Set PD1",
+            "Promo Set RPH: the 7 Hyperia City launch promos",
+            "Into the Inkdark, Cosmic Quest, and EPCOT Festival of the Arts 2027 now appear in Sets as Coming Soon"
         ],
         improvements: [
             "The \"Want to know when it gets cheaper?\" offer now shows up less often, and only for cards worth watching"

@@ -19,7 +19,7 @@ struct LorcanaSet: Identifiable, Codable {
     let isReleased: Bool
     
     var releaseDateFormatted: String {
-        guard let releaseDate = releaseDate else { return "Unknown" }
+        guard let releaseDate = releaseDate else { return "TBA" }
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         guard let date = formatter.date(from: releaseDate) else { return releaseDate }
@@ -31,7 +31,12 @@ struct LorcanaSet: Identifiable, Codable {
 
     /// Whether this set hasn't reached its release day yet (see `ReleaseSchedule`).
     func isUpcoming(asOf now: Date = .now) -> Bool {
-        ReleaseSchedule.isUpcoming(releaseDate: releaseDate, asOf: now)
+        ReleaseSchedule.isUpcoming(releaseDate: releaseDate, isReleased: isReleased, asOf: now)
+    }
+
+    /// Announced but not yet dated (e.g. "Q2 2027"), so the UI says "Coming Soon" instead of a date.
+    var hasAnnouncedDate: Bool {
+        ReleaseSchedule.releaseDay(from: releaseDate) != nil
     }
 }
 
@@ -142,6 +147,9 @@ class SetsDataManager {
             "illumineers_quest_deep_trouble": "illumineers_quest_deep_trouble.json",
             "illumineers_quest_palace_heist": "illumineers_quest_palace_heist.json",
             "illumineers_quest_the_great_hunny_rescue": "illumineers_quest_the_great_hunny_rescue.json",
+            "promo_set_rph": "promo_set_rph.json",
+            "into_the_inkdark": "into_the_inkdark.json",
+            "cosmic_quest": "cosmic_quest.json",
             "attack_of_the_vine": "attack_of_the_vine.json"
         ]
 

@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -92,6 +93,24 @@ private fun SetProgressCard(set: LorcanaSet, onTap: () -> Unit) {
     val app = LocalApp.current
     val shape = RoundedCornerShape(12.dp)
     val base = Modifier.fillMaxWidth().clip(shape).background(LorcanaDark.copy(alpha = 0.8f)).border(1.dp, LorcanaGold.copy(alpha = 0.3f), shape).clickable(onClick = onTap).padding(16.dp)
+    // Announced set with nothing revealed yet: nothing to browse, so the tile isn't tappable.
+    if (set.isUpcoming() && SetsDataManager.getCardsForSet(set.name).isEmpty()) {
+        Row(
+            Modifier.fillMaxWidth().clip(shape).background(LorcanaDark.copy(alpha = 0.8f)).border(1.dp, LorcanaGold.copy(alpha = 0.3f), shape).padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(set.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White, maxLines = 2)
+                UpcomingBadge(set)
+                Text("Card reveals haven't started yet", style = MaterialTheme.typography.bodyMedium, color = Color.Gray)
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(Icons.Filled.AutoAwesome, null, tint = LorcanaGold)
+                Text("Coming Soon", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
+            }
+        }
+        return
+    }
     if (SpoilerSettings.isHidden(set.name)) {
         Row(base, verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -137,7 +156,7 @@ fun ProgressBar(fraction: Double, height: Int) {
 @Composable
 fun UpcomingBadge(set: LorcanaSet) {
     Text(
-        "Releases ${set.releaseDateFormatted}",
+        if (set.hasAnnouncedDate) "Releases ${set.releaseDateFormatted}" else "Coming Soon",
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.Bold,
         color = Color.Black,

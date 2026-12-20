@@ -131,7 +131,9 @@ struct SetProgressCard: View {
     }
     
     var body: some View {
-        if SpoilerSettings.shared.isHidden(setName: set.name) {
+        if set.isUpcoming() && dataManager.getLocalCardCount(for: set.name) == 0 {
+            ComingSoonSetCard(set: set)
+        } else if SpoilerSettings.shared.isHidden(setName: set.name) {
             HiddenUpcomingSetCard(
                 set: set,
                 revealedCardCount: dataManager.getLocalCardCount(for: set.name),

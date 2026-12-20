@@ -344,6 +344,9 @@ class PricingService {
         "Illumineer's Quest: Deep Trouble": "Q1",
         "Illumineer's Quest: Palace Heist": "Q2",
         "Illumineer's Quest: The Great Hunny Rescue": "Q3",
+        "Promo Set RPH": "RPH",
+        "Into the Inkdark": "ITD",
+        "Cosmic Quest": "CQ",
         "Attack of the Vine!": "AOV"
     ]
 

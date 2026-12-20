@@ -38,15 +38,18 @@ final class SpoilerSettings {
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let releaseDateForSet: @MainActor (String) -> String?
+    @ObservationIgnored private let isReleasedForSet: @MainActor (String) -> Bool
     @ObservationIgnored private let now: () -> Date
 
     init(
         defaults: UserDefaults = .standard,
         releaseDateForSet: @escaping @MainActor (String) -> String? = { SetsDataManager.shared.getSet(byName: $0)?.releaseDate },
+        isReleasedForSet: @escaping @MainActor (String) -> Bool = { SetsDataManager.shared.getSet(byName: $0)?.isReleased ?? true },
         now: @escaping () -> Date = { .now }
     ) {
         self.defaults = defaults
         self.releaseDateForSet = releaseDateForSet
+        self.isReleasedForSet = isReleasedForSet
         self.now = now
         showAllSpoilers = defaults.bool(forKey: Self.showAllKey)
         revealedSetNames = Set(defaults.stringArray(forKey: Self.revealedSetsKey) ?? [])
@@ -55,7 +58,11 @@ final class SpoilerSettings {
     /// Whether the set's cards should be covered right now.
     func isHidden(setName: String) -> Bool {
         guard !showAllSpoilers, !revealedSetNames.contains(setName) else { return false }
-        return ReleaseSchedule.isUpcoming(releaseDate: releaseDateForSet(setName), asOf: now())
+        return ReleaseSchedule.isUpcoming(
+            releaseDate: releaseDateForSet(setName),
+            isReleased: isReleasedForSet(setName),
+            asOf: now()
+        )
     }
 
     /// Whether this card should be covered right now.

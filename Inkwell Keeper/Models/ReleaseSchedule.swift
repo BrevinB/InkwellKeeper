@@ -23,10 +23,17 @@ enum ReleaseSchedule {
         return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
     }
 
-    /// True until local midnight on the release day. Sets with no or malformed dates are treated
-    /// as released, so bad data can never hide cards indefinitely.
-    static func isUpcoming(releaseDate: String?, asOf now: Date = .now, calendar: Calendar = .current) -> Bool {
-        guard let day = releaseDay(from: releaseDate, calendar: calendar) else { return false }
+    /// True until local midnight on the release day. A set with no (or a malformed) date is
+    /// upcoming only when sets.json explicitly marks it `isReleased: false` — an announced set
+    /// whose date isn't known yet. Otherwise it's treated as released, so bad data can never hide
+    /// cards indefinitely.
+    static func isUpcoming(
+        releaseDate: String?,
+        isReleased: Bool = true,
+        asOf now: Date = .now,
+        calendar: Calendar = .current
+    ) -> Bool {
+        guard let day = releaseDay(from: releaseDate, calendar: calendar) else { return !isReleased }
         return calendar.startOfDay(for: now) < day
     }
 }

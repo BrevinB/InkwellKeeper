@@ -209,6 +209,7 @@
 		54AEA11F0E75B7E64BF5949D /* BinderSettingsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21D780BDD3B53A5516E6038D /* BinderSettingsSection.swift */; };
 		54DAC9CF5EABFB7103BA4B9C /* official_card_ids.json in Resources */ = {isa = PBXBuildFile; fileRef = 1E5ECE8969A316AA84595FF5 /* official_card_ids.json */; };
 		55FE490FE69F84CE01890D03 /* DeckIdeasNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8768D4EDD8718201F02F42BD /* DeckIdeasNotice.swift */; };
+		57885367B8D817C5BB970985 /* cosmic_quest.json in Resources */ = {isa = PBXBuildFile; fileRef = A74236A045F759AF476AA464 /* cosmic_quest.json */; };
 		57A567CF4FC81C18F7678966 /* WoodGrain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 023D902E0E918D092C180DA2 /* WoodGrain.swift */; };
 		580E18BC7770CE2BE256814F /* BookcasePost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BD9D310C1A40CAC78E1DC67 /* BookcasePost.swift */; };
 		58C148240A2A936AEB6A85E2 /* PaywallContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29EEBA866EF31E4C1D9C09CA /* PaywallContext.swift */; };
@@ -282,6 +283,7 @@
 		8A69357405FC051BA2F9452D /* TradeScannerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CF733AA1540C942E1C3D751 /* TradeScannerSheet.swift */; };
 		8B270E396F2B21AA2F2EB414 /* StorageLocationFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DE0AB0F1A7D355455BC9557 /* StorageLocationFormatter.swift */; };
 		8CE1C65FF9564D169D7B7C99 /* AIDeckFeedbackReason.swift in Sources */ = {isa = PBXBuildFile; fileRef = DCBEBA105D03828FFFF0BE0F /* AIDeckFeedbackReason.swift */; };
+		8D042A163DE9EAE8D15E736B /* ComingSoonSetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99DFFF168A7D627A5EE2BE88 /* ComingSoonSetCard.swift */; };
 		8D62B14BF16BF0257AC3C625 /* CoverFinishOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F25E4BF2AF99441442AC147 /* CoverFinishOverlay.swift */; };
 		8E06F51A1EDDE140CB5C8840 /* TradeCardThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B80051F5DCFBCE479E852D0 /* TradeCardThumbnail.swift */; };
 		8FFB5E5A73AFBE9B4EF1C7E0 /* attack_of_the_vine.json in Resources */ = {isa = PBXBuildFile; fileRef = D3F932B4B946EA58B9D03BB8 /* attack_of_the_vine.json */; };
@@ -302,9 +304,9 @@
 		9B7641EDC5D344AFBDD3905E /* promo_set_pd1.json in Resources */ = {isa = PBXBuildFile; fileRef = 15F50C364FAAE00764832474 /* promo_set_pd1.json */; };
 		9D38FE0F26B98A4B1AD7C1CD /* LorcanaSetRegistryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728546B082CD29A9A5C250A3 /* LorcanaSetRegistryTests.swift */; };
 		9EA4BF0F6249EF35BE0391A1 /* AIDeckRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0392E4448F0518C95EB613C3 /* AIDeckRulesTests.swift */; };
+		9EAC35F1FFB9B9FA3E7537B0 /* PriceAlertQuickCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */; };
 		9FC0B5D4B969D2DFCB19E23D /* PortfolioVariantSplitCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF8249006F1DFACFE5FCA8C /* PortfolioVariantSplitCard.swift */; };
 		A0431B1742F441816F949CB7 /* HorizontalBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D28C3EBD32D83D5AFFADFB /* HorizontalBand.swift */; };
-		9EAC35F1FFB9B9FA3E7537B0 /* PriceAlertQuickCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */; };
 		A107F06F96BBA4E1AF0DB402 /* StatsSummaryShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7604DCFB6FA45F47A3674BC6 /* StatsSummaryShareCardView.swift */; };
 		A1A1A1A1000000020000A002 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1000000010000A001 /* Analytics.swift */; };
 		A1B2C3D4E5F6789012345679 /* winterspell.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6789012345678 /* winterspell.json */; };
@@ -358,6 +360,7 @@
 		C51D41807CDF408640ACC94B /* BinderPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA45D4DC50150F804569F952 /* BinderPageView.swift */; };
 		C6781447D17F164334DB44BB /* ChartRange.swift in Sources */ = {isa = PBXBuildFile; fileRef = F673C68743D6A91C7FDE698D /* ChartRange.swift */; };
 		C76B10048CD297A7DD6F7B90 /* SwayEffect.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E18F445024FA61CB0285B5E /* SwayEffect.swift */; };
+		C7D1CF8BEB22F8A4CC2627A4 /* into_the_inkdark.json in Resources */ = {isa = PBXBuildFile; fileRef = 100349C87D20CB3B4BB9DD80 /* into_the_inkdark.json */; };
 		C7D86777CCE70BCA5548EF43 /* MoveCardsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA738027A8F3F3E567DF0D99 /* MoveCardsSheet.swift */; };
 		C81AD68ADA37B556BF3F1CA8 /* FocusPulse.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5EDEA13FC6F09389F4259CE /* FocusPulse.swift */; };
 		C8987A81980FA888DE2141E6 /* PriceAlertCardHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BBD5E4066A898953276A39A /* PriceAlertCardHeader.swift */; };
@@ -385,6 +388,7 @@
 		D89FE1FC962AF716556375BA /* PriceAlertNudgeButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAEFCC16C37AA1B23FBE8DB /* PriceAlertNudgeButton.swift */; };
 		D9787F10C8890B6FB1267BFF /* CloudKitSchemaDebugRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF9147572B7F30FE0481FBE1 /* CloudKitSchemaDebugRow.swift */; };
 		DA0D4853F617ADE268D9BE39 /* OpeningHandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FC7F1F0BC094A65F23D38F /* OpeningHandView.swift */; };
+		DA35404A908CBFABB4B3BAA6 /* promo_set_rph.json in Resources */ = {isa = PBXBuildFile; fileRef = 4557B84D060B1E51F3ADDFB6 /* promo_set_rph.json */; };
 		DA722FFA98E39DC1939C9229 /* hyperia_city.json in Resources */ = {isa = PBXBuildFile; fileRef = 27BF6FCD75E011DDA53BA414 /* hyperia_city.json */; };
 		DB9AEF30B4AB756A799C2BCF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5CC1718D5AC57A8E6B79F5 /* AppDelegate.swift */; };
 		DB9D68C7EA7E83651A2C958D /* BrassTag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7295B562D40AB2ECCE98D62E /* BrassTag.swift */; };
@@ -466,6 +470,7 @@
 		08F6B9426BDA39639602BA0D /* DeckBoxChooser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckBoxChooser.swift; sourceTree = "<group>"; };
 		0B86130667E61F45983F8125 /* PriceAlertEditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertEditorView.swift; sourceTree = "<group>"; };
 		0E384140541123A316B26E34 /* ShelfPlank.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShelfPlank.swift; sourceTree = "<group>"; };
+		100349C87D20CB3B4BB9DD80 /* into_the_inkdark.json */ = {isa = PBXFileReference; includeInIndex = 1; path = into_the_inkdark.json; sourceTree = "<group>"; };
 		10573FFE9E607B3E6207E90D /* HiddenUpcomingSetCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HiddenUpcomingSetCard.swift; sourceTree = "<group>"; };
 		1158DCDA83AF0ED4CEDFB711 /* PriceAlertService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertService.swift; sourceTree = "<group>"; };
 		135FBC706A55D010B0FBE771 /* UnsortedPileView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UnsortedPileView.swift; sourceTree = "<group>"; };
@@ -637,12 +642,13 @@
 		41F904F6589D32CF7AE1C322 /* ImportServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ImportServiceTests.swift; sourceTree = "<group>"; };
 		43F8356509903F4AFC2FCF9E /* DeckPullHeader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeckPullHeader.swift; sourceTree = "<group>"; };
 		4443B3280ED4450783544968 /* StatsCardContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsCardContainer.swift; sourceTree = "<group>"; };
+		449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertQuickCreator.swift; sourceTree = "<group>"; };
 		451422815F2CFF03E10ECAEF /* PriceTrendShareView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceTrendShareView.swift; sourceTree = "<group>"; };
+		4557B84D060B1E51F3ADDFB6 /* promo_set_rph.json */ = {isa = PBXFileReference; includeInIndex = 1; path = promo_set_rph.json; sourceTree = "<group>"; };
 		46BABCF1B06E3ED0BBF0F504 /* PulledContainerView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PulledContainerView.swift; sourceTree = "<group>"; };
 		4995AD4B6DACCC6DDBF4ACE3 /* PaywallContextTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallContextTests.swift; sourceTree = "<group>"; };
 		49C17FA3D6A4FC54BFE2CBC6 /* SetFilterModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetFilterModels.swift; sourceTree = "<group>"; };
 		4A41443E605FCC2741A01CCC /* TradeCalculatorViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TradeCalculatorViewModel.swift; sourceTree = "<group>"; };
-		449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertQuickCreator.swift; sourceTree = "<group>"; };
 		4CB5DB12319DF16FA575EF0F /* SetChecklistLayout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetChecklistLayout.swift; sourceTree = "<group>"; };
 		4EA4F5F34DB50248E43428D3 /* ShareActionBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareActionBar.swift; sourceTree = "<group>"; };
 		4F25E4BF2AF99441442AC147 /* CoverFinishOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoverFinishOverlay.swift; sourceTree = "<group>"; };
@@ -736,6 +742,7 @@
 		986264D1FC458204909C9BFB /* AppLinks.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLinks.swift; sourceTree = "<group>"; };
 		98C98BE20946FE8394E530FD /* CardFlexShareView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardFlexShareView.swift; sourceTree = "<group>"; };
 		98FCBE0384227CBB565C054C /* DemoCollectionSeeder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DemoCollectionSeeder.swift; sourceTree = "<group>"; };
+		99DFFF168A7D627A5EE2BE88 /* ComingSoonSetCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ComingSoonSetCard.swift; sourceTree = "<group>"; };
 		99E096AE0F5D784B418FBD1F /* CardHeap.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardHeap.swift; sourceTree = "<group>"; };
 		9A989EE883DF432B09213B85 /* ReleaseScheduleTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReleaseScheduleTests.swift; sourceTree = "<group>"; };
 		9AF59884E10538C70058F6CB /* RulesCardDetectionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RulesCardDetectionTests.swift; sourceTree = "<group>"; };
@@ -757,6 +764,7 @@
 		A4830599C05F8B109EEDFDFD /* Inkwell KeeperTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Inkwell KeeperTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		A58272E242BA935C138E0E7D /* ShelfSlot.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShelfSlot.swift; sourceTree = "<group>"; };
 		A6B3E8E02EFEA48E9F82E84C /* PriceAlertBellTip.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertBellTip.swift; sourceTree = "<group>"; };
+		A74236A045F759AF476AA464 /* cosmic_quest.json */ = {isa = PBXFileReference; includeInIndex = 1; path = cosmic_quest.json; sourceTree = "<group>"; };
 		A8B3E5CA101035662470791D /* ChartRangePicker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChartRangePicker.swift; sourceTree = "<group>"; };
 		A8C940D9F64033ECA834BE4F /* PriceAlertRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertRow.swift; sourceTree = "<group>"; };
 		AA1B2C3D4E5F678901234560 /* LoreCounterModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoreCounterModels.swift; sourceTree = "<group>"; };
@@ -838,6 +846,7 @@
 		DAEEB20B891FCF92541EDBA3 /* StorageCatalogAddTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StorageCatalogAddTests.swift; sourceTree = "<group>"; };
 		DBFF6B0A02D74D5DBDDBD4B1 /* TypeBreakdownCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypeBreakdownCard.swift; sourceTree = "<group>"; };
 		DC5483000A417BA10C98784A /* TradeSideTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TradeSideTests.swift; sourceTree = "<group>"; };
+		DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertQuickCreateModifier.swift; sourceTree = "<group>"; };
 		DCBEBA105D03828FFFF0BE0F /* AIDeckFeedbackReason.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AIDeckFeedbackReason.swift; sourceTree = "<group>"; };
 		DDD4E1C8DC055E3572B2F168 /* PriceAlertOfferModifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertOfferModifier.swift; sourceTree = "<group>"; };
 		E019A5353E22A19B7A111BDD /* TradeExchangeAnimation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TradeExchangeAnimation.swift; sourceTree = "<group>"; };
@@ -846,7 +855,6 @@
 		E20268B7F3EEDF63281E3448 /* ShelfItemView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShelfItemView.swift; sourceTree = "<group>"; };
 		E2F3A4B5C6D7E8F9A0B1C3D4 /* MultiScanReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiScanReviewView.swift; sourceTree = "<group>"; };
 		E3D863EE54A0C3633D9AB7DD /* ReleaseSchedule.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReleaseSchedule.swift; sourceTree = "<group>"; };
-		DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertQuickCreateModifier.swift; sourceTree = "<group>"; };
 		E466CCD5A0B0C6133D071FD1 /* TintedRenderLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TintedRenderLayer.swift; sourceTree = "<group>"; };
 		E5F2ECDE10559734146AEE5B /* ClosedBinderCover.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClosedBinderCover.swift; sourceTree = "<group>"; };
 		E624D8ABE9C6EC90741C35EC /* ShareMilestoneTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareMilestoneTests.swift; sourceTree = "<group>"; };
@@ -956,6 +964,7 @@
 				A6B3E8E02EFEA48E9F82E84C /* PriceAlertBellTip.swift */,
 				BD1CC9F89D64754BB8908561 /* PriceAlertOfferBanner.swift */,
 				DDD4E1C8DC055E3572B2F168 /* PriceAlertOfferModifier.swift */,
+				DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */,
 			);
 			name = PriceAlerts;
 			path = PriceAlerts;
@@ -964,7 +973,6 @@
 		145AE2F6AB31554EB10AB3DE /* Bookshelf */ = {
 			isa = PBXGroup;
 			children = (
-				DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */,
 				8FD92AE6BEFA0C7519790777 /* BookshelfView.swift */,
 				AB024A4D84321D129BBCAAFB /* BookshelfOpenContainer.swift */,
 			);
@@ -1033,6 +1041,9 @@
 				AEE454D47D979AE97AD4FB95 /* illumineers_quest_deep_trouble.json */,
 				40D352A3B1A0C1FB93C31CAC /* illumineers_quest_palace_heist.json */,
 				56C426043D76001059A10D97 /* illumineers_quest_the_great_hunny_rescue.json */,
+				4557B84D060B1E51F3ADDFB6 /* promo_set_rph.json */,
+				100349C87D20CB3B4BB9DD80 /* into_the_inkdark.json */,
+				A74236A045F759AF476AA464 /* cosmic_quest.json */,
 			);
 			path = Data;
 			sourceTree = "<group>";
@@ -1280,6 +1291,7 @@
 				00C284F2EE4BF50188CB7BAA /* ChartStoryline.swift */,
 				6EB621C704905D21573660FB /* FoilShader.metal */,
 				F488A42AE37F1803A29194F9 /* TiltingCardFace.swift */,
+				99DFFF168A7D627A5EE2BE88 /* ComingSoonSetCard.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -1309,6 +1321,7 @@
 				D60059B13A3EF85CEC2F15E4 /* InstallIdentifier.swift */,
 				883D4EC9149B71E6DFB86F22 /* PriceAlertClient.swift */,
 				1158DCDA83AF0ED4CEDFB711 /* PriceAlertService.swift */,
+				449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */,
 			);
 			name = PriceAlerts;
 			path = PriceAlerts;
@@ -1321,7 +1334,6 @@
 				9264EBC5105649CFDDCD209D /* PriceAlertDirection.swift */,
 				D40D8DBCC688E96419461123 /* PriceAlertRules.swift */,
 				365A16576032A739893AC5EC /* PriceAlertSync.swift */,
-				449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */,
 			);
 			name = PriceAlerts;
 			path = PriceAlerts;
@@ -1662,6 +1674,9 @@
 				15487A8F2E10068A34964DBF /* illumineers_quest_deep_trouble.json in Resources */,
 				E3FBE6AFE675E679FE0F941D /* illumineers_quest_palace_heist.json in Resources */,
 				0AF7EFE7E2F2BF5E874CDF26 /* illumineers_quest_the_great_hunny_rescue.json in Resources */,
+				DA35404A908CBFABB4B3BAA6 /* promo_set_rph.json in Resources */,
+				C7D1CF8BEB22F8A4CC2627A4 /* into_the_inkdark.json in Resources */,
+				57885367B8D817C5BB970985 /* cosmic_quest.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2031,6 +2046,9 @@
 				864EC534AE68F60ACB44ABA7 /* PriceAlertBellTip.swift in Sources */,
 				1F55F435C7C077C7A49AA9A3 /* PriceAlertOfferBanner.swift in Sources */,
 				EABB53DC4F87328084525619 /* PriceAlertOfferModifier.swift in Sources */,
+				9EAC35F1FFB9B9FA3E7537B0 /* PriceAlertQuickCreator.swift in Sources */,
+				1873A8D171D8708A0DE5524B /* PriceAlertQuickCreateModifier.swift in Sources */,
+				8D042A163DE9EAE8D15E736B /* ComingSoonSetCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2046,8 +2064,6 @@
 				FDDB7B89E7151EA98551BF2C /* CardTextParsingTests.swift in Sources */,
 				2425F543699122367174B73F /* SetFilterEngineTests.swift in Sources */,
 				9070EFB18DB5DDF8E3BE9E44 /* DeckListTextCodecTests.swift in Sources */,
-				9EAC35F1FFB9B9FA3E7537B0 /* PriceAlertQuickCreator.swift in Sources */,
-				1873A8D171D8708A0DE5524B /* PriceAlertQuickCreateModifier.swift in Sources */,
 				72135C22999E052E6AFE6780 /* AnalyticsEventTests.swift in Sources */,
 				8524C3E300288E5D393A7C19 /* RulesCardDetectionTests.swift in Sources */,
 				A90FCDE7934EA0BB4D3B8580 /* CoconutFormatTests.swift in Sources */,
