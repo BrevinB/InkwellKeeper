@@ -70,6 +70,10 @@ class SetsDataManager {
     private var cachedAllCards: [LorcanaCard] = []
     /// Pre-normalized search text keyed by card ID for O(1) lookup
     private var normalizedSearchIndex: [String: String] = [:]
+    /// Franchise ("Frozen") by catalog card id, and by card name as a fallback for stored
+    /// collection/wishlist rows whose id doesn't match the catalog.
+    private var franchiseById: [String: String] = [:]
+    private var franchiseByName: [String: String] = [:]
     
     private init() {
         loadLocalData()
@@ -300,9 +304,15 @@ class SetsDataManager {
     private func buildSearchIndex() {
         cachedAllCards = []
         normalizedSearchIndex = [:]
+        franchiseById = [:]
+        franchiseByName = [:]
         for set in sets {
             guard let cards = setCards[set.name] else { continue }
             for card in cards {
+                if let franchise = card.franchise, !franchise.isEmpty {
+                    franchiseById[card.id] = franchise
+                    if franchiseByName[card.name] == nil { franchiseByName[card.name] = franchise }
+                }
                 let pricedCard = getCardWithCachedPrice(card)
                 cachedAllCards.append(pricedCard)
                 // Combine all searchable fields into one normalized string
@@ -312,6 +322,18 @@ class SetsDataManager {
                 normalizedSearchIndex[card.id] = combined
             }
         }
+    }
+
+    /// The card's franchise ("Frozen"), looked up from the catalog. Collection and wishlist
+    /// rows don't store it, so this is the one place filters should read it from.
+    func franchise(for card: LorcanaCard) -> String? {
+        if let franchise = card.franchise, !franchise.isEmpty { return franchise }
+        return franchiseById[card.id] ?? franchiseByName[card.name]
+    }
+
+    /// Every franchise in the catalog, sorted, for pickers.
+    var allFranchises: [String] {
+        Set(franchiseById.values).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     func searchCards(query: String) -> [LorcanaCard] {

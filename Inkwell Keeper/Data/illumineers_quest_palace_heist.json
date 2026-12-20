@@ -19,7 +19,7 @@
       "strength": 8,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -38,7 +38,7 @@
       "strength": 2,
       "willpower": 6,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -57,7 +57,7 @@
       "strength": 4,
       "willpower": 5,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -76,7 +76,7 @@
       "strength": 4,
       "willpower": 4,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -95,7 +95,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -114,7 +114,7 @@
       "strength": 5,
       "willpower": 4,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -133,7 +133,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -152,7 +152,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -171,7 +171,7 @@
       "strength": 2,
       "willpower": 7,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -190,7 +190,7 @@
       "strength": 4,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -209,7 +209,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -228,7 +228,7 @@
       "strength": 8,
       "willpower": 8,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -247,7 +247,7 @@
       "strength": 7,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -266,7 +266,7 @@
       "strength": 7,
       "willpower": 8,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -285,7 +285,7 @@
       "strength": 6,
       "willpower": 6,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -304,7 +304,7 @@
       "strength": 4,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": ""
     },
     {
@@ -323,7 +323,7 @@
       "strength": 3,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Great Mouse Detective",
       "inkColor": ""
     },
     {
@@ -342,7 +342,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -361,7 +361,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -380,7 +380,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -399,7 +399,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -418,7 +418,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -437,7 +437,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -456,7 +456,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -475,7 +475,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -494,7 +494,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -513,7 +513,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -532,7 +532,7 @@
       "strength": null,
       "willpower": 8,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -551,7 +551,7 @@
       "strength": null,
       "willpower": 9,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -570,7 +570,7 @@
       "strength": null,
       "willpower": 6,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -589,7 +589,7 @@
       "strength": null,
       "willpower": 10,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -608,7 +608,7 @@
       "strength": null,
       "willpower": 6,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -627,7 +627,7 @@
       "strength": null,
       "willpower": 8,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -646,7 +646,7 @@
       "strength": null,
       "willpower": 9,
       "lore": 0,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     },
     {
@@ -665,7 +665,7 @@
       "strength": null,
       "willpower": 5,
       "lore": 0,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": ""
     }
   ]

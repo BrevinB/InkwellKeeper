@@ -19,7 +19,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Cinderella",
       "inkColor": "Amber"
     },
     {
@@ -38,7 +38,7 @@
       "strength": null,
       "willpower": 4,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Amethyst"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 2,
       "willpower": 4,
       "lore": 3,
-      "franchise": "",
+      "franchise": "The Emperor's New Groove",
       "inkColor": "Emerald"
     },
     {
@@ -76,7 +76,7 @@
       "strength": 2,
       "willpower": 6,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Big Hero 6",
       "inkColor": "Sapphire"
     },
     {
@@ -95,7 +95,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": "Steel"
     },
     {
@@ -114,7 +114,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Sleeping Beauty",
       "inkColor": "Ruby"
     },
     {
@@ -133,7 +133,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Sapphire"
     },
     {
@@ -152,7 +152,7 @@
       "strength": 5,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Cinderella",
       "inkColor": "Steel"
     },
     {
@@ -171,7 +171,7 @@
       "strength": 1,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Tangled",
       "inkColor": "Amber"
     }
   ]

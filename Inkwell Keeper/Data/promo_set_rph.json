@@ -19,7 +19,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Coco",
       "inkColor": "Amethyst"
     },
     {
@@ -38,7 +38,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Lady and the Tramp",
       "inkColor": "Ruby"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Sword in the Stone",
       "inkColor": "Steel"
     },
     {
@@ -76,7 +76,7 @@
       "strength": 6,
       "willpower": 6,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Sapphire"
     },
     {
@@ -95,7 +95,7 @@
       "strength": 3,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Zootopia",
       "inkColor": "Amber"
     },
     {
@@ -114,7 +114,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Big Hero 6",
       "inkColor": "Emerald"
     },
     {
@@ -133,7 +133,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Big Hero 6",
       "inkColor": "Emerald"
     }
   ]

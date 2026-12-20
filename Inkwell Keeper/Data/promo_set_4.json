@@ -19,7 +19,7 @@
       "strength": 4,
       "willpower": 6,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Sapphire"
     },
     {
@@ -38,7 +38,7 @@
       "strength": 4,
       "willpower": 6,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Sapphire"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 1,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Treasure Planet",
       "inkColor": "Amethyst"
     },
     {
@@ -76,7 +76,7 @@
       "strength": 0,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Turning Red",
       "inkColor": "Amber"
     },
     {
@@ -95,7 +95,7 @@
       "strength": 3,
       "willpower": 3,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Monsters, Inc.",
       "inkColor": "Sapphire"
     },
     {
@@ -114,7 +114,7 @@
       "strength": 5,
       "willpower": 4,
       "lore": 0,
-      "franchise": "",
+      "franchise": "Winnie the Pooh",
       "inkColor": "Ruby"
     },
     {
@@ -133,7 +133,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Beauty and the Beast",
       "inkColor": "Sapphire"
     },
     {
@@ -152,7 +152,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Monsters, Inc.",
       "inkColor": "Amber"
     },
     {
@@ -171,7 +171,7 @@
       "strength": 2,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Tangled",
       "inkColor": "Emerald"
     },
     {
@@ -190,7 +190,7 @@
       "strength": 2,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Tangled",
       "inkColor": "Emerald"
     }
   ]

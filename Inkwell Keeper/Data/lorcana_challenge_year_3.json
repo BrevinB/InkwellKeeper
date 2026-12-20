@@ -19,7 +19,7 @@
       "strength": 1,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Hercules",
       "inkColor": "Emerald"
     },
     {
@@ -38,7 +38,7 @@
       "strength": 5,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Amethyst-Sapphire"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 3,
       "willpower": 3,
       "lore": null,
-      "franchise": "",
+      "franchise": "Mulan",
       "inkColor": "Ruby-Steel"
     },
     {
@@ -76,7 +76,7 @@
       "strength": 4,
       "willpower": 4,
       "lore": 2,
-      "franchise": "",
+      "franchise": "The Lion King",
       "inkColor": "Amber"
     },
     {
@@ -95,7 +95,7 @@
       "strength": 1,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Hercules",
       "inkColor": "Emerald"
     },
     {
@@ -114,7 +114,7 @@
       "strength": 5,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Amethyst-Sapphire"
     },
     {
@@ -133,7 +133,7 @@
       "strength": 3,
       "willpower": 3,
       "lore": null,
-      "franchise": "",
+      "franchise": "Mulan",
       "inkColor": "Ruby-Steel"
     },
     {
@@ -152,7 +152,7 @@
       "strength": 4,
       "willpower": 4,
       "lore": 2,
-      "franchise": "",
+      "franchise": "The Lion King",
       "inkColor": "Amber"
     },
     {
@@ -171,7 +171,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Sleeping Beauty",
       "inkColor": "Ruby"
     },
     {
@@ -190,7 +190,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Sapphire"
     },
     {
@@ -209,7 +209,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "A Goofy Movie",
       "inkColor": "Emerald"
     },
     {
@@ -228,7 +228,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "The Princess And The Frog",
       "inkColor": "Sapphire"
     },
     {
@@ -247,7 +247,7 @@
       "strength": 5,
       "willpower": 7,
       "lore": 2,
-      "franchise": "",
+      "franchise": "The Legend of Sleepy Hollow",
       "inkColor": "Steel"
     },
     {
@@ -266,7 +266,7 @@
       "strength": 1,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Peter Pan",
       "inkColor": "Ruby"
     }
   ]
