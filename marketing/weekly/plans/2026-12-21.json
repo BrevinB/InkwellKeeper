@@ -1,0 +1,275 @@
+{
+  "week": "2026-12-21",
+  "notes": "Primary pillar: feature (written by hand on Dec 15, ahead of the Sunday job). Christmas week brings new phones and new collectors, so Monday opens with a bento overview of the whole app for people who just found the account. No market post: there's no drafts doc for this week yet, and holiday sales data is thin. Christmas Carol cast from Winterspell for Christmas Eve and Day. One-tap starter decks are left out on purpose: starter_decks.json stops at Reign of Jafar, so this year's Christmas starter decks wouldn't be there. Price alerts are uncommitted and aren't mentioned. Cards are grepped in Inkwell Keeper/Data and none appeared in the 12/07 or 12/14 plans.",
+  "posts": [
+    {
+      "day": "2026-12-21",
+      "time": "19:00",
+      "pillar": "feature",
+      "type": "bento",
+      "spec": {
+        "eyebrow": "New here? Start with this",
+        "headline": "One app, whole collection",
+        "accent": "everything a Lorcana collector tracks",
+        "ink": "amethyst",
+        "tiles": [
+          {
+            "kind": "screen",
+            "size": "2x2",
+            "screen": "bookshelf",
+            "from": 0.25,
+            "label": "Every binder and box, on a shelf"
+          },
+          {
+            "kind": "text",
+            "size": "1x1",
+            "title": "Scan a stack",
+            "sub": "then review and save"
+          },
+          {
+            "kind": "cards",
+            "size": "1x1",
+            "cards": [
+              {
+                "name": "Mulan - Martial Arts Master",
+                "set": "Hyperia City",
+                "variant": "Enchanted"
+              }
+            ],
+            "label": "Foils tracked apart"
+          },
+          {
+            "kind": "screen",
+            "size": "2x1",
+            "screen": "sets",
+            "from": 0.265,
+            "zoom": 0.95,
+            "label": "Set completion, per set"
+          },
+          {
+            "kind": "text",
+            "size": "1x1",
+            "title": "Import",
+            "sub": "from the official app"
+          }
+        ]
+      },
+      "caption": "Just unwrapped your first Lorcana cards, or your fiftieth? Here's what Ink Well Keeper does, all in one place. ✨\n\n• Scan a whole stack of cards at once, then review the list and save\n• See how close you are to finishing every set\n• Foils and normals are tracked as separate printings, so your counts are right\n• Add your binders and boxes to a Bookshelf and see where every card lives\n• Already tracking somewhere else? Import from the official Disney Lorcana app, Dreamborn or Collectr\n\nWhich one would you use first? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "New here?"
+    },
+    {
+      "day": "2026-12-22",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Collector tip",
+        "headline": "Sleeve the big pull first",
+        "accent": "before it hits the table",
+        "cards": [
+          {
+            "name": "Rapunzel - Outgoing Artist",
+            "set": "Hyperia City",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Aurora - Delightful Musician",
+            "set": "Hyperia City",
+            "variant": "Enchanted"
+          }
+        ],
+        "points": [
+          "Penny sleeve, then a toploader, before anything else.",
+          "Keep chase cards out of the bulk pile.",
+          "Log it right away, foil or not.",
+          "Note where it lives, so you never dig for it."
+        ],
+        "ink": "sapphire"
+      },
+      "caption": "Opening packs over the holidays? Have sleeves on the table before the first wrapper comes off. 🛡️\n\nThe card you'll care most about is the one most likely to get bent, because it gets passed around. So:\n\n1. Penny sleeve, then a toploader, before anyone holds it\n2. Keep chase cards out of the bulk pile\n3. Log it as soon as it's safe, and check foil vs normal while you're at it\n4. Decide where it lives: a binder, a trove, a box\n\nIn Ink Well Keeper you can add your binders and boxes and put each card in one, so later you'll know exactly where that Enchanted went.\n\nWhat's the best card you've ever pulled at a family gathering? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Sleeves first"
+    },
+    {
+      "day": "2026-12-23",
+      "time": "12:00",
+      "pillar": "feature",
+      "type": "feature",
+      "spec": {
+        "eyebrow": "Rules Assistant",
+        "headline": "Teaching family to play?",
+        "accent": "answers that cite the rules",
+        "screen": "rules",
+        "screen_from": 0.38,
+        "points": [
+          "Ask in plain words, get the rule and the section."
+        ],
+        "ink": "steel"
+      },
+      "caption": "Teaching someone Lorcana over the holidays? The questions start on turn one. 📖\n\n\"Can I challenge with that the turn I play it?\" \"Does Rush let it quest too?\" The Rules Assistant in Ink Well Keeper answers in plain words and tells you which section of the Comprehensive Rules it came from, so the table can check it.\n\nWho are you teaching to play this year? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCommunity #Lorcana"
+    },
+    {
+      "day": "2026-12-24",
+      "time": "19:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Christmas Eve",
+        "headline": "Who's at your Christmas table?",
+        "cards": [
+          {
+            "name": "Mickey Mouse - Bob Cratchit",
+            "set": "Winterspell"
+          },
+          {
+            "name": "Minnie Mouse - Mrs. Cratchit",
+            "set": "Winterspell"
+          },
+          {
+            "name": "Goofy - Ghost of Jacob Marley",
+            "set": "Winterspell"
+          },
+          {
+            "name": "Scrooge McDuck - Ghostly Ebenezer",
+            "set": "Winterspell"
+          }
+        ],
+        "sub": "Comment A, B, C or D",
+        "ink": "ruby"
+      },
+      "caption": "Winterspell gave us a whole Christmas Carol cast. One of them gets the seat next to you tonight. 🎄\n\nA: Mickey Mouse - Bob Cratchit\nB: Minnie Mouse - Mrs. Cratchit\nC: Goofy - Ghost of Jacob Marley\nD: Scrooge McDuck - Ghostly Ebenezer\n\nPick on art, on gameplay, or on who'd be the best company. Drop your letter 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-25",
+      "time": "12:00",
+      "pillar": "community",
+      "type": "card_spotlight",
+      "spec": {
+        "eyebrow": "Merry Christmas",
+        "headline": "Even Scrooge came around",
+        "card": {
+          "name": "Scrooge McDuck - Reformed Ebenezer",
+          "set": "Winterspell",
+          "variant": "Enchanted"
+        },
+        "lines": [
+          "Winterspell",
+          "Enchanted"
+        ],
+        "show_price": false
+      },
+      "caption": "Merry Christmas from Ink Well Keeper. 🎁\n\nIf Scrooge can come around by the last page, there's hope for every collector who swore they were \"just buying a few packs\" this year.\n\nThank you for scanning, tracking, reporting bugs and telling me what to build next. Hope your day has good company and a great pull or two.\n\nWhat did you open this morning? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-26",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "carousel",
+      "spec": {
+        "cover": {
+          "eyebrow": "After the wrapping paper",
+          "headline": "New cards? Do this tonight",
+          "accent": "four steps, about ten minutes",
+          "cards": [
+            {
+              "name": "Minnie Mouse - Spinning Skater",
+              "set": "Winterspell"
+            },
+            {
+              "name": "Anna - Soothing Sister",
+              "set": "Winterspell"
+            },
+            {
+              "name": "Donald Duck - Along for the Ride",
+              "set": "Winterspell"
+            }
+          ],
+          "swipe": "swipe for the steps",
+          "ink": "sapphire"
+        },
+        "slides": [
+          {
+            "title": "Scan the pile",
+            "sub": "all at once",
+            "body": [
+              "Fan the cards out and scan them together.",
+              "Go through the review list before you save."
+            ],
+            "cards": [
+              {
+                "name": "Goofy - Klutzy Skier",
+                "set": "Winterspell"
+              }
+            ]
+          },
+          {
+            "title": "Check the foils",
+            "sub": "they're their own printing",
+            "body": [
+              "A foil and a normal count separately.",
+              "Fix any foil that was logged as a normal."
+            ],
+            "cards": [
+              {
+                "name": "Elsa - Ice Artisan",
+                "set": "Winterspell"
+              }
+            ]
+          },
+          {
+            "title": "Give them a home",
+            "sub": "binder, trove or box",
+            "body": [
+              "Sleeve the chase cards, bin the bulk.",
+              "Put each card in a binder or box in the app."
+            ],
+            "cards": [
+              {
+                "name": "Belle - Snowfield Strategist",
+                "set": "Winterspell"
+              }
+            ]
+          },
+          {
+            "title": "Share the haul",
+            "sub": "the fun part",
+            "body": [
+              "Turn your pulls into a share card.",
+              "Send it to the group chat."
+            ],
+            "cards": [
+              {
+                "name": "Mickey Mouse - Snowboard Ace",
+                "set": "Winterspell"
+              }
+            ]
+          }
+        ],
+        "cta": "Free on iOS & Android"
+      },
+      "caption": "Got cards for Christmas? Here's a quick routine for tonight, before the pile turns into a mess. 🃏\n\n1. Scan the whole pile at once with multi-scan, then go through the review list\n2. Check the foils. A foil is its own printing, so make sure none got logged as a normal\n3. Give every card a home: sleeve the chase cards, add them to a binder or box in the app\n4. Make a haul share card and send it to the group chat\n\nAbout ten minutes, and your collection and set completion are up to date.\n\nHow many packs did you open this week? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Do this tonight"
+    },
+    {
+      "day": "2026-12-27",
+      "time": "19:00",
+      "pillar": "build-in-public",
+      "type": "shipped",
+      "spec": {
+        "eyebrow": "Build in public",
+        "headline": "Android, one month in",
+        "items": [
+          "Rebuilt natively for Android",
+          "Scan, track value, finish sets, build decks",
+          "Binders and boxes on the Bookshelf",
+          "Import from the official app or an iPhone backup"
+        ],
+        "ink": "emerald",
+        "cta": "Free on iOS & Android"
+      },
+      "caption": "Ink Well Keeper has been on Google Play for a month now. 🤖\n\nThe Android version was rebuilt natively, not wrapped, and it does what the iPhone app does: scan your cards, track their value, complete sets, build decks and organize your binders and boxes.\n\nComing from another app? Import from the official Disney Lorcana app, Dreamborn or Collectr. Switching from iPhone? Bring your Ink Well Keeper backup with you.\n\nAndroid folks: what's working, and what's annoying? I read every reply. 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    }
+  ]
+}

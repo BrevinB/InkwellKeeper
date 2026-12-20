@@ -1,0 +1,331 @@
+{
+  "week": "2026-12-28",
+  "notes": "Primary pillar: build-in-public (written by hand on Dec 15). The year in review leads Monday as a bento: 3.0 to 3.6 (seven updates since 3.0 shipped Jul 13) plus the Android launch on Nov 22, all checked against the release notes and git log. Friday (New Year's Day) is a second bento, a 2027 collecting plan. No market post: there's no drafts doc yet, and holiday-week sales are thin. The best-set poll uses the four 2026 main sets from sets.json (Winterspell Feb 13, Wilds Unknown May 8, Attack of the Vine! Jul 17, Hyperia City Oct 16). The Sunday 'new to Lorcana' carousel doesn't claim one-tap starter decks, because starter_decks.json stops at Reign of Jafar. Pro-only features (value charts, AI) aren't called free.",
+  "posts": [
+    {
+      "day": "2026-12-28",
+      "time": "19:00",
+      "pillar": "build-in-public",
+      "type": "bento",
+      "spec": {
+        "eyebrow": "Build in public",
+        "headline": "2026 in one picture",
+        "accent": "everything that shipped this year",
+        "ink": "amber",
+        "tiles": [
+          {
+            "kind": "screen",
+            "size": "2x2",
+            "screen": "bookshelf",
+            "from": 0.25,
+            "label": "3.5 · Binders and boxes"
+          },
+          {
+            "kind": "stat",
+            "size": "1x1",
+            "big": "7",
+            "label": "updates since July"
+          },
+          {
+            "kind": "stat",
+            "size": "1x1",
+            "big": "Android",
+            "label": "out since Nov 22"
+          },
+          {
+            "kind": "text",
+            "size": "1x1",
+            "title": "Official app import",
+            "sub": "3.1"
+          },
+          {
+            "kind": "text",
+            "size": "1x1",
+            "title": "Deck links",
+            "sub": "3.2"
+          },
+          {
+            "kind": "cards",
+            "size": "1x2",
+            "cards": [
+              {
+                "name": "Merlin - Profoundly Curious",
+                "set": "Hyperia City",
+                "variant": "Enchanted"
+              }
+            ],
+            "label": "3.6 · Foils that shine"
+          },
+          {
+            "kind": "text",
+            "size": "2x1",
+            "title": "Value history & trades",
+            "sub": "3.4"
+          }
+        ]
+      },
+      "caption": "2026 was the year Ink Well Keeper grew up. Here's all of it in one picture. 🛠️\n\n• 3.0 (July): batch scanning, share cards for your pulls, rebuilt decks\n• 3.1: import straight from the official Disney Lorcana app, plus price history on every card\n• 3.2: share decks as links, and text deck lists that work everywhere\n• 3.3: Format Coconut decks and sample opening hands\n• 3.4: your collection's value over time, and a trade calculator\n• 3.5: binders and boxes on a Bookshelf, so you know where every card lives\n• 3.6: foils that shine when you tilt your phone\n• November: the whole app, rebuilt for Android\n\nI build this solo, and most of that list started as a message from someone using the app. Which one do you use most? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "2026, shipped"
+    },
+    {
+      "day": "2026-12-29",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Collector tip",
+        "headline": "Do a year-end count",
+        "accent": "one binder at a time",
+        "cards": [
+          {
+            "name": "Scrooge McDuck - Richest Duck in the World",
+            "set": "Into the Inklands"
+          }
+        ],
+        "points": [
+          "Pick one binder or box per sitting.",
+          "Check it against what the app says is in it.",
+          "Fix counts, foils and missing cards as you go.",
+          "Move strays to where they actually belong."
+        ],
+        "ink": "steel"
+      },
+      "caption": "The quiet week between the holidays is the best time of year to count your cards. 🧮\n\nDon't try to do the whole collection in one night. You'll give up halfway. Instead:\n\n1. Pick one binder or box per sitting\n2. Open it in Ink Well Keeper and check it against what's really in it\n3. Fix counts, foils and anything missing as you go\n4. Move strays to where they actually belong\n\nBy New Year your collection, set completion and value all match what's on your shelf.\n\nHow many binders are you working through? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Year-end count"
+    },
+    {
+      "day": "2026-12-30",
+      "time": "12:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Year in review",
+        "headline": "Best set of 2026?",
+        "cards": [
+          {
+            "name": "Elsa - Ice Artisan",
+            "set": "Winterspell",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Mr. Incredible - Super Strong",
+            "set": "Wilds Unknown",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Woody & Buzz Lightyear - Best Buddies",
+            "set": "Attack of the Vine!",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Miguel Rivera - Street Musician",
+            "set": "Hyperia City",
+            "variant": "Enchanted"
+          }
+        ],
+        "sub": "Comment A, B, C or D",
+        "ink": "amethyst"
+      },
+      "caption": "Four main sets came out in 2026. Only one gets to be set of the year. 🏆\n\nA: Winterspell (February)\nB: Wilds Unknown (May)\nC: Attack of the Vine! (July)\nD: Hyperia City (October)\n\nVote on the art, the gameplay, the pulls you got, or the one you're closest to finishing. Drop your letter 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-31",
+      "time": "19:00",
+      "pillar": "community",
+      "type": "card_spotlight",
+      "spec": {
+        "eyebrow": "New Year's Eve",
+        "headline": "Home before midnight?",
+        "card": {
+          "name": "Cinderella - Ballroom Sensation",
+          "set": "Rise of the Floodborn",
+          "variant": "Enchanted"
+        },
+        "lines": [
+          "Rise of the Floodborn",
+          "Enchanted"
+        ],
+        "show_price": false
+      },
+      "caption": "Cinderella had a hard stop at midnight. Do you? 🕛\n\nHappy New Year's Eve from Ink Well Keeper. Whether you're out, at home, or at the kitchen table with a sealed booster box, have a great night.\n\nWhat's the last card you'll add to your collection in 2026? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2027-01-01",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "bento",
+      "spec": {
+        "eyebrow": "Happy New Year",
+        "headline": "Your 2027 collecting plan",
+        "accent": "five small rules that add up",
+        "ink": "emerald",
+        "tiles": [
+          {
+            "kind": "text",
+            "size": "2x1",
+            "title": "Pick one set to finish",
+            "sub": "and write it down"
+          },
+          {
+            "kind": "stat",
+            "size": "1x1",
+            "big": "80%",
+            "label": "where singles beat packs"
+          },
+          {
+            "kind": "screen",
+            "size": "1x2",
+            "screen": "bookshelf",
+            "from": 0.24,
+            "zoom": 0.5,
+            "x": 0.0,
+            "label": "Give it a home"
+          },
+          {
+            "kind": "text",
+            "size": "1x1",
+            "title": "Wishlist",
+            "sub": "the chase cards"
+          },
+          {
+            "kind": "cards",
+            "size": "1x1",
+            "cards": [
+              {
+                "name": "Belle - Exceptional Writer",
+                "set": "Hyperia City",
+                "variant": "Enchanted"
+              }
+            ]
+          },
+          {
+            "kind": "screen",
+            "size": "2x1",
+            "screen": "sets",
+            "from": 0.265,
+            "zoom": 0.95,
+            "label": "Watch your sets climb"
+          }
+        ]
+      },
+      "caption": "Happy New Year! 🎉 Here's a collecting plan for 2027 that won't wreck your budget.\n\n• Pick one set to finish this year and write it down\n• Open packs until you're about 80% through, then switch to singles\n• Keep a wishlist of the chase cards, so birthday gifts land right\n• Give every card a home, a binder or a box, so nothing goes missing\n• Trade your duplicates toward what's left\n\nInk Well Keeper tracks set completion, your wishlist and where each card is stored, so the plan keeps itself.\n\nWhich set are you finishing in 2027? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Your 2027 plan"
+    },
+    {
+      "day": "2027-01-02",
+      "time": "12:00",
+      "pillar": "feature",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Lore Counter",
+        "headline": "Game night, sorted",
+        "accent": "no dice, no scraps of paper",
+        "cards": [
+          {
+            "name": "Max Goof - Karaoke Star",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Goofy - Dancing Superstar",
+            "set": "Hyperia City"
+          }
+        ],
+        "points": [
+          "Each player picks their ink color.",
+          "Tap to add lore. First to 20 wins.",
+          "A history log settles every \"wait, how much?\""
+        ],
+        "ink": "ruby"
+      },
+      "caption": "New decks from the holidays? Time for a game night. 🎲\n\nThe Lore Counter in Ink Well Keeper keeps score so nobody has to:\n• Each player picks their ink color\n• Tap to add lore, first to 20 wins\n• A history log shows every change, for the \"wait, how much lore do you have?\" moments\n\nPlaying Coconut? It counts to 25 for that.\n\nWho's coming to your first game night of 2027? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCommunity #Lorcana"
+    },
+    {
+      "day": "2027-01-03",
+      "time": "19:00",
+      "pillar": "collector-tip",
+      "type": "carousel",
+      "spec": {
+        "cover": {
+          "eyebrow": "Just getting started?",
+          "headline": "New to Lorcana? Start here",
+          "accent": "four steps for your first month",
+          "cards": [
+            {
+              "name": "Mickey Mouse - Brave Little Prince",
+              "set": "Fabled"
+            },
+            {
+              "name": "Minnie Mouse - Sweetheart Princess",
+              "set": "Fabled"
+            }
+          ],
+          "swipe": "swipe for the steps",
+          "ink": "amber"
+        },
+        "slides": [
+          {
+            "title": "Play a starter deck",
+            "sub": "before you build",
+            "body": [
+              "Two inks, ready to play out of the box.",
+              "Learn the game before buying singles."
+            ],
+            "cards": [
+              {
+                "name": "Stitch - Carefree Surfer",
+                "set": "The First Chapter"
+              }
+            ]
+          },
+          {
+            "title": "Learn the turn",
+            "sub": "ink, play, quest, challenge",
+            "body": [
+              "Put one card into your inkwell each turn.",
+              "Quest for lore. First to 20 wins."
+            ],
+            "cards": [
+              {
+                "name": "Rafiki - Mysterious Sage",
+                "set": "The First Chapter"
+              }
+            ]
+          },
+          {
+            "title": "Ask when stuck",
+            "sub": "settle it at the table",
+            "body": [
+              "The Rules Assistant answers in plain words.",
+              "It cites the rule, so everyone can check."
+            ],
+            "cards": [
+              {
+                "name": "Merlin - Goat",
+                "set": "Rise of the Floodborn"
+              }
+            ]
+          },
+          {
+            "title": "Track what you open",
+            "sub": "from your very first pack",
+            "body": [
+              "Scan your cards as you open them.",
+              "Your set progress builds itself."
+            ],
+            "cards": [
+              {
+                "name": "Pumbaa - Friendly Warthog",
+                "set": "The First Chapter"
+              }
+            ]
+          }
+        ],
+        "cta": "Free on iOS & Android"
+      },
+      "caption": "Got into Lorcana over the holidays? Welcome. Here's how to spend your first month. 👋\n\n1. Play a starter deck before you build your own. Two inks, ready out of the box\n2. Learn the turn: ink a card, play, quest for lore, challenge. First to 20 lore wins\n3. When a rules question stops the game, ask the Rules Assistant. It answers in plain words and cites the rule\n4. Track what you open from your first pack, and your set progress builds itself\n\nVeterans: what's the one thing you wish you'd known in month one? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCommunity #Lorcana"
+    }
+  ]
+}

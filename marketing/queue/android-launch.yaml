@@ -1,0 +1,39 @@
+# Android launch posts (copy + all channels: marketing/android/LAUNCH.md).
+# Images: marketing/android/src/make_launch.py → marketing/drafts/images/android-launch/
+# Launched Nov 22 2026. Times avoid the weekly-generator slots. Add the link sticker to the story by hand.
+account: inkwellkeeper
+posts:
+  - at: 2026-11-22 20:00
+    type: story
+    media: "../drafts/images/android-launch/story-out-now.png"
+
+  - at: 2026-11-23 18:00
+    type: carousel
+    media:
+      - "../drafts/images/android-launch/ig-1-out-now.png"
+      - "../drafts/images/android-launch/ig-2-everything.png"
+      - "../drafts/images/android-launch/ig-3-move-over.png"
+    caption: |
+      Android friends, it's here 🎉 Ink Well Keeper is out now on Google Play.
+
+      You asked for it a lot, so I rebuilt the whole app natively for Android: scan your cards, track your collection's value and price history, complete sets, build decks and organize your binders.
+
+      Already tracking somewhere else? Import from the official Disney Lorcana app, Dreamborn, Collectr, or your Ink Well Keeper iPhone backup. No starting over.
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #Lorcana #LorcanaTCG #LorcanaCollector
+
+  - at: 2026-11-24 20:00
+    type: image
+    media: "../drafts/images/android-launch/ig-4-thanks.png"
+    caption: |
+      Before Google lets a new app launch, at least 12 people have to test it for 14 days straight.
+
+      You showed up 🙏 You installed an unfinished app, kept it for two weeks, and told me what broke.
+
+      Ink Well Keeper is now live on Google Play for everyone. Thank you.
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #Lorcana #LorcanaTCG #LorcanaCommunity

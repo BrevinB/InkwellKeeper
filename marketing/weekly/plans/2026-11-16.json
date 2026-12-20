@@ -1,0 +1,217 @@
+{
+  "week": "2026-11-16",
+  "notes": "Hand-written as the first plan for the template engine. Primary pillar per drafts: build-in-public. One market post (Tue reel). Tue market reel moved to the 2026-11-15 live test; Tue is now a wishlist tip.",
+  "posts": [
+    {
+      "day": "2026-11-16",
+      "time": "19:00",
+      "pillar": "feature",
+      "type": "feature",
+      "spec": {
+        "eyebrow": "Switching apps?",
+        "headline": "Bring your whole collection",
+        "accent": "Dreamborn, Collectr or the official app",
+        "screen": "import",
+        "ink": "sapphire",
+        "screen_from": 0.1
+      },
+      "caption": "Already logged hundreds of cards somewhere else? Don't start over. 📦\n\nInk Well Keeper imports your collection from the official Disney Lorcana app, Dreamborn or a Collectr CSV. Paste, tap import, and your binders are full again.\n\nNormals and foils come in as separate printings, so your value is right from day one.\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Switching apps?"
+    },
+    {
+      "day": "2026-11-17",
+      "time": "19:00",
+      "pillar": "collector-tip",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Collector tip",
+        "headline": "Make a wishlist first",
+        "accent": "before the packs come out",
+        "cards": [
+          "Madam Mim - Resourceful Trickster",
+          "Max Goof - Karaoke Star"
+        ],
+        "points": [
+          "Add the cards you're chasing before you open anything.",
+          "At the trade table, you know exactly what you still need.",
+          "Check them off as you pull or trade for them."
+        ],
+        "ink": "ruby"
+      },
+      "caption": "The best time to make a wishlist is before you open a single pack. 📝\n\nPick the cards you're actually chasing, not every card in the set. Then when a trade comes up or a single goes on sale, you already know what you need.\n\nInk Well Keeper has a wishlist built in, right next to your collection.\n\nWhat's the one card at the top of yours right now? 👇\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-11-18",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "carousel",
+      "spec": {
+        "cover": {
+          "eyebrow": "Collector guide",
+          "headline": "Is that price spike real?",
+          "accent": "4 checks before you buy or sell",
+          "cards": [
+            {
+              "name": "Remember Me",
+              "variant": "Enchanted"
+            },
+            "Rapunzel - Outgoing Artist",
+            {
+              "name": "Aurora - Delightful Musician",
+              "variant": "Enchanted"
+            }
+          ],
+          "swipe": "swipe for the checklist",
+          "ink": "amethyst"
+        },
+        "slides": [
+          {
+            "title": "Check sold, not listed",
+            "sub": "asking prices aren't prices",
+            "body": [
+              "Look at what actually sold in the last week.",
+              "One wild listing can drag a chart for days."
+            ],
+            "cards": [
+              "Rapunzel - Outgoing Artist"
+            ]
+          },
+          {
+            "title": "Same printing?",
+            "sub": "normal, foil and Enchanted all differ",
+            "body": [
+              "A foil or Enchanted sale mixed into normal prices looks like a 10x spike.",
+              "Make sure every number is the same printing."
+            ],
+            "cards": [
+              {
+                "name": "Remember Me",
+                "variant": "Normal"
+              },
+              {
+                "name": "Remember Me",
+                "variant": "Enchanted"
+              }
+            ]
+          },
+          {
+            "title": "How many sales?",
+            "sub": "thin markets swing hard",
+            "body": [
+              "Two sales aren't a trend.",
+              "Big % moves on cheap cards are usually noise."
+            ],
+            "cards": [
+              "Stitch - Carefree Surfer"
+            ]
+          },
+          {
+            "title": "Wait a week",
+            "sub": "real moves stick around",
+            "body": [
+              "If the price holds after 7 days, it's real.",
+              "If it snaps back, you just saved yourself money."
+            ],
+            "cards": [
+              "Elsa - Spirit of Winter"
+            ]
+          }
+        ],
+        "cta": "Price history on every card · Free on iOS"
+      },
+      "caption": "Saw a card jump 1,000% overnight? Run these 4 checks before you buy or sell. 👇\n\n1. Check sold prices, not listings\n2. Make sure it's the same printing (normal, foil or Enchanted)\n3. Count the sales: thin markets swing hard\n4. Wait a week: real moves stick around\n\nConfession: my own market tracker has been showing a few cheap cards \"up 3,000%\" every week. It's a data mixup on my end, not the market, and I'm fixing it. That's exactly why check #2 exists.\n\nSave this for the next spike 📌\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Real spike or blip?"
+    },
+    {
+      "day": "2026-11-19",
+      "time": "19:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Hyperia City",
+        "headline": "One Enchanted. Which one?",
+        "cards": [
+          {
+            "name": "Aurora - Delightful Musician",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Remember Me",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Belle - Exceptional Writer",
+            "variant": "Enchanted"
+          }
+        ],
+        "sub": "Comment A, B or C",
+        "ink": "amber"
+      },
+      "caption": "You can pull exactly one Hyperia City Enchanted this weekend. Which one are you taking? 👀\n\nA: Aurora - Delightful Musician\nB: Remember Me\nC: Belle - Exceptional Writer\n\nDrop your letter below, and tell me if it's for the binder or the deck.\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-11-20",
+      "time": "12:00",
+      "pillar": "build-in-public",
+      "type": "shipped",
+      "spec": {
+        "eyebrow": "Ink Well Keeper 3.6",
+        "headline": "Just shipped",
+        "items": [
+          "Foils shine when you tilt your phone",
+          "Stack copies in one binder pocket",
+          "Value charts from 1 week to all time",
+          "All 3 Illumineer's Quest sets to collect"
+        ],
+        "ink": "sapphire"
+      },
+      "caption": "3.6 is out, and your foils finally look like foils. ✨\n\nTilt your phone and a rainbow sheen and glitter move across every foil, Enchanted and Epic.\n\nAlso new:\n• Stack copies in one binder pocket, like three normals and a foil\n• Price and value charts from 1 week to all time; drag across the line to see any day\n• Deep Trouble, Palace Heist and The Great Hunny Rescue are here to collect\n\nI build this solo, so tell me what you want next.\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "3.6 is out"
+    },
+    {
+      "day": "2026-11-21",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Collector tip",
+        "headline": "Track every printing",
+        "accent": "normal and Enchanted are different cards",
+        "cards": [
+          {
+            "name": "Remember Me",
+            "variant": "Normal"
+          },
+          {
+            "name": "Remember Me",
+            "variant": "Enchanted"
+          }
+        ],
+        "points": [
+          "Same character, different printings, very different prices.",
+          "Lump them together and your collection value is wrong.",
+          "Log the exact printing and finish when you add a card."
+        ],
+        "ink": "emerald"
+      },
+      "caption": "Quick one for the weekend: same character doesn't mean same card. 🪙\n\nA normal, a foil and an Enchanted are different printings with different prices and different supply. Count them as one and your collection value is off, sometimes by a lot.\n\nIn Ink Well Keeper every printing and finish is tracked on its own, so the numbers match what's actually in your binder.\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-11-22",
+      "time": "19:00",
+      "pillar": "feature",
+      "type": "feature",
+      "spec": {
+        "eyebrow": "Sunday binder check",
+        "headline": "How close is your master set?",
+        "accent": "completion for every set, at a glance",
+        "screen": "sets",
+        "ink": "amethyst"
+      },
+      "caption": "Sunday binder check: how close are you to finishing a set? 📚\n\nInk Well Keeper shows your completion for every Lorcana set, with filters for what you're missing by rarity, ink and price. Pick the set that's closest and finish it.\n\nWhich set are you closest to completing? 👇\n\nFree on iOS · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    }
+  ]
+}

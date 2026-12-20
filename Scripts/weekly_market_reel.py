@@ -36,7 +36,8 @@ DURATION = 13.5
 
 # Credibility window per the playbook: big % swings are usually thin-market
 # blips or data corrections, not demand.
-MIN_ABS_PCT, MAX_ABS_PCT, MIN_PRICE = 8.0, 60.0, 3.0
+# MIN_PRICE $10: moves on cheaper cards are small-dollar noise (the drafts agent skips them too).
+MIN_ABS_PCT, MAX_ABS_PCT, MIN_PRICE = 8.0, 60.0, 10.0
 
 
 def run(cmd, **kw):
@@ -180,7 +181,7 @@ html,body{{margin:0;padding:0}} body{{width:1080px;height:1920px;background:{GRA
 </div>
 <div id="s3"><div class="disp a">Every card.</div><div class="disp b">Tracked daily.</div><div class="magic c">in the app I built.</div></div>
 <div id="s4"><svg width="90" height="90" viewBox="0 0 20 20"><path d="M10 1 L12 8 L19 10 L12 12 L10 19 L8 12 L1 10 L8 8 Z" fill="{GOLD}"/></svg>
-<div class="w">Ink Well Keeper</div><div class="t">Free on iOS · link in bio</div></div>
+<div class="w">Ink Well Keeper</div><div class="t">Free on iOS &amp; Android · link in bio</div></div>
 <script>
 const T = parseFloat(location.hash.slice(1)) || 0;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
