@@ -60,6 +60,7 @@ import co.brevinb.inkwellkeeper.ai.AIDeckService
 import co.brevinb.inkwellkeeper.ai.AIDeckSuggestion
 import co.brevinb.inkwellkeeper.ai.OpenAIService
 import co.brevinb.inkwellkeeper.data.Analytics
+import co.brevinb.inkwellkeeper.ui.components.ReportAIResponseButton
 import co.brevinb.inkwellkeeper.data.AppSettings
 import co.brevinb.inkwellkeeper.data.Deck
 import co.brevinb.inkwellkeeper.model.DeckArchetype
@@ -335,7 +336,10 @@ private fun ResultsView(
         }
         if (ai.suggestions.isNotEmpty() || ai.swaps.isNotEmpty()) {
             if (!feedbackOpen) {
-                TextButton(onClick = { feedbackOpen = true }, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text("Not quite right?", color = Color.Gray) }
+                Row(Modifier.align(Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                    TextButton(onClick = { feedbackOpen = true }) { Text("Not quite right?", color = Color.Gray) }
+                    if (ai.rawResponse.isNotBlank()) ReportAIResponseButton("AI Deck Builder", ai.rawResponse)
+                }
             } else {
                 Text("What was off?", style = MaterialTheme.typography.labelLarge, color = Color.White)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -505,6 +509,7 @@ private fun StrategyView(deck: Deck) {
             }
         }
         if (text.isNotEmpty()) Text(markdown(text), color = Color.White, style = MaterialTheme.typography.bodyMedium)
+        if (text.isNotEmpty() && !ai.strategyLoading) ReportAIResponseButton("AI Strategy Guide", text, Modifier.align(Alignment.End), prompt = deck.name)
         ai.strategyError?.let { Text(it, color = SystemColors.red) }
         if (!ai.strategyLoading) {
             LorcanaSecondaryButton(onClick = { scope.launch { ai.generateStrategy(deck) } }, modifier = Modifier.fillMaxWidth()) {

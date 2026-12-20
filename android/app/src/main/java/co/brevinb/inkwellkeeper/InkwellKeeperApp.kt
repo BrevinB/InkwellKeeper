@@ -11,6 +11,7 @@ import coil3.disk.directory
 import coil3.memory.MemoryCache
 import coil3.request.crossfade
 import co.brevinb.inkwellkeeper.billing.SubscriptionManager
+import co.brevinb.inkwellkeeper.data.Analytics
 import co.brevinb.inkwellkeeper.data.AppContainer
 import co.brevinb.inkwellkeeper.data.AppSettings
 import co.brevinb.inkwellkeeper.data.SetsDataManager
@@ -22,6 +23,7 @@ class InkwellKeeperApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         instance = this
+        Analytics.start(this)
         AppSettings.init(this)
         SubscriptionManager.configure(this)
         SetsDataManager.load(this)

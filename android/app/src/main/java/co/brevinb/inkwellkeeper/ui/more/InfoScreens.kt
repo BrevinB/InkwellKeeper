@@ -135,6 +135,7 @@ fun SupportScreen() {
                 Text("Feedback", style = MaterialTheme.typography.titleSmall, color = Color.White)
                 LinkRow(Icons.Filled.Email, "Send Feedback", "Have a suggestion or found a bug? Let me know!") {
                     val mail = Intent(Intent.ACTION_SENDTO, "mailto:".toUri())
+                        .putExtra(Intent.EXTRA_EMAIL, arrayOf(co.brevinb.inkwellkeeper.ui.components.SUPPORT_EMAIL))
                         .putExtra(Intent.EXTRA_SUBJECT, "Inkwell Keeper Android ${BuildConfig.VERSION_NAME} Feedback")
                     runCatching { context.startActivity(mail) }
                 }

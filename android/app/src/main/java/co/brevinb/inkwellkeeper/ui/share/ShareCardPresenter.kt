@@ -73,7 +73,7 @@ fun ShareCardPresenter(
                             val bitmap = layer.toImageBitmap().asAndroidBitmap()
                             val saved = ShareSupport.saveToGallery(context, bitmap, fileName)
                             snackbar.showSnackbar(if (saved) "Saved to Photos" else "Couldn't save the image")
-                            if (saved) Analytics.send("share.completed", mapOf("type" to analyticsType, "destination" to "save"))
+                            if (saved) Analytics.send("share.completed", mapOf("shareType" to analyticsType, "method" to "save"))
                         }
                     },
                     modifier = Modifier.weight(1f),
@@ -88,7 +88,8 @@ fun ShareCardPresenter(
                             val bitmap = layer.toImageBitmap().asAndroidBitmap()
                             val uri = ShareSupport.writePng(context, bitmap, fileName)
                             ShareSupport.shareImage(context, uri, shareText)
-                            Analytics.send("share.completed", mapOf("type" to analyticsType, "destination" to "sheet"))
+                            // Same keys as iOS. Android can't tell whether the chooser finished, so "shareSheet" here means it opened.
+                            Analytics.send("share.completed", mapOf("shareType" to analyticsType, "method" to "shareSheet"))
                         }
                     },
                     modifier = Modifier.weight(1f),

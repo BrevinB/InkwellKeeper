@@ -31,8 +31,8 @@ android {
         // AVIF card art decodes natively through ImageDecoder from Android 12.
         minSdk = 29
         targetSdk = 36
-        versionCode = 2
-        versionName = "3.5.1"
+        versionCode = 4
+        versionName = "3.5.3"
         buildConfigField("String", "AI_PROXY_URL", "\"${localProps.getProperty("ai.proxyUrl", "")}\"")
         buildConfigField("String", "REVENUECAT_API_KEY", "\"${localProps.getProperty("revenuecat.googleKey", "")}\"")
     }
@@ -110,6 +110,8 @@ dependencies {
 
     // Subscriptions through Google Play Billing, sharing the iOS app's RevenueCat project and entitlement.
     implementation("com.revenuecat.purchases:purchases:10.26.0")
+    // Analytics, same TelemetryDeck app as iOS. 7.x needs AGP 9, so stay on 6.x until the project moves to AGP 9.
+    implementation("com.telemetrydeck:kotlin-sdk:6.3.0")
 
     implementation("androidx.camera:camera-camera2:1.4.2")
     implementation("androidx.camera:camera-lifecycle:1.4.2")
