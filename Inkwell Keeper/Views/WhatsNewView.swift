@@ -164,6 +164,7 @@ private let changelogEntries: [ChangelogEntry] = [
             "The \"Want to know when it gets cheaper?\" offer now shows up less often, and only for cards worth watching"
         ],
         bugFixes: [
+            "Dual-ink cards now show up when building a deck, and in Collection and Wishlist ink filters",
             "Price alert charts on high-value cards no longer cut off the target price or dates"
         ],
         inProgress: []

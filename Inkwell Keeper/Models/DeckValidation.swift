@@ -68,8 +68,7 @@ struct DeckValidation {
 
         // Check ink color consistency
         let cardsWithWrongInk = (deck.cards ?? []).filter { card in
-            guard let cardInk = card.cardInkColor else { return false }
-            return !deckInkColors.contains(cardInk)
+            !CardInks.fits(card.inkColor, deckInks: Set(deckInkColors))
         }
         if !cardsWithWrongInk.isEmpty && !deckInkColors.isEmpty {
             warnings.append("\(cardsWithWrongInk.count) cards don't match deck ink colors")

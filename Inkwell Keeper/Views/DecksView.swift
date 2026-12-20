@@ -1874,20 +1874,11 @@ struct BuilderBrowser: View {
             return [card, card.withVariant(.foil)]
         }
 
-        // Filter by deck ink colors FIRST (most restrictive)
+        // Filter by deck ink colors FIRST (most restrictive). Dual-ink cards show when the
+        // deck plays both of their inks.
         if !deck.deckInkColors.isEmpty {
-            let cardsWithInk = cards.filter { $0.inkColor != nil }
-
-            if !cardsWithInk.isEmpty {
-                cards = cards.filter { card in
-                    guard let cardInk = card.inkColor else {
-                        return true
-                    }
-                    return deck.deckInkColors.contains { deckColor in
-                        deckColor.rawValue.lowercased() == cardInk.lowercased()
-                    }
-                }
-            }
+            let deckInks = Set(deck.deckInkColors)
+            cards = cards.filter { CardInks.fits($0.inkColor, deckInks: deckInks) }
         }
 
         // Filter by search text
@@ -1915,9 +1906,7 @@ struct BuilderBrowser: View {
 
         // Filter by ink color (manual selection)
         if let inkColor = selectedInkColor {
-            cards = cards.filter { card in
-                card.inkColor?.lowercased() == inkColor.rawValue.lowercased()
-            }
+            cards = cards.filter { CardInks.matches($0.inkColor, ink: inkColor) }
         }
 
         // Filter by cost

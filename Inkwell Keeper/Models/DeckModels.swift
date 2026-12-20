@@ -292,12 +292,19 @@ class DeckCard {
         set { rarity = newValue.rawValue }
     }
 
+    /// The card's ink, for single-ink cards only — nil for dual-ink cards. Use `cardInks` for
+    /// any matching or legality check.
     var cardInkColor: InkColor? {
         get {
             guard let inkColor = inkColor else { return nil }
             return InkColor.fromString(inkColor)
         }
         set { inkColor = newValue?.rawValue }
+    }
+
+    /// Every ink the card belongs to (two for dual-ink cards).
+    var cardInks: Set<InkColor> {
+        CardInks.inks(of: inkColor)
     }
 
     var cardVariant: CardVariant {

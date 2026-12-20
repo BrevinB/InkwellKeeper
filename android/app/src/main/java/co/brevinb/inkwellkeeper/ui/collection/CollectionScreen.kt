@@ -1,5 +1,7 @@
 package co.brevinb.inkwellkeeper.ui.collection
 
+import co.brevinb.inkwellkeeper.model.InkColor
+import co.brevinb.inkwellkeeper.model.CardInks
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -82,7 +84,8 @@ object CollectionFilter {
         }
         filter.type?.let { type -> result = result.filter { it.type == type } }
         if (ink != InkColorFilter.ALL) {
-            result = result.filter { card -> card.inkColor?.split(",")?.map { it.trim() }?.contains(ink.rawValue) == true }
+            val inkColor = InkColor.fromString(ink.rawValue)
+            result = result.filter { card -> inkColor != null && CardInks.matches(card.inkColor, inkColor) }
         }
         if (variant != VariantFilter.ALL) result = result.filter { variant.matches(it.variant) }
         return when (sort) {

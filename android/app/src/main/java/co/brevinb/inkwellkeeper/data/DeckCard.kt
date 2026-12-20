@@ -25,7 +25,10 @@ class DeckCard(
 ) {
     val cardRarity: CardRarity get() = CardRarity.fromRaw(rarity) ?: CardRarity.COMMON
     val cardVariant: CardVariant get() = CardVariant.fromRawOrNormal(variant)
+    /** Single-ink cards only (null for dual-ink); use [cardInks] for matching or legality. */
     val cardInkColor: InkColor? get() = inkColor?.let { InkColor.fromString(it) }
+    /** Every ink the card belongs to (two for dual-ink cards). */
+    val cardInks: Set<InkColor> get() = co.brevinb.inkwellkeeper.model.CardInks.inks(inkColor)
 
     fun toLorcanaCard(): LorcanaCard = LorcanaCard(
         id = cardId,

@@ -194,9 +194,8 @@ struct CollectionView: View {
         
         if selectedInkColor != .all {
             cards = cards.filter { card in
-                guard let inkColor = card.inkColor else { return false }
-                let colors = inkColor.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-                return colors.contains(selectedInkColor.rawValue)
+                guard let ink = InkColor(rawValue: selectedInkColor.rawValue) else { return false }
+                return CardInks.matches(card.inkColor, ink: ink)
             }
         }
         
