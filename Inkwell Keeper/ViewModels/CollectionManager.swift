@@ -667,8 +667,51 @@ class CollectionManager {
 
     func addToWishlist(_ card: LorcanaCard) {
         guard let context = modelContext else { return }
-        
-        let wishlistCard = CollectedCard(
+
+        context.insert(Self.wishlistRow(for: card))
+
+        do {
+            try context.save()
+            Analytics.send(.wishlistAdded)
+            updateWishlistCardsInPlace()
+        } catch {
+            // Handle error silently
+        }
+    }
+
+    /// Adds many cards to the wishlist with one save and one refresh (e.g. a whole
+    /// franchise). Callers send their own analytics event. Returns whether it saved.
+    @discardableResult
+    func addToWishlist(_ cards: [LorcanaCard]) -> Bool {
+        guard let context = modelContext, !cards.isEmpty else { return false }
+        for card in cards {
+            context.insert(Self.wishlistRow(for: card))
+        }
+        do {
+            try context.save()
+            updateWishlistCardsInPlace()
+            return true
+        } catch {
+            context.rollback()
+            return false
+        }
+    }
+
+    /// Whether the wishlist already has this exact printing.
+    func isOnWishlist(_ card: LorcanaCard) -> Bool {
+        wishlistCards.contains { $0.id == card.id }
+    }
+
+    /// Whether the collection has any copy of this printing. A regular card also counts as
+    /// owned when only its foil copy is in the collection.
+    func ownsAnyCopy(of card: LorcanaCard) -> Bool {
+        if isCardCollected(card.id) { return true }
+        if isCardCollectedByName(card.name, setName: card.setName, variant: card.variant) { return true }
+        return card.variant == .normal && isCardCollectedByName(card.name, setName: card.setName, variant: .foil)
+    }
+
+    private static func wishlistRow(for card: LorcanaCard) -> CollectedCard {
+        CollectedCard(
             cardId: card.id,
             name: card.name,
             cost: card.cost,
@@ -685,16 +728,6 @@ class CollectionManager {
             uniqueId: card.uniqueId,
             cardNumber: card.cardNumber
         )
-        
-        context.insert(wishlistCard)
-        
-        do {
-            try context.save()
-            Analytics.send(.wishlistAdded)
-            updateWishlistCardsInPlace()
-        } catch {
-            // Handle error silently
-        }
     }
 
     func removeFromWishlist(_ card: LorcanaCard) {

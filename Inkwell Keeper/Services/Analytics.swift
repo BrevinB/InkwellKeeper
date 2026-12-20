@@ -29,6 +29,8 @@ enum Analytics {
         case collectionQuantityChanged
         case wishlistAdded
         case wishlistRemoved
+        /// "Add a franchise to Wishlist" confirmed. `count` is how many cards were added.
+        case wishlistFranchiseAdded(franchise: String, count: Int, includeSpecial: Bool, skipOwned: Bool)
 
         // MARK: Scanning
         case scanStarted(mode: String)
@@ -165,6 +167,7 @@ enum Analytics {
             case .collectionQuantityChanged: "collection.quantityChanged"
             case .wishlistAdded: "wishlist.added"
             case .wishlistRemoved: "wishlist.removed"
+            case .wishlistFranchiseAdded: "wishlist.franchiseAdded"
             case .scanStarted: "scan.started"
             case .scanCardRecognized: "scan.cardRecognized"
             case .scanMultiConfirmed: "scan.multiConfirmed"
@@ -236,6 +239,11 @@ enum Analytics {
                 ["mode": mode]
             case let .scanMultiConfirmed(count):
                 ["count": String(count)]
+            case let .wishlistFranchiseAdded(franchise, count, includeSpecial, skipOwned):
+                [
+                    "franchise": franchise, "count": String(count),
+                    "includeSpecial": String(includeSpecial), "skipOwned": String(skipOwned)
+                ]
             case let .scanFailed(reason):
                 ["reason": reason]
             case let .scanCorrected(from, to):

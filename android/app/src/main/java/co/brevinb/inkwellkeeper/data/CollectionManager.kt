@@ -194,6 +194,20 @@ class CollectionManager(
         refresh()
     }
 
+    /** Adds many cards with one save and one refresh (e.g. a whole franchise). */
+    fun addToWishlist(cards: List<LorcanaCard>) {
+        if (cards.isEmpty()) return
+        cards.forEach { rows += CollectedCard.from(it, quantity = 1, wishlisted = true) }
+        persist()
+        refresh()
+    }
+
+    /** Any copy of this printing in the collection; a regular card also counts if its foil is owned. */
+    fun ownsAnyCopy(card: LorcanaCard): Boolean =
+        isCardCollected(card.id) ||
+            isCardCollectedByName(card.name, card.setName, card.variant) ||
+            (card.variant == CardVariant.NORMAL && isCardCollectedByName(card.name, card.setName, CardVariant.FOIL))
+
     fun removeFromWishlist(card: LorcanaCard) {
         if (rows.removeAll { it.cardId == card.id && it.isWishlisted }) {
             persist()

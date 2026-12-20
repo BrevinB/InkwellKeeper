@@ -10,10 +10,11 @@ import SwiftUI
 struct WishlistView: View {
     @Environment(CollectionManager.self) var collectionManager
     @State private var showingAddToWishlist = false
+    @State private var showingAddFranchise = false
     @State private var searchText = ""
-    @State private var selectedFilter: CardFilter = .all
-    @State private var selectedInkColor: InkColorFilter = .all
-    @State private var selectedVariant: VariantFilter = .all
+    @State private var filters = CardListFilter()
+    @State private var setOptions: [String] = []
+    @State private var franchiseOptions: [String] = []
     @State private var sortOption: SortOption = .recentlyAdded
     @State private var filteredCards: [LorcanaCard] = []
 
@@ -23,10 +24,10 @@ struct WishlistView: View {
                 VStack(spacing: 12) {
                     SearchBar(text: $searchText)
                     FilterBar(
-                        selectedFilter: $selectedFilter,
-                        selectedInkColor: $selectedInkColor,
-                        selectedVariant: $selectedVariant,
-                        sortOption: $sortOption
+                        filters: $filters,
+                        sortOption: $sortOption,
+                        setOptions: setOptions,
+                        franchiseOptions: franchiseOptions
                     )
                 }
                 .padding(.horizontal)
@@ -51,8 +52,15 @@ struct WishlistView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: { showingAddToWishlist = true }) {
-                        Image(systemName: "plus")
+                    Menu {
+                        Button("Add Card", systemImage: "rectangle.portrait.badge.plus") {
+                            showingAddToWishlist = true
+                        }
+                        Button("Add a Franchise…", systemImage: "square.stack.3d.up") {
+                            showingAddFranchise = true
+                        }
+                    } label: {
+                        Label("Add to Wishlist", systemImage: "plus")
                             .foregroundStyle(.lorcanaGold)
                     }
                 }
@@ -60,13 +68,15 @@ struct WishlistView: View {
         }
         .onAppear { recomputeFilteredCards() }
         .onChange(of: searchText) { recomputeFilteredCards() }
-        .onChange(of: selectedFilter) { recomputeFilteredCards() }
-        .onChange(of: selectedInkColor) { recomputeFilteredCards() }
-        .onChange(of: selectedVariant) { recomputeFilteredCards() }
+        .onChange(of: filters) { recomputeFilteredCards() }
         .onChange(of: sortOption) { recomputeFilteredCards() }
         .onChange(of: collectionManager.wishlistCards.count) { recomputeFilteredCards() }
         .sheet(isPresented: $showingAddToWishlist) {
             AddToWishlistView(isPresented: $showingAddToWishlist)
+                .environment(collectionManager)
+        }
+        .sheet(isPresented: $showingAddFranchise) {
+            AddFranchiseToWishlistView()
                 .environment(collectionManager)
         }
     }
@@ -74,36 +84,15 @@ struct WishlistView: View {
     private func recomputeFilteredCards() {
         var cards = collectionManager.wishlistCards
 
-        if !searchText.isEmpty {
-            cards = cards.filter { card in
-                card.name.localizedStandardContains(searchText) ||
-                card.cardText.localizedStandardContains(searchText)
-            }
-        }
-
-        switch selectedFilter {
-        case .all:
-            break
-        case .character:
-            cards = cards.filter { $0.type == "Character" }
-        case .action:
-            cards = cards.filter { $0.type == "Action" }
-        case .item:
-            cards = cards.filter { $0.type == "Item" }
-        case .song:
-            cards = cards.filter { $0.type == "Song" }
-        }
-
-        if selectedInkColor != .all {
-            cards = cards.filter { card in
-                guard let ink = InkColor(rawValue: selectedInkColor.rawValue) else { return false }
-                return CardInks.matches(card.inkColor, ink: ink)
-            }
-        }
-
-        if selectedVariant != .all {
-            cards = cards.filter { selectedVariant.matches($0.variant) }
-        }
+        let dataManager = SetsDataManager.shared
+        let options = CardListFilter.options(
+            for: cards,
+            setOrder: dataManager.sets.map(\.name),
+            franchiseOf: dataManager.franchise(for:)
+        )
+        setOptions = options.sets
+        franchiseOptions = options.franchises
+        cards = filters.apply(to: cards, searchText: searchText, franchiseOf: dataManager.franchise(for:))
 
         switch sortOption {
         case .recentlyAdded:

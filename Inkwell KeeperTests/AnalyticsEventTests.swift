@@ -23,6 +23,7 @@ struct AnalyticsEventTests {
         .collectionQuantityChanged,
         .wishlistAdded,
         .wishlistRemoved,
+        .wishlistFranchiseAdded(franchise: "Frozen", count: 42, includeSpecial: false, skipOwned: true),
         .scanStarted(mode: "multi"),
         .scanCardRecognized,
         .scanMultiConfirmed(count: 12),

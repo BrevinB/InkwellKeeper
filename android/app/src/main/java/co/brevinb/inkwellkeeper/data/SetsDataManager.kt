@@ -37,6 +37,8 @@ object SetsDataManager {
     private var cachedAllCards: List<LorcanaCard> = emptyList()
     private var cardsById: Map<String, LorcanaCard> = emptyMap()
     private var normalizedSearchIndex: Map<String, String> = emptyMap()
+    private var franchiseById: Map<String, String> = emptyMap()
+    private var franchiseByName: Map<String, String> = emptyMap()
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -52,6 +54,9 @@ object SetsDataManager {
                 cachedAllCards = loaded.allCards
                 cardsById = loaded.allCards.associateBy { it.id }
                 normalizedSearchIndex = loaded.searchIndex
+                val withFranchise = loaded.allCards.filter { !it.franchise.isNullOrEmpty() }
+                franchiseById = withFranchise.associate { it.id to it.franchise.orEmpty() }
+                franchiseByName = withFranchise.reversed().associate { it.name to it.franchise.orEmpty() }
                 isDataLoaded = true
                 _loaded.value = true
             }.onFailure {
@@ -98,6 +103,16 @@ object SetsDataManager {
     // MARK: - Lookups
 
     fun getAllCards(): List<LorcanaCard> = cachedAllCards
+
+    /**
+     * The card's franchise ("Frozen") from the catalog. Collection and wishlist rows don't store
+     * it, so filters read it from here: by card id, then by name.
+     */
+    fun franchise(card: LorcanaCard): String? =
+        card.franchise?.takeIf { it.isNotEmpty() } ?: franchiseById[card.id] ?: franchiseByName[card.name]
+
+    /** Every franchise in the catalog, alphabetical. */
+    val allFranchises: List<String> get() = franchiseById.values.toSet().sortedWith(String.CASE_INSENSITIVE_ORDER)
 
     fun getCardsForSet(setName: String): List<LorcanaCard> = setCards[setName].orEmpty()
 

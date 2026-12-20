@@ -1,7 +1,6 @@
 package co.brevinb.inkwellkeeper.ui.collection
 
-import co.brevinb.inkwellkeeper.model.InkColor
-import co.brevinb.inkwellkeeper.model.CardInks
+import co.brevinb.inkwellkeeper.model.CardListFilter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -44,11 +43,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import co.brevinb.inkwellkeeper.data.SetsDataManager
-import co.brevinb.inkwellkeeper.model.CardFilter
-import co.brevinb.inkwellkeeper.model.InkColorFilter
 import co.brevinb.inkwellkeeper.model.LorcanaCard
 import co.brevinb.inkwellkeeper.model.SortOption
-import co.brevinb.inkwellkeeper.model.VariantFilter
 import co.brevinb.inkwellkeeper.pricing.PricingService
 import co.brevinb.inkwellkeeper.ui.LocalApp
 import co.brevinb.inkwellkeeper.ui.components.CardTile
@@ -71,23 +67,14 @@ object CollectionFilter {
     fun apply(
         cards: List<LorcanaCard>,
         search: String,
-        filter: CardFilter,
-        ink: InkColorFilter,
-        variant: VariantFilter,
+        filters: CardListFilter,
         sort: SortOption,
         unsortedKeys: Set<String>?,
+        franchiseOf: (LorcanaCard) -> String? = SetsDataManager::franchise,
     ): List<LorcanaCard> {
         var result = cards
         if (unsortedKeys != null) result = result.filter { it.identityKey in unsortedKeys }
-        if (search.isNotEmpty()) {
-            result = result.filter { it.name.contains(search, ignoreCase = true) || it.cardText.contains(search, ignoreCase = true) }
-        }
-        filter.type?.let { type -> result = result.filter { it.type == type } }
-        if (ink != InkColorFilter.ALL) {
-            val inkColor = InkColor.fromString(ink.rawValue)
-            result = result.filter { card -> inkColor != null && CardInks.matches(card.inkColor, inkColor) }
-        }
-        if (variant != VariantFilter.ALL) result = result.filter { variant.matches(it.variant) }
+        result = filters.apply(result, search, franchiseOf)
         return when (sort) {
             SortOption.RECENTLY_ADDED -> result.sortedByDescending { it.dateAdded ?: Long.MIN_VALUE }
             SortOption.NAME -> result.sortedBy { it.name }
@@ -113,9 +100,7 @@ fun CollectionScreen(onScanTapped: () -> Unit) {
     val app = LocalApp.current
     val nav = LocalNav.current
     var search by rememberSaveable { mutableStateOf("") }
-    var filter by rememberSaveable { mutableStateOf(CardFilter.ALL) }
-    var ink by rememberSaveable { mutableStateOf(InkColorFilter.ALL) }
-    var variant by rememberSaveable { mutableStateOf(VariantFilter.ALL) }
+    var filters by rememberSaveable(stateSaver = CardListFilter.Saver) { mutableStateOf(CardListFilter()) }
     var sort by rememberSaveable { mutableStateOf(SortOption.RECENTLY_ADDED) }
     var unsortedOnly by rememberSaveable { mutableStateOf(false) }
     var menu by remember { mutableStateOf(false) }
@@ -123,8 +108,11 @@ fun CollectionScreen(onScanTapped: () -> Unit) {
     val collected = app.collection.collectedCards
     val unsorted = app.storage.unsortedQuantitiesByIdentity()
     val unsortedCount = unsorted.values.sum()
-    val cards = remember(collected, search, filter, ink, variant, sort, unsortedOnly, app.storage.revision) {
-        CollectionFilter.apply(collected, search, filter, ink, variant, sort, if (unsortedOnly) unsorted.keys else null)
+    val options = remember(collected, SetsDataManager.isDataLoaded) {
+        CardListFilter.options(collected, SetsDataManager.sets.map { it.name }, SetsDataManager::franchise)
+    }
+    val cards = remember(collected, search, filters, sort, unsortedOnly, app.storage.revision, SetsDataManager.isDataLoaded) {
+        CollectionFilter.apply(collected, search, filters, sort, if (unsortedOnly) unsorted.keys else null)
     }
 
     InkwellScaffold(
@@ -175,7 +163,7 @@ fun CollectionScreen(onScanTapped: () -> Unit) {
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 SearchBar(search, { search = it })
-                FilterBar(filter, { filter = it }, ink, { ink = it }, variant, { variant = it }, sort, { sort = it })
+                FilterBar(filters, { filters = it }, sort, { sort = it }, setOptions = options.first, franchiseOptions = options.second)
                 if (collected.isNotEmpty()) {
                     StorageShelf(unsortedCount, unsortedOnly, { unsortedOnly = !unsortedOnly }, Modifier.padding(bottom = 8.dp))
                 }

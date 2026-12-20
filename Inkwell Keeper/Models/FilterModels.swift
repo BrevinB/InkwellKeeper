@@ -9,15 +9,29 @@ import Foundation
 import SwiftUI
 
 enum CardFilter: CaseIterable {
-    case all, character, action, item, song
+    case all, character, action, song, item, location
 
     var displayName: String {
         switch self {
         case .all: return "All"
         case .character: return "Characters"
         case .action: return "Actions"
-        case .item: return "Items"
         case .song: return "Songs"
+        case .item: return "Items"
+        case .location: return "Locations"
+        }
+    }
+
+    /// Whether a card's `type` belongs to this filter. Songs are stored as "Action - Song",
+    /// so they count as both Actions and Songs, as in the game.
+    func matches(_ type: String) -> Bool {
+        switch self {
+        case .all: return true
+        case .character: return type == "Character"
+        case .action: return type.hasPrefix("Action")
+        case .song: return type.localizedStandardContains("Song")
+        case .item: return type == "Item"
+        case .location: return type == "Location"
         }
     }
 }
