@@ -15,6 +15,7 @@ struct PriceAlertCallout: View {
 
     @Query private var alerts: [PriceAlert]
     @State private var editing: PriceAlertEditTarget?
+    @State private var quickRequested = false
 
     init(card: LorcanaCard) {
         self.card = card
@@ -27,41 +28,75 @@ struct PriceAlertCallout: View {
     }
 
     var body: some View {
-        Button {
-            editing = PriceAlertEditTarget.forCard(card, alerts: alerts, source: "callout")
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: iconName)
-                    .font(.title3)
-                    .foregroundStyle(iconTint)
-                    .symbolEffect(.bounce, value: alert?.isTriggered)
-                    .frame(width: 28)
+        HStack(spacing: 8) {
+            Button {
+                editing = PriceAlertEditTarget.forCard(card, alerts: alerts, source: "callout")
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: iconName)
+                        .font(.title3)
+                        .foregroundStyle(iconTint)
+                        .symbolEffect(.bounce, value: alert?.isTriggered)
+                        .frame(width: 28)
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(title)
-                        .font(.subheadline)
-                        .bold()
-                        .foregroundStyle(.white)
-                    Text(subtitle)
-                        .font(.caption)
-                        .foregroundStyle(.gray)
-                        .lineLimit(2)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(title)
+                            .font(.subheadline)
+                            .bold()
+                            .foregroundStyle(.white)
+                        Text(subtitle)
+                            .font(.caption)
+                            .foregroundStyle(.gray)
+                            .lineLimit(2)
+                    }
+
+                    Spacer(minLength: 0)
+
+                    if alert != nil {
+                        Text("Edit")
+                            .font(.caption.bold())
+                            .foregroundStyle(.lorcanaGold)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(.lorcanaGold.opacity(0.15), in: .capsule)
+                    }
                 }
-
-                Spacer()
-
-                Text(alert == nil ? "Set" : "Edit")
-                    .font(.caption.bold())
-                    .foregroundStyle(.lorcanaGold)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(.lorcanaGold.opacity(0.15), in: .capsule)
+                .contentShape(.rect)
             }
-            .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.white.opacity(0.05), in: .rect(cornerRadius: 12))
+            .buttonStyle(.plain)
+
+            // Most people who open the editor leave without saving, so the
+            // common case — tell me if it gets cheaper — is one tap.
+            if alert == nil {
+                Button {
+                    quickRequested = true
+                } label: {
+                    Group {
+                        if quickRequested {
+                            ProgressView()
+                                .controlSize(.small)
+                                .tint(.black)
+                        } else {
+                            Label("−10%", systemImage: "bell.fill")
+                        }
+                    }
+                    .font(.caption.bold())
+                    .foregroundStyle(.black)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.lorcanaGold, in: .capsule)
+                }
+                .buttonStyle(.plain)
+                .disabled(quickRequested)
+                .accessibilityLabel("Alert me if the price drops 10%")
+            }
         }
-        .buttonStyle(.plain)
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white.opacity(0.05), in: .rect(cornerRadius: 12))
+        .priceAlertQuickCreate(card: card, source: "calloutQuick", isRequested: $quickRequested) {
+            editing = PriceAlertEditTarget.forCard(card, alerts: alerts, source: "callout")
+        }
         .sheet(item: $editing) { target in
             PriceAlertEditorView(card: target.card, alert: target.alert, source: target.source)
         }
@@ -86,7 +121,7 @@ struct PriceAlertCallout: View {
     }
 
     private var subtitle: String {
-        guard let alert else { return String(localized: "Get a notification when the price drops or rises") }
+        guard let alert else { return String(localized: "Get a notification when the price changes") }
         if let triggeredAt = alert.triggeredAt {
             let when = triggeredAt.formatted(.relative(presentation: .named))
             if let price = alert.triggeredPrice {

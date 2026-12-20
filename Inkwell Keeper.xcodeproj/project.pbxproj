@@ -42,6 +42,7 @@
 		15D695A61F7B3D69E87C867D /* StorageRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D44200552A5D9028EE8A53 /* StorageRoute.swift */; };
 		1735290F6F3CBA98CEC27B09 /* AddToContainerHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13E4E3504356CA5A41096F88 /* AddToContainerHeader.swift */; };
 		17A82960A577DB0067D8528A /* CardHeap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99E096AE0F5D784B418FBD1F /* CardHeap.swift */; };
+		1873A8D171D8708A0DE5524B /* PriceAlertQuickCreateModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */; };
 		1AA1FCDD8AB2C26C8C0F2DD2 /* SpoilerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A180E7EA8ABBAEDC0EE39064 /* SpoilerSettings.swift */; };
 		1AE9F06E2B1CBEBE488A3D41 /* CostBasisTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B328D223F3E349557EF883E7 /* CostBasisTests.swift */; };
 		1B3D5E524116AD7826957239 /* ClosedBinderCover.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5F2ECDE10559734146AEE5B /* ClosedBinderCover.swift */; };
@@ -303,6 +304,7 @@
 		9EA4BF0F6249EF35BE0391A1 /* AIDeckRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0392E4448F0518C95EB613C3 /* AIDeckRulesTests.swift */; };
 		9FC0B5D4B969D2DFCB19E23D /* PortfolioVariantSplitCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAF8249006F1DFACFE5FCA8C /* PortfolioVariantSplitCard.swift */; };
 		A0431B1742F441816F949CB7 /* HorizontalBand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25D28C3EBD32D83D5AFFADFB /* HorizontalBand.swift */; };
+		9EAC35F1FFB9B9FA3E7537B0 /* PriceAlertQuickCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */; };
 		A107F06F96BBA4E1AF0DB402 /* StatsSummaryShareCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7604DCFB6FA45F47A3674BC6 /* StatsSummaryShareCardView.swift */; };
 		A1A1A1A1000000020000A002 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A1A1A1000000010000A001 /* Analytics.swift */; };
 		A1B2C3D4E5F6789012345679 /* winterspell.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6789012345678 /* winterspell.json */; };
@@ -640,6 +642,7 @@
 		4995AD4B6DACCC6DDBF4ACE3 /* PaywallContextTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PaywallContextTests.swift; sourceTree = "<group>"; };
 		49C17FA3D6A4FC54BFE2CBC6 /* SetFilterModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetFilterModels.swift; sourceTree = "<group>"; };
 		4A41443E605FCC2741A01CCC /* TradeCalculatorViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TradeCalculatorViewModel.swift; sourceTree = "<group>"; };
+		449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertQuickCreator.swift; sourceTree = "<group>"; };
 		4CB5DB12319DF16FA575EF0F /* SetChecklistLayout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SetChecklistLayout.swift; sourceTree = "<group>"; };
 		4EA4F5F34DB50248E43428D3 /* ShareActionBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareActionBar.swift; sourceTree = "<group>"; };
 		4F25E4BF2AF99441442AC147 /* CoverFinishOverlay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CoverFinishOverlay.swift; sourceTree = "<group>"; };
@@ -843,6 +846,7 @@
 		E20268B7F3EEDF63281E3448 /* ShelfItemView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShelfItemView.swift; sourceTree = "<group>"; };
 		E2F3A4B5C6D7E8F9A0B1C3D4 /* MultiScanReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiScanReviewView.swift; sourceTree = "<group>"; };
 		E3D863EE54A0C3633D9AB7DD /* ReleaseSchedule.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReleaseSchedule.swift; sourceTree = "<group>"; };
+		DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertQuickCreateModifier.swift; sourceTree = "<group>"; };
 		E466CCD5A0B0C6133D071FD1 /* TintedRenderLayer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TintedRenderLayer.swift; sourceTree = "<group>"; };
 		E5F2ECDE10559734146AEE5B /* ClosedBinderCover.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClosedBinderCover.swift; sourceTree = "<group>"; };
 		E624D8ABE9C6EC90741C35EC /* ShareMilestoneTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ShareMilestoneTests.swift; sourceTree = "<group>"; };
@@ -960,6 +964,7 @@
 		145AE2F6AB31554EB10AB3DE /* Bookshelf */ = {
 			isa = PBXGroup;
 			children = (
+				DC6252F7A8A9C0205C8A74C7 /* PriceAlertQuickCreateModifier.swift */,
 				8FD92AE6BEFA0C7519790777 /* BookshelfView.swift */,
 				AB024A4D84321D129BBCAAFB /* BookshelfOpenContainer.swift */,
 			);
@@ -1316,6 +1321,7 @@
 				9264EBC5105649CFDDCD209D /* PriceAlertDirection.swift */,
 				D40D8DBCC688E96419461123 /* PriceAlertRules.swift */,
 				365A16576032A739893AC5EC /* PriceAlertSync.swift */,
+				449CC7A14546EF50FE3E3B09 /* PriceAlertQuickCreator.swift */,
 			);
 			name = PriceAlerts;
 			path = PriceAlerts;
@@ -2040,6 +2046,8 @@
 				FDDB7B89E7151EA98551BF2C /* CardTextParsingTests.swift in Sources */,
 				2425F543699122367174B73F /* SetFilterEngineTests.swift in Sources */,
 				9070EFB18DB5DDF8E3BE9E44 /* DeckListTextCodecTests.swift in Sources */,
+				9EAC35F1FFB9B9FA3E7537B0 /* PriceAlertQuickCreator.swift in Sources */,
+				1873A8D171D8708A0DE5524B /* PriceAlertQuickCreateModifier.swift in Sources */,
 				72135C22999E052E6AFE6780 /* AnalyticsEventTests.swift in Sources */,
 				8524C3E300288E5D393A7C19 /* RulesCardDetectionTests.swift in Sources */,
 				A90FCDE7934EA0BB4D3B8580 /* CoconutFormatTests.swift in Sources */,
@@ -2234,7 +2242,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.6.0;
+				MARKETING_VERSION = 3.6.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "co.brevinb.Inkwell-Keeper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -2273,7 +2281,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.6.0;
+				MARKETING_VERSION = 3.6.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "co.brevinb.Inkwell-Keeper";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

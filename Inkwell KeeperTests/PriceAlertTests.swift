@@ -73,10 +73,23 @@ struct PriceAlertTests {
     }
 
     @Test func wishlistOffersStopForWatchedCardsAndAfterBeingIgnored() {
-        #expect(PriceAlertRules.shouldOfferWishlistAlert(hasAlert: false, ignoredOffers: 0))
-        #expect(PriceAlertRules.shouldOfferWishlistAlert(hasAlert: false, ignoredOffers: 2))
-        #expect(!PriceAlertRules.shouldOfferWishlistAlert(hasAlert: false, ignoredOffers: 3))
-        #expect(!PriceAlertRules.shouldOfferWishlistAlert(hasAlert: true, ignoredOffers: 0))
+        func offer(hasAlert: Bool = false, ignored: Int = 0, session: Bool = false, price: Double? = 20) -> Bool {
+            PriceAlertRules.shouldOfferWishlistAlert(hasAlert: hasAlert, ignoredOffers: ignored, offeredThisSession: session, price: price)
+        }
+        #expect(offer())
+        #expect(offer(ignored: 2))
+        #expect(!offer(ignored: 3))
+        #expect(!offer(hasAlert: true))
+    }
+
+    @Test func wishlistOffersSkipCheapCardsAndRepeatsInOneSession() {
+        func offer(session: Bool = false, price: Double?) -> Bool {
+            PriceAlertRules.shouldOfferWishlistAlert(hasAlert: false, ignoredOffers: 0, offeredThisSession: session, price: price)
+        }
+        #expect(!offer(price: 0.25))
+        #expect(offer(price: 5))
+        #expect(offer(price: nil))
+        #expect(!offer(session: true, price: 50))
     }
 
     @Test func detectsThresholdsTheMarketHasAlreadyCrossed() {

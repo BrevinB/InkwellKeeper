@@ -22,6 +22,13 @@ struct PriceAlertBellTip: Tip {
         Image(systemName: "bell.badge")
     }
 
+    /// Lets the tip itself set the most common alert, without opening the editor.
+    static let quickDropActionId = "quickDrop"
+
+    var actions: [Action] {
+        Action(id: Self.quickDropActionId, title: "Alert Me If It Drops 10%")
+    }
+
     var options: [any TipOption] {
         MaxDisplayCount(1)
     }

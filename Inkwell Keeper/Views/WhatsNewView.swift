@@ -152,6 +152,21 @@ struct ChangelogEntry {
 // Add new versions at the top of this array
 private let changelogEntries: [ChangelogEntry] = [
     ChangelogEntry(
+        version: "3.6.1",
+        date: "November 2026",
+        features: [
+            "One-tap price alerts: tap −10% next to any card's price to hear when it gets cheaper, no setup needed",
+            "New promo cards from Promo Set PD1"
+        ],
+        improvements: [
+            "The \"Want to know when it gets cheaper?\" offer now shows up less often, and only for cards worth watching"
+        ],
+        bugFixes: [
+            "Price alert charts on high-value cards no longer cut off the target price or dates"
+        ],
+        inProgress: []
+    ),
+    ChangelogEntry(
         version: "3.6.0",
         date: "November 2026",
         features: [

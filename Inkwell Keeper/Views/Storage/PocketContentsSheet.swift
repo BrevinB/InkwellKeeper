@@ -88,7 +88,10 @@ struct PocketContentsSheet: View {
             }
             .sensoryFeedback(.selection, trigger: changeFeedback)
             .onAppear {
-                if openingTotal == nil { openingTotal = total }
+                if openingTotal == nil {
+                    openingTotal = total
+                    Analytics.send(.storagePocketOpened)
+                }
             }
             .onDisappear {
                 guard total > 1, total != openingTotal else { return }

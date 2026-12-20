@@ -27,6 +27,11 @@ struct PriceAlertTargetChart: View {
         return max(0, low - padding)...(high + padding)
     }
 
+    /// Cents only matter on cheap cards; on a $900 card they just crowd the axis.
+    private var axisFractionDigits: Int {
+        (points.map(\.price).max() ?? 0) >= 100 ? 0 : 2
+    }
+
     var body: some View {
         let domain = frozenDomain ?? fittedDomain
         let firstDate = points.first?.date ?? .now
@@ -77,6 +82,7 @@ struct PriceAlertTargetChart: View {
                     }
                     .font(.caption2.bold())
                     .monospacedDigit()
+                    .fixedSize()
                     .foregroundStyle(.black)
                     .padding(.horizontal, 6)
                     .padding(.vertical, 3)
@@ -87,7 +93,11 @@ struct PriceAlertTargetChart: View {
         }
         .chartYScale(domain: domain)
         .chartXAxis {
-            AxisMarks(values: .automatic(desiredCount: 3)) { _ in
+            // Kept clear of the ends: a label on the last day runs into the
+            // price axis and gets clipped.
+            AxisMarks(values: [0.15, 0.5, 0.85].map {
+                firstDate.addingTimeInterval(lastDate.timeIntervalSince(firstDate) * $0)
+            }) { _ in
                 AxisValueLabel(format: .dateTime.month(.abbreviated).day())
                     .foregroundStyle(.gray)
             }
@@ -97,7 +107,7 @@ struct PriceAlertTargetChart: View {
                 AxisGridLine().foregroundStyle(.white.opacity(0.08))
                 AxisValueLabel {
                     if let amount = value.as(Double.self) {
-                        Text(amount, format: .currency(code: "USD"))
+                        Text(amount, format: .currency(code: "USD").precision(.fractionLength(axisFractionDigits)))
                             .foregroundStyle(.gray)
                     }
                 }
