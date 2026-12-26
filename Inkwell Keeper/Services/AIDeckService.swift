@@ -1585,7 +1585,7 @@ class AIDeckService {
             // Use the character name (before " - ") for matching to reduce false positives
             let characterName = cardNameLower.components(separatedBy: " - ").first ?? cardNameLower
             let matches = keywords.contains { keyword in
-                characterName.contains(keyword)
+                AIDeckRules.nameMatchesTheme(characterName, keyword: keyword)
             }
             if matches {
                 themed.append(card)

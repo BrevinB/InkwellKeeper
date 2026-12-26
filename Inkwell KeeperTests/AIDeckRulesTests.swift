@@ -141,6 +141,26 @@ struct AIDeckRulesTests {
         #expect(report.warnings.contains { $0.contains("inkable") })
     }
 
+    // MARK: - Theme matching
+
+    @Test("Theme keywords match whole words in character names")
+    func themeMatchesWholeWords() {
+        #expect(AIDeckRules.nameMatchesTheme("the twins", keyword: "twins"))
+        #expect(AIDeckRules.nameMatchesTheme("mickey mouse", keyword: "mickey"))
+        #expect(AIDeckRules.nameMatchesTheme("kuzco's palace", keyword: "kuzco's palace"))
+        #expect(AIDeckRules.nameMatchesTheme("hei hei", keyword: "hei hei"))
+    }
+
+    @Test("Ordinary description words don't match inside longer names")
+    func themeIgnoresSubstrings() {
+        // The Quick Idea "A fast aggro deck that wins by questing…" used to make
+        // The Twins the only priority character.
+        #expect(!AIDeckRules.nameMatchesTheme("the twins", keyword: "wins"))
+        #expect(!AIDeckRules.nameMatchesTheme("alice", keyword: "ice"))
+        #expect(!AIDeckRules.nameMatchesTheme("mickey mouse", keyword: "mouse mickey"))
+        #expect(!AIDeckRules.nameMatchesTheme("elsa", keyword: ""))
+    }
+
     // MARK: - Retry feedback
 
     @Test("A retry prompt carries the reason and the rejected list")
