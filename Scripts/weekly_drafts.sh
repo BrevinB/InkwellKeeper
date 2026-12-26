@@ -117,77 +117,9 @@ else
     echo "WARN: market reel generation skipped/failed"
 fi
 
-# Instagram week for insta-scheduler (marketing/weekly/):
-#   1. headless Claude plans 7 varied posts → marketing/weekly/plans/<date>.json
-#   2. make_week.py renders every image from brand templates and writes
-#      marketing/queue/<date>.yaml (enforcing 1 post/day + variety); one retry
-#      with the problems fed back if it fails
-#   3. headless Claude looks at every rendered image; anything off → hold:
+# Instagram week for insta-scheduler: plan, render, visual check → marketing/queue/<date>.yaml
+# (3 feed posts a day with a daily reel; see Scripts/weekly_ig.sh and marketing/weekly/PLAN_FORMAT.md).
 # `insta push` (run after this script by run_weekly.sh) then schedules it.
-QUEUE="marketing/queue/$DATE.yaml"
-PLAN="marketing/weekly/plans/$DATE.json"
-PY="$HOME/Developer/venv/bin/python3"   # Pillow with AVIF support (card art)
-if [ -f "$QUEUE" ]; then
-    echo "queue $QUEUE already exists — leaving it alone"
-elif [ ! -x "$PY" ]; then
-    echo "ERROR: $PY not found — can't render the IG week"
-else
-    mkdir -p marketing/queue marketing/weekly/plans
-    # Fresh screenshots from the simulator (non-fatal: falls back to the last ones).
-    "$PY" "$HOME/Developer/insta-scheduler/weekly/capture.py" inkwellkeeper \
-        && echo "captures: fresh" || echo "WARNING: capture failed; using previous captures"
-    PREV_PLANS=$(ls marketing/weekly/plans/*.json 2>/dev/null | grep -v "$DATE" | sort | tail -2 | tr '\n' ' ')
-    MARKET_MEDIA=$(ls "marketing/drafts/reels/$DATE/reel-market.mp4" "marketing/drafts/images/$DATE/ig-market-chart.png" 2>/dev/null | tr '\n' ' ')
-    PPROMPT="You plan Ink Well Keeper's Instagram for the week of Monday $DATE (Mon $DATE through Sunday).
-
-Read, in order: marketing/weekly/PLAN_FORMAT.md (the format and the rules), marketing/PLAYBOOK.md (voice, pillars, topic bank), $OUT (this week's drafts: the primary pillar, real market numbers and claim checks), marketing/3.6/release-notes.txt, marketing/captures/latest/index.json (this week's fresh app screenshots: open the ones you use), and the previous plans so you don't repeat them: ${PREV_PLANS:-none}.
-This week's market media: ${MARKET_MEDIA:-NONE rendered, so do not use market_reel or market_chart}.
-
-Plan 7 posts, one per day, with real variety: different types, different pillars, different cards. Lead the week with the drafts doc's primary pillar. Verify every card name exists by grepping Inkwell Keeper/Data/*.json for it. Never put a price in a spec. Only quote prices that are in the drafts doc.
-
-Output ONLY the JSON plan. No code fences, no commentary."
-    render_week() {
-        sed -i '' -e '/^```/d' "$PLAN" 2>/dev/null || true
-        "$PY" marketing/weekly/make_week.py "$PLAN"
-    }
-    run_claude "$PPROMPT" "$PLAN" 20
-    RENDER_OUT=$(render_week 2>&1); RC=$?
-    echo "$RENDER_OUT"
-    if [ $RC -ne 0 ]; then
-        echo "plan had problems — asking Claude to fix it once"
-        FIXPROMPT="$PPROMPT
-
-You already wrote $PLAN, and rendering it reported these problems:
-$RENDER_OUT
-
-Read $PLAN, fix every problem (swap unknown cards for ones that exist, shorten text that didn't fit, restore variety), and output the complete corrected JSON plan only."
-        run_claude "$FIXPROMPT" "$PLAN.fixed" 20
-        [ -s "$PLAN.fixed" ] && mv "$PLAN.fixed" "$PLAN"
-        RENDER_OUT=$(render_week 2>&1); RC=$?
-        echo "$RENDER_OUT"
-    fi
-    if [ -f "$QUEUE" ]; then
-        IMAGES=$(ls marketing/drafts/images/$DATE/wk-*.png 2>/dev/null | tr '\n' ' ')
-        QAPROMPT="You are the last check before these Instagram images are published automatically for Ink Well Keeper. Open and look at every one of these images: $IMAGES
-
-Check each for: text that is cut off, overlapping or running off the edge; cards or screenshots covering text; a layout that looks broken or mostly empty; misspellings; anything embarrassing or off-brand. Small stylistic preferences are fine. Only flag things a viewer would notice.
-
-Reply with exactly OK on the first line if all are fine. Otherwise reply with ISSUES on the first line, then one line per problem naming the file."
-        run_claude "$QAPROMPT" "$QUEUE.qa" 15
-        if head -1 "$QUEUE.qa" | grep -q '^OK'; then
-            echo "visual check: OK"
-        else
-            REASON=$(tail -n +2 "$QUEUE.qa" | tr '\n' ' ' | sed 's/"/\\"/g' | cut -c1-600)
-            [ -s "$QUEUE.qa" ] || REASON="the visual check didn't run"
-            "$PY" -c 'import sys,re; p=sys.argv[1]; s=open(p).read()
-if not re.search(r"^hold:", s, re.M): s=s.replace("account: inkwellkeeper\n", "account: inkwellkeeper\nhold: \"Visual check: "+sys.argv[2]+"\"\n", 1)
-open(p,"w").write(s)' "$QUEUE" "$REASON"
-            echo "visual check flagged issues — queue put on hold: $REASON"
-        fi
-        rm -f "$QUEUE.qa"
-    else
-        echo "ERROR: no IG queue was written for $DATE"
-    fi
-fi
+DRAFTS="$OUT" /bin/bash Scripts/weekly_ig.sh "$DATE" || echo "WARN: Instagram week failed (exit $?)"
 
 echo "=== run finished $(date) ==="

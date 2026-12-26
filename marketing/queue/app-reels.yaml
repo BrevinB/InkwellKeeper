@@ -1,0 +1,74 @@
+# App reels filmed hands-free on the simulator (ScreenshotRig launch args, see
+# marketing/captures/clips/index.json). Rendered by marketing/weekly/reels.py (app_reel).
+# Reviewed and released Dec 20, 2026.
+account: inkwellkeeper
+posts:
+  - at: 2026-12-21 16:00
+    type: reel
+    media: "../../marketing/drafts/images/app-reels/reel-binder-flip.mp4"
+    cover: "../../marketing/drafts/images/app-reels/reel-binder-flip-cover.png"
+    caption: |
+      Your binders, on a shelf. Pull one off and flip through it, page by page. 📚
+
+      The Bookshelf in Ink Well Keeper keeps every binder and box you own, with the cards in the pockets they're really in. So when you're hunting for that one Enchanted, you know which binder to open.
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana
+  - at: 2026-12-28 16:00
+    type: reel
+    media: "../../marketing/drafts/images/app-reels/reel-deck-build.mp4"
+    cover: "../../marketing/drafts/images/app-reels/reel-deck-build-cover.png"
+    caption: |
+      Watch an Amber/Steel deck come together, card by card. 🃏
+
+      As you add cards, the deck builder keeps score: the cost curve, whether it's Core legal, and what the cards you don't own yet would cost you.
+
+      What are you building for the new year? 👇
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #LorcanaTCG #LorcanaDecks #Lorcana
+  - at: 2026-12-22 16:00
+    type: reel
+    media: "../../marketing/drafts/images/app-reels/reel-import.mp4"
+    cover: "../../marketing/drafts/images/app-reels/reel-import-cover.png"
+    caption: |
+      Switching apps shouldn't mean typing in your whole collection again. 📥
+
+      Export from Dreamborn, Collectr, Lorcana HQ or the official Lorcana app, import the file into Ink Well Keeper, and every card lands in your collection.
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana
+  - at: 2026-12-23 16:00
+    type: reel
+    media: "../../marketing/drafts/images/app-reels/reel-rules.mp4"
+    cover: "../../marketing/drafts/images/app-reels/reel-rules-cover.png"
+    caption: |
+      "Can I challenge with a character the turn it's played?" Ask mid-game and get the answer, with the rule sections it comes from. ⚖️
+
+      (Short version: no, it's drying. Unless it has Rush.)
+
+      The Rules Assistant is part of Ink Well Keeper Pro.
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #LorcanaTCG #LorcanaRules #Lorcana
+  - at: 2026-12-26 16:00
+    type: reel
+    hold: true  # shows raw "## Part 1" markdown on screen; re-cut before posting
+    media: "../../marketing/drafts/images/app-reels/reel-ai-deck.mp4"
+    cover: "../../marketing/drafts/images/app-reels/reel-ai-deck-cover.png"
+    caption: |
+      Describe a deck in one line, pick your inks, and get a full 60-card list back, with a strategy and a Core legality check. ✨
+
+      This one: "A fast aggro deck that wins by questing with cheap characters," Amber/Steel.
+
+      What would you ask it for? 👇
+
+      The AI Deck Builder is part of Ink Well Keeper Pro.
+
+      Free on iOS & Android · link in bio
+
+      #DisneyLorcana #LorcanaTCG #LorcanaDecks #Lorcana

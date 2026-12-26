@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Already own it</title>
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0d1a33;color:#fff;font-family:-apple-system,"SF Pro Text"}
+#head{position:absolute;top:0;width:100%;height:270px;padding-top:150px;text-align:center;font-size:42px;font-weight:600;background:#0d1a33;border-bottom:2px solid #ffd70055;color:#ffd700}
+#log{position:absolute;left:0;width:100%;top:0}
+.m{position:absolute;max-width:760px;padding:26px 38px;font-size:56px;line-height:1.2;border-radius:46px}
+.me{right:110px;background:#8033cc;color:#fff;transform-origin:100% 100%}.them{left:50px;background:#2b3550;transform-origin:0 100%}
+.pic{padding:0;overflow:hidden;width:440px;height:614px;background:none}.pic img{width:100%;height:100%;display:block}
+.dots{letter-spacing:10px;color:#ffffffc0}
+#app{position:absolute;inset:0;background:#14131f;overflow:hidden}#shot{position:absolute;width:1206px;transform-origin:0 0}
+#cap{box-shadow:0 0 60px #ffd70077;position:absolute;left:50%;top:310px;white-space:nowrap;font-weight:800;font-size:92px;background:#ffd93b;color:#1d1a24;padding:14px 44px;border-radius:26px}
+#box{position:absolute;border:10px solid #ffd93b;border-radius:32px}
+#end{position:absolute;inset:0;color:#fff;text-align:center}
+#end h1{position:absolute;top:420px;width:100%;font:800 176px/.95 "Avenir Next Condensed";text-transform:uppercase}#end h1 i{display:block;font:italic 150px Baskerville;color:#ffd700;text-transform:none}
+#end img{position:absolute;left:390px;top:860px;width:300px;border-radius:68px;box-shadow:0 30px 70px #0006}
+#end p{position:absolute;top:1230px;width:100%;font-size:54px;font-weight:700;line-height:1.4}
+</style>
+<canvas id="brand" width="1080" height="1920" style="position:absolute;inset:0"></canvas><div id="log"></div><div id="head">lorcana group chat</div>
+<div id="app"><img id="shot"><div id="box"></div><div id="cap"></div></div>
+<div id="end"><canvas id="fx" width="1080" height="1920" style="position:absolute;inset:0"></canvas><h1>Know what<i>you own</i></h1><img id="icon"><p>Ink Well Keeper<br>Free on iOS &amp; Android</p></div>
+<script src="motion.js"></script><script>
+const APP=6.1,BACK=10.3,END=12.6;window.DURATION=15;
+// [time, side, text or image, y, disappears at]
+const M=window.SPEC?.messages?.map(m=>[...m.slice(0,4),m[4]==='BACK'?BACK:m[4],m[5]])??[[-.3,"me","guess what I just bought",330],[.55,"me",{img:"cindy"},470],[1.9,"them","wait",1110],[2.5,"them","don't you already have her?",1235],[3.7,"me","…no?",1440],
+ [4.6,"them","check your binder",330,,1],[5.3,"me","• • •",470,BACK,1],[BACK+.1,"me","so anyway",470,,1],[BACK+.7,"me","who wants an enchanted Cinderella",600,,1]];
+window.SFX=M.filter(m=>m[0]>=0).map(m=>({t:m[0],kind:"pop"})).concat([{t:APP,kind:"hit"},{t:8.1,kind:"hit"},{t:END,kind:"hit"}]);
+const els=M.map(m=>{const d=document.createElement("div");d.className="m "+m[1]+(m[2].img?" pic":"")+(m[2]==="• • •"?" dots":"");if(m[2].img){const i=new Image();i.src=art(m[2].img);d.append(i)}else d.textContent=m[2];$("log").append(d);return d});
+const SHOT=window.SPEC?.shot??"owned",CAPS=window.SPEC?.captions??["You have one.","Page 1, pocket 5."],FY=window.SPEC?.focus??[1880,2080];if(window.SPEC?.end){document.querySelector("#end h1").innerHTML=SPEC.end[0];document.querySelector("#end p").innerHTML=SPEC.end[1]}$("shot").src=art(SHOT);$("icon").src=art("icon");window.ready=loadImages([...M.filter(m=>m[2].img).map(m=>m[2].img),SHOT,"icon"]);
+// The screenshot is 1206x2622; A and B are the boxes to highlight: [x, y, w, h] in its pixels.
+const [A,B]=window.SPEC?.boxes??[[24,1968,1158,140],[24,2462,1158,150]];
+window.seek=t=>{
+ // The last messages scroll the earlier ones away.
+ const scroll=inOut(prog(t,4.45,4.75))*1300;
+ M.forEach((m,i)=>{const p=spring(t,m[0],10,14),e=els[i];e.style.top=m[3]+(m[5]?1300:0)-scroll+"px";e.style.visibility=t>=m[0]&&!(m[4]&&t>=m[4])?"visible":"hidden";e.style.transform=`scale(${.5+.5*p})`;e.style.opacity=clamp((t-m[0])*12)});
+ const inApp=t>=APP&&t<BACK;$("app").style.visibility=inApp?"visible":"hidden";
+ const v=t-APP,z=inOut(prog(v,.45,1.05)),g=inOut(prog(v,1.95,2.4));
+ const s=1080/1206,fy=lerp(1072,lerp(FY[0],FY[1],g),z),X=540-603*s,Y=960-fy*s+(1-outCubic(prog(v,0,.3)))*1900;
+ $("shot").style.transform=`translate(${X}px,${Y}px) scale(${s})`;
+ const f=v<2.2?A:B,q=spring(v,v<2.2?1.05:2.4);
+ Object.assign($("box").style,{left:X+f[0]*s+"px",top:Y+f[1]*s+"px",width:f[2]*s+"px",height:f[3]*s+"px",opacity:v>(v<2.2?1.05:2.4)&&!(v>1.95&&v<2.4)?1:0,transform:`scale(${1.05-.05*q})`});
+ $("cap").textContent=v<2.2?CAPS[0]:CAPS[1];$("cap").style.transform=`translateX(-50%) scale(${v>1.95&&v<2.4?0:q}) rotate(-2deg)`;
+ $("end").style.visibility=t>=END?"visible":"hidden";$("end").style.clipPath=`circle(${outCubic(prog(t,END,END+.45))*2300}px at 700px 800px)`;
+ if(!inApp)brandBackdrop($("brand"),t,{ink:INK.amethyst,y:1700,amp:70});
+ if(t>=END){brandBackdrop($("fx"),t,{ink:INK.amethyst,y:1010,amp:170,width:26,draw:outCubic(prog(t,END+.1,END+.9))});sparkleBurst($("fx"),t-END-.25,540,1010)}
+ $("icon").style.transform=`scale(${spring(t,END+.25)}) rotate(${Math.sin(t*2.5)*4}deg)`;
+};
+</script>

@@ -1,0 +1,113 @@
+{
+ "page": "chat",
+ "audio": null,
+ "art": {
+  "maui": {
+   "name": "Maui - Hero to All",
+   "variant": "Enchanted"
+  }
+ },
+ "spec": {
+  "shot": "rules",
+  "captions": [
+   "No. It's drying.",
+   "Unless it has Rush."
+  ],
+  "focus": [
+   1500,
+   1600
+  ],
+  "boxes": [
+   [
+    100,
+    1330,
+    1085,
+    225
+   ],
+   [
+    100,
+    1550,
+    1085,
+    475
+   ]
+  ],
+  "end": [
+   "Settle it<i>mid-game</i>",
+   "Rules Assistant<br>in Ink Well Keeper Pro"
+  ],
+  "messages": [
+   [
+    -0.3,
+    "them",
+    "I challenge with Maui",
+    330
+   ],
+   [
+    0.55,
+    "them",
+    {
+     "img": "maui"
+    },
+    470
+   ],
+   [
+    1.9,
+    "me",
+    "you JUST played him",
+    1110
+   ],
+   [
+    2.8,
+    "me",
+    "he's drying",
+    1235
+   ],
+   [
+    3.7,
+    "them",
+    "says who",
+    1360
+   ],
+   [
+    4.6,
+    "me",
+    "asking the app",
+    330,
+    null,
+    1
+   ],
+   [
+    5.3,
+    "them",
+    "• • •",
+    470,
+    "BACK",
+    1
+   ],
+   [
+    10.4,
+    "them",
+    "read Maui again",
+    470,
+    null,
+    1
+   ],
+   [
+    11.1,
+    "them",
+    "RUSH 😌",
+    600,
+    null,
+    1
+   ],
+   [
+    11.8,
+    "me",
+    "…good game",
+    740,
+    null,
+    1
+   ]
+  ]
+ }
+}

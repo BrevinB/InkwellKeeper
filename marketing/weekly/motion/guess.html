@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><title>Guess the card</title>
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:"Avenir Next Condensed";font-weight:800;text-transform:uppercase}
+.fill{position:absolute;inset:0}#bg{background-size:cover;filter:blur(60px) saturate(1.3);inset:-120px;opacity:.14}
+#crop{position:absolute;transform-origin:0 0;width:674px;height:940px}
+#shade{background:linear-gradient(#000b,#0000 32%,#0000 60%,#000c)}
+#ask{position:absolute;top:290px;width:100%;text-align:center;font-size:150px;line-height:.95;text-shadow:0 6px 40px #000a}
+#level{position:absolute;top:450px;left:50%;font-size:52px;padding:8px 34px;border-radius:99px;color:#1a0d26;background:#ffd700;box-shadow:0 0 40px #ffd70066}
+#ring{position:absolute;left:390px;top:1150px}
+#num{position:absolute;left:390px;top:1150px;width:300px;height:300px;line-height:300px;text-align:center;font-size:190px}
+#card{position:absolute;left:190px;top:330px;width:700px;height:976px;border-radius:34px;box-shadow:0 40px 110px #000c}
+#name{position:absolute;top:1345px;width:100%;text-align:center;font-size:104px;line-height:1}
+#ver{color:#ffd700;font:italic 60px Baskerville;text-transform:none;margin-top:6px}
+#flash{background:#ffe88a}
+#end h1{position:absolute;top:300px;width:100%;text-align:center;font-size:158px;line-height:.92}#end h1 i{display:block;font:italic 104px Baskerville;color:#ffd700;text-transform:none;margin-top:18px}
+.mini{position:absolute;top:735px;width:350px;height:488px;border-radius:18px;box-shadow:0 24px 50px #0006}
+#score{position:absolute;top:1260px;width:100%;text-align:center;font-size:92px;color:#ffd700}
+#by{position:absolute;top:1390px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:22px;font-size:42px;text-transform:none;white-space:nowrap;font-weight:600}
+#by img{width:84px;border-radius:19px}
+</style>
+<canvas id="brand" width="1080" height="1920" style="position:absolute;inset:0"></canvas><div id="bg" class="fill"></div><img id="crop"><div id="shade" class="fill"></div>
+<div id="ask">Who is this?</div><div id="level"></div>
+<svg id="ring" width="300" height="300"><circle cx="150" cy="150" r="132" fill="#1a0d26d9" stroke="#ffd70033" stroke-width="18"/><circle id="arc" cx="150" cy="150" r="132" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" transform="rotate(-90 150 150)"/></svg><div id="num"></div>
+<img id="card"><div id="name"><div id="nm"></div><div id="ver"></div></div>
+<div id="end" class="fill"><h1>How many<i>did you get?</i></h1><img class="mini"><img class="mini"><img class="mini"><div id="score">0 &nbsp;·&nbsp; 1 &nbsp;·&nbsp; 2 &nbsp;·&nbsp; 3</div><div id="by"><img id="icon">Ink Well Keeper · the Lorcana collection app</div></div>
+<canvas id="fx" width="1080" height="1920" style="position:absolute;inset:0"></canvas><div id="flash" class="fill"></div>
+<script src="motion.js"></script><script>
+// x, y: centre of the crop (0-1 of the card); from/to: crop width in card pixels.
+const ROUNDS=window.SPEC?.rounds??[
+ {id:"cheshire",name:"Cheshire Cat",ver:"Perplexing Feline",level:"Easy",ink:"emerald",x:.27,y:.27,from:95,to:150},
+ {id:"gus",name:"Gus",ver:"Champion of Cheese",level:"Medium",ink:"emerald",x:.66,y:.235,from:90,to:135},
+ {id:"tink",name:"Tinker Bell",ver:"Giant Fairy",level:"Hard",ink:"steel",x:.74,y:.24,from:110,to:165}];
+const ASK=2.4,LEN=4,END=LEN*3;window.DURATION=14.6;
+window.SFX=ROUNDS.flatMap((_,i)=>[0,.8,1.6].map(s=>({t:i*LEN+s,kind:"tick"})).concat({t:i*LEN+ASK,kind:"hit"})).concat({t:END,kind:"hit"});
+const minis=[...document.querySelectorAll(".mini")];minis.forEach((m,i)=>m.src=art(ROUNDS[i].id));$("icon").src=art("icon");
+let current=-1;const C=2*Math.PI*132;$("arc").setAttribute("stroke-dasharray",C);
+window.ready=loadImages([...ROUNDS.map(r=>r.id),"icon"]);
+window.seek=async t=>{
+ const i=Math.min(2,Math.floor(t/LEN)),r=ROUNDS[i],u=t-i*LEN,end=t>=END,asking=u<ASK&&!end;
+ if(i!==current){current=i;$("crop").src=$("card").src=art(r.id);$("bg").style.backgroundImage=`url("${art(r.id)}")`;$("nm").textContent=r.name;$("ver").textContent=r.ver;$("level").textContent=r.level;await Promise.all([$("crop").decode(),$("card").decode()]);}
+ const w=lerp(r.from,r.to,u/ASK),s=1080/w;
+ $("crop").style.transform=`translate(${540-r.x*674*s}px,${960-r.y*940*s}px) scale(${s})`;
+ for(const e of ["crop","shade","ask","level","ring","num"])$(e).style.visibility=asking?"visible":"hidden";
+ for(const e of ["card","name"])$(e).style.visibility=!asking&&!end?"visible":"hidden";
+ $("level").style.transform=`translateX(-50%) scale(${.4+.6*spring(u+.12,0)})`;
+ const k=Math.min(2,Math.floor(u/.8)),f=(u-k*.8)/.8;$("num").textContent=3-k;$("num").style.transform=`scale(${1.35-.35*outCubic(clamp(f*3))})`;
+ $("arc").setAttribute("stroke-dashoffset",C*clamp(u/ASK));$("arc").setAttribute("stroke","#ffd700");
+ const v=u-ASK,p=spring(v,0,8,11);
+ $("card").style.transform=`perspective(1800px) scale(${2.1-1.1*p}) rotateY(${(1-outCubic(clamp(v/.5)))*70+Math.sin(v*2.2)*7}deg) rotateZ(${-4*(1-p)}deg)`;
+ $("name").style.transform=`translateY(${(1-spring(v,.12))*160}px)`;$("name").style.opacity=clamp((v-.1)*8);
+ $("flash").style.opacity=end?.8*(1-clamp((t-END)*6)):v>=0?.9*(1-clamp(v*5)):0;
+ $("end").style.visibility=end?"visible":"hidden";
+ minis.forEach((m,j)=>{const q=spring(t,END+.08*j);m.style.left=[70,365,660][j]+"px";m.style.transform=`translateY(${(1-q)*900+[24,-14,24][j]}px) rotate(${[-7,0,7][j]*q+Math.sin(t*3+j)}deg)`;});
+ $("bg").style.visibility=asking||end?"hidden":"visible";$("brand").style.visibility=asking?"hidden":"visible";
+ brandBackdrop($("brand"),t,end?{ink:INK.amethyst,y:1640,draw:outCubic(prog(t,END,END+.7))}:{ink:INK[r.ink],y:830,amp:230,width:26,draw:outCubic(clamp(v/.55))});
+ brandBackdrop($("fx"),t,{clear:true,draw:0,sparkles:asking?14:0});if(!end)sparkleBurst($("fx"),v,540,820);else sparkleBurst($("fx"),t-END,540,940);
+ $("score").style.transform=`scale(${spring(t,END+.45)})`;
+};
+</script>

@@ -9,3 +9,13 @@ marketing/drafts/reels/
 marketing/drafts/*.mp4
 marketing/drafts/*.mov
 marketing/3.5/kit/
+
+# App screenshots and screen recordings for posts and reels (large, regenerable)
+marketing/captures/
+
+# Reel music: licensed for use in videos, not for redistribution. Sources in CREDITS.md
+marketing/brand/audio/*
+!marketing/brand/audio/CREDITS.md
+
+# Xcode window state
+*.xcuserstate

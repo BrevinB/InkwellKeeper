@@ -1,0 +1,23 @@
+{
+ "page": "hilo",
+ "audio": "sweet-september.m4a",
+ "art": {
+  "mim": {
+   "name": "Madam Mim - Purple Dragon",
+   "variant": "Enchanted"
+  },
+  "belle": {
+   "name": "Belle - Strange but Special",
+   "variant": "Enchanted"
+  },
+  "malefe": {
+   "name": "Maleficent - Mistress of All Evil",
+   "variant": "Enchanted"
+  },
+  "stitch626": {
+   "name": "Stitch - Experiment 626",
+   "variant": "Enchanted"
+  }
+ },
+ "spec": {}
+}

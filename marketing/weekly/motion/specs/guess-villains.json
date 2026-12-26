@@ -1,0 +1,46 @@
+{
+ "page": "guess",
+ "audio": "hazy-after-hours.m4a",
+ "art": {
+  "cruella": "Cruella De Vil - Miserable as Usual",
+  "hook": "Captain Hook - Forceful Duelist",
+  "jafar": "Jafar - Keeper of Secrets"
+ },
+ "spec": {
+  "rounds": [
+   {
+    "id": "cruella",
+    "name": "Cruella De Vil",
+    "ver": "Miserable as Usual",
+    "level": "Easy",
+    "ink": "emerald",
+    "x": 0.28,
+    "y": 0.32,
+    "from": 90,
+    "to": 140
+   },
+   {
+    "id": "hook",
+    "name": "Captain Hook",
+    "ver": "Forceful Duelist",
+    "level": "Medium",
+    "ink": "steel",
+    "x": 0.8,
+    "y": 0.3,
+    "from": 85,
+    "to": 130
+   },
+   {
+    "id": "jafar",
+    "name": "Jafar",
+    "ver": "Keeper of Secrets",
+    "level": "Hard",
+    "ink": "amethyst",
+    "x": 0.45,
+    "y": 0.3,
+    "from": 80,
+    "to": 120
+   }
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "page": "guess",
+ "audio": "better-times-are-coming.m4a",
+ "art": {
+  "baymax": "Baymax - Personal Healthcare Companion",
+  "kuzco": "Kuzco - Temperamental Emperor",
+  "robin": "Robin Hood - Unrivaled Archer"
+ },
+ "spec": {
+  "rounds": [
+   {
+    "id": "baymax",
+    "name": "Baymax",
+    "ver": "Personal Healthcare Companion",
+    "level": "Easy",
+    "ink": "sapphire",
+    "x": 0.24,
+    "y": 0.4,
+    "from": 90,
+    "to": 140
+   },
+   {
+    "id": "kuzco",
+    "name": "Kuzco",
+    "ver": "Temperamental Emperor",
+    "level": "Medium",
+    "ink": "emerald",
+    "x": 0.25,
+    "y": 0.42,
+    "from": 85,
+    "to": 130
+   },
+   {
+    "id": "robin",
+    "name": "Robin Hood",
+    "ver": "Unrivaled Archer",
+    "level": "Hard",
+    "ink": "sapphire",
+    "x": 0.6,
+    "y": 0.3,
+    "from": 80,
+    "to": 120
+   }
+  ]
+ }
+}

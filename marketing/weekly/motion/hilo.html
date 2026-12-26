@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Higher or lower</title>
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0d1a33;color:#fff;font-family:"Avenir Next Condensed";font-weight:800;text-align:center}
+#brand,#fx{position:absolute;inset:0}.full{position:absolute;inset:0}
+h1{position:absolute;top:290px;width:100%;font-size:150px;line-height:.9;text-transform:uppercase}h1 i{display:block;font:italic 104px Baskerville;color:#ffd700;text-transform:none;margin-top:10px}
+.card{position:absolute;top:600px;width:450px;transform-origin:50% 100%}.card img{width:450px;height:628px;border-radius:24px;box-shadow:0 30px 80px #000a;display:block}
+.nm{font-size:46px;line-height:1.05;margin-top:24px;text-transform:uppercase;height:50px;white-space:nowrap}.pr{font-size:112px;line-height:1.1;color:#ffd700}
+#btn{position:absolute;top:1462px;width:100%;display:flex;justify-content:center;gap:34px;font-size:56px;text-transform:uppercase}#btn b{padding:12px 46px;border-radius:99px;border:5px solid #ffd700;color:#ffd700;background:#1a0d26cc}#btn b.on{background:#ffd700;color:#1a0d26}
+#bar{position:absolute;left:90px;top:556px;height:14px;border-radius:9px;background:#ffd700}
+#src{position:absolute;top:1590px;width:100%;font:600 32px "Avenir Next";color:#cfc6e6}
+#end h1{top:480px;font-size:170px}#end img{position:absolute;left:390px;top:880px;width:300px;border-radius:68px}#end p{position:absolute;top:1230px;width:100%;font-size:54px;line-height:1.3}
+</style>
+<canvas id="brand" width="1080" height="1920"></canvas>
+<div id="game" class="full"><h1>Higher or<i>lower?</i></h1><div id="bar"></div><div id="cards"></div><div id="btn"><b id="hi">▲ Higher</b><b id="lo">▼ Lower</b></div><div id="src"></div></div>
+<canvas id="fx" width="1080" height="1920"></canvas>
+<div id="end" class="full"><h1>How many<i>did you get?</i></h1><img id="icon"><p>Every card's price history<br>in Ink Well Keeper</p></div>
+<script src="motion.js"></script><script>
+// SPEC (from build.py): {cards: [{id, name, price, ink} x4], source: "TCGplayer market · Dec 21"}
+const K=SPEC.cards,R=3.7,ASK=2.1,END=R*3;window.DURATION=END+2.7;
+window.SFX=[0,1,2].flatMap(i=>[0,.7,1.4].map(s=>({t:i*R+s,kind:"tick"})).concat({t:i*R+ASK+.45,kind:"hit"})).concat({t:END,kind:"hit"});
+const usd=v=>"$"+Math.round(v).toLocaleString("en-US");
+const els=K.map(k=>{const d=document.createElement("div");d.className="card";d.innerHTML=`<img src="${art(k.id)}"><div class="nm"></div><div class="pr"></div>`;d.querySelector(".nm").textContent=k.name;$("cards").append(d);return d});
+$("src").textContent="Enchanted printings · "+SPEC.source;$("icon").src=art("icon");window.ready=loadImages([...K.map(k=>k.id),"icon"]);
+window.seek=t=>{
+ const end=t>=END,i=Math.min(2,Math.floor(t/R)),u=t-i*R,slide=inOut(prog(u,R-.4,R)),shown=u-ASK,higher=K[i+1].price>K[i].price;
+ $("game").style.visibility=end?"hidden":"visible";$("end").style.visibility=end?"visible":"hidden";
+ els.forEach((e,j)=>{const pos=j-i-(i<2?slide:0);e.style.left=70+pos*490+"px";e.style.visibility=!end&&pos>-1&&pos<1.99?"visible":"hidden";
+  const mystery=j===i+1,pop=mystery?spring(shown,.4):0,roll=outCubic(prog(shown,0,.45));
+  e.style.transform=`perspective(1600px) rotateY(${Math.sin(t*1.7+j)*6}deg) scale(${mystery?1+.06*pop*(1-slide):1})`;
+  e.querySelector(".pr").textContent=j<=i?usd(K[j].price):mystery&&shown>=0?usd(K[j].price*roll):"?";});
+ $("bar").style.width=900*(1-clamp(u/ASK))+"px";
+ const done=shown>=.4;for(const[id,win]of[["hi",higher],["lo",!higher]]){$(id).className=done&&win?"on":"";$(id).style.opacity=done&&!win?.3:1;$(id).style.transform=`scale(${done&&win?1+.12*spring(shown,.4):1+.03*Math.sin(t*9+(id==="hi"?0:3))})`;}
+ brandBackdrop($("brand"),t,end?{ink:INK.amethyst,y:1030,amp:170,width:26,draw:outCubic(prog(t,END,END+.8))}:{ink:INK[K[i+1].ink]??INK.gold,y:940,amp:260,width:26});
+ $("fx").getContext("2d").clearRect(0,0,1080,1920);sparkleBurst($("fx"),end?t-END-.2:shown-.4,end?540:785,end?1030:910);
+ $("icon").style.transform=`scale(${spring(t,END+.2)}) rotate(${Math.sin(t*2.5)*4}deg)`;
+};
+</script>
