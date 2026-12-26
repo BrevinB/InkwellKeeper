@@ -16,13 +16,16 @@ data class LorcanaSet(
 ) {
     val releaseDateFormatted: String
         get() {
-            val day = ReleaseSchedule.releaseDay(releaseDate) ?: return releaseDate ?: "Unknown"
+            val day = ReleaseSchedule.releaseDay(releaseDate) ?: return "TBA"
             return day.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
         }
 
     /** Whether this set hasn't reached its release day yet (see [ReleaseSchedule]). */
     fun isUpcoming(today: LocalDate = LocalDate.now()): Boolean =
-        ReleaseSchedule.isUpcoming(releaseDate, today)
+        ReleaseSchedule.isUpcoming(releaseDate, today, isReleased)
+
+    /** Announced but not yet dated, so the UI says "Coming Soon" instead of a date. */
+    val hasAnnouncedDate: Boolean get() = ReleaseSchedule.releaseDay(releaseDate) != null
 
     /** Main sets have a number; promo and special collections don't. */
     val isMainSet: Boolean get() = setNumber?.toIntOrNull() != null

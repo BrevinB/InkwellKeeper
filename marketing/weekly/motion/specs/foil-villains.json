@@ -1,0 +1,52 @@
+{
+ "page": "foil",
+ "audio": "hazy-after-hours.m4a",
+ "art": {
+  "ursula": {
+   "name": "Ursula - Deceiver of All",
+   "variant": "Enchanted"
+  },
+  "malefe": {
+   "name": "Maleficent - Mistress of All Evil",
+   "variant": "Enchanted"
+  },
+  "hades": {
+   "name": "Hades - Infernal Schemer",
+   "variant": "Enchanted"
+  },
+  "mim": {
+   "name": "Madam Mim - Purple Dragon",
+   "variant": "Enchanted"
+  }
+ },
+ "spec": {
+  "shot": "det-malef",
+  "headline": "Tilt your phone",
+  "cards": [
+   [
+    "ursula",
+    "#7fdc6a",
+    "Villains",
+    "emerald"
+   ],
+   [
+    "malefe",
+    "#b5f03c",
+    "get",
+    "amethyst"
+   ],
+   [
+    "hades",
+    "#5fb4ff",
+    "the best",
+    "sapphire"
+   ],
+   [
+    "mim",
+    "#ff6a8c",
+    "foils.",
+    "amethyst"
+   ]
+  ]
+ }
+}

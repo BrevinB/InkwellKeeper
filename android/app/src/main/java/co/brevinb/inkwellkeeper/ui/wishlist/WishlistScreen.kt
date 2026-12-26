@@ -1,5 +1,10 @@
 package co.brevinb.inkwellkeeper.ui.wishlist
 
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.foundation.layout.Box
+import co.brevinb.inkwellkeeper.data.SetsDataManager
+import co.brevinb.inkwellkeeper.model.CardListFilter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -35,11 +40,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import co.brevinb.inkwellkeeper.model.CardFilter
-import co.brevinb.inkwellkeeper.model.InkColorFilter
 import co.brevinb.inkwellkeeper.model.LorcanaCard
 import co.brevinb.inkwellkeeper.model.SortOption
-import co.brevinb.inkwellkeeper.model.VariantFilter
 import co.brevinb.inkwellkeeper.ui.LocalApp
 import co.brevinb.inkwellkeeper.ui.collection.CollectionFilter
 import co.brevinb.inkwellkeeper.ui.components.AsyncPriceView
@@ -63,23 +65,40 @@ fun WishlistScreen() {
     val app = LocalApp.current
     val nav = LocalNav.current
     var search by rememberSaveable { mutableStateOf("") }
-    var filter by rememberSaveable { mutableStateOf(CardFilter.ALL) }
-    var ink by rememberSaveable { mutableStateOf(InkColorFilter.ALL) }
-    var variant by rememberSaveable { mutableStateOf(VariantFilter.ALL) }
+    var filters by rememberSaveable(stateSaver = CardListFilter.Saver) { mutableStateOf(CardListFilter()) }
     var sort by rememberSaveable { mutableStateOf(SortOption.RECENTLY_ADDED) }
+    var addMenu by remember { mutableStateOf(false) }
+    var showAddFranchise by rememberSaveable { mutableStateOf(false) }
     val all = app.collection.wishlistCards
-    val cards = remember(all, search, filter, ink, variant, sort) { CollectionFilter.apply(all, search, filter, ink, variant, sort, null) }
+    val options = remember(all, SetsDataManager.isDataLoaded) {
+        CardListFilter.options(all, SetsDataManager.sets.map { it.name }, SetsDataManager::franchise)
+    }
+    val cards = remember(all, search, filters, sort, SetsDataManager.isDataLoaded) { CollectionFilter.apply(all, search, filters, sort, null) }
 
     InkwellScaffold(
         title = "Wishlist",
         large = true,
         showBack = true,
-        actions = { IconButton(onClick = { nav.navigate(Routes.search(wishlist = true)) }) { Icon(Icons.Filled.Add, contentDescription = "Add to wishlist") } },
+        actions = {
+            Box {
+                IconButton(onClick = { addMenu = true }) { Icon(Icons.Filled.Add, contentDescription = "Add to wishlist") }
+                DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
+                    DropdownMenuItem(text = { Text("Add Card") }, onClick = {
+                        addMenu = false
+                        nav.navigate(Routes.search(wishlist = true))
+                    })
+                    DropdownMenuItem(text = { Text("Add a Franchise…") }, onClick = {
+                        addMenu = false
+                        showAddFranchise = true
+                    })
+                }
+            }
+        },
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             Column(Modifier.background(LorcanaDark.copy(alpha = 0.3f)).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SearchBar(search, { search = it })
-                FilterBar(filter, { filter = it }, ink, { ink = it }, variant, { variant = it }, sort, { sort = it })
+                FilterBar(filters, { filters = it }, sort, { sort = it }, setOptions = options.first, franchiseOptions = options.second)
             }
             if (cards.isEmpty()) {
                 EmptyState(Icons.Filled.StarBorder, "Your Wishlist is Empty", "Add cards you're hoping to find!")
@@ -90,6 +109,7 @@ fun WishlistScreen() {
             }
         }
     }
+    if (showAddFranchise) AddFranchiseSheet(onDismiss = { showAddFranchise = false })
 }
 
 @Composable

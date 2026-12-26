@@ -165,6 +165,18 @@ struct BinderView: View {
         .onChange(of: container.binderLayout) { _, layout in
             model.updateLayout(layout)
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .task {
+            // Filming rig: leaf through the binder hands-free.
+            guard let name = ScreenshotRig.demoBinderName,
+                  name == container.name || name == "YES" || name == "1" else { return }
+            try? await Task.sleep(for: .seconds(2.2))
+            for _ in 0..<3 where model.canGoForward {
+                model.requestTurn(forward: true)
+                try? await Task.sleep(for: .seconds(1.5))
+            }
+        }
+        #endif
         .task(id: "\(container.linkedSetName ?? "")|\(container.hasFoilPockets)|\(container.sheetCount)|\(container.pocketsPerPage)") {
             ghostsBySlot = storageManager.checklistGhosts(for: container)
         }

@@ -152,6 +152,27 @@ struct ChangelogEntry {
 // Add new versions at the top of this array
 private let changelogEntries: [ChangelogEntry] = [
     ChangelogEntry(
+        version: "3.6.1",
+        date: "December 2026",
+        features: [
+            "One-tap price alerts: tap −10% next to any card's price to hear when it gets cheaper, no setup needed",
+            "New promo cards from Promo Set PD1",
+            "Promo Set RPH: the 7 Hyperia City launch promos",
+            "Into the Inkdark, Cosmic Quest, and EPCOT Festival of the Arts 2027 now appear in Sets as Coming Soon",
+            "Filter your Collection, Wishlist and card search by franchise, set and rarity",
+            "Add a whole franchise to your Wishlist at once: tap + and choose Add a Franchise"
+        ],
+        improvements: [
+            "The \"Want to know when it gets cheaper?\" offer now shows up less often, and only for cards worth watching"
+        ],
+        bugFixes: [
+            "Dual-ink cards now show up when building a deck, and in Collection and Wishlist ink filters",
+            "The Songs filter now finds songs, and there's a new Locations filter",
+            "Price alert charts on high-value cards no longer cut off the target price or dates"
+        ],
+        inProgress: []
+    ),
+    ChangelogEntry(
         version: "3.6.0",
         date: "November 2026",
         features: [

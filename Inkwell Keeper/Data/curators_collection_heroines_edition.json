@@ -19,7 +19,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Little Mermaid",
       "inkColor": "Amber"
     },
     {
@@ -38,7 +38,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Amethyst"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": "Emerald"
     },
     {
@@ -76,7 +76,7 @@
       "strength": 2,
       "willpower": 6,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Mulan",
       "inkColor": "Ruby"
     },
     {
@@ -95,7 +95,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Sapphire"
     },
     {
@@ -114,7 +114,7 @@
       "strength": 4,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Peter Pan",
       "inkColor": "Steel"
     }
   ]

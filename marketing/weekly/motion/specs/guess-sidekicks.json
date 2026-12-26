@@ -1,0 +1,46 @@
+{
+ "page": "guess",
+ "audio": "sleepy-cat.m4a",
+ "art": {
+  "abu": "Abu - Mischievous Monkey",
+  "mushu": "Mushu - Majestic Dragon",
+  "lumiere": "Lumiere - Hotheaded Candelabra"
+ },
+ "spec": {
+  "rounds": [
+   {
+    "id": "abu",
+    "name": "Abu",
+    "ver": "Mischievous Monkey",
+    "level": "Easy",
+    "ink": "ruby",
+    "x": 0.42,
+    "y": 0.36,
+    "from": 100,
+    "to": 150
+   },
+   {
+    "id": "mushu",
+    "name": "Mushu",
+    "ver": "Majestic Dragon",
+    "level": "Medium",
+    "ink": "ruby",
+    "x": 0.45,
+    "y": 0.33,
+    "from": 90,
+    "to": 140
+   },
+   {
+    "id": "lumiere",
+    "name": "Lumiere",
+    "ver": "Hotheaded Candelabra",
+    "level": "Hard",
+    "ink": "ruby",
+    "x": 0.21,
+    "y": 0.38,
+    "from": 80,
+    "to": 125
+   }
+  ]
+ }
+}

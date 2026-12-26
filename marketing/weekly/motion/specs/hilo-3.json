@@ -1,0 +1,23 @@
+{
+ "page": "hilo",
+ "audio": "sleepy-cat.m4a",
+ "art": {
+  "jasmine": {
+   "name": "Jasmine - Fearless Princess",
+   "variant": "Enchanted"
+  },
+  "kida": {
+   "name": "Kida - Protector of Atlantis",
+   "variant": "Enchanted"
+  },
+  "lilo": {
+   "name": "Lilo - Causing an Uproar",
+   "variant": "Enchanted"
+  },
+  "ariel": {
+   "name": "Ariel - Collector of Oddities",
+   "variant": "Enchanted"
+  }
+ },
+ "spec": {}
+}

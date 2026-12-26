@@ -15,7 +15,8 @@ object SpoilerSettings {
 
     fun isHidden(setName: String): Boolean {
         if (AppSettings.showAllSpoilers || setName in AppSettings.revealedSetNames) return false
-        return ReleaseSchedule.isUpcoming(SetsDataManager.getSet(setName)?.releaseDate)
+        val set = SetsDataManager.getSet(setName) ?: return false
+        return ReleaseSchedule.isUpcoming(set.releaseDate, isReleased = set.isReleased)
     }
 
     fun isHidden(card: LorcanaCard): Boolean = card.id !in revealedCardIds && isHidden(card.setName)

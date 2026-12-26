@@ -12,9 +12,9 @@ struct CollectionView: View {
     @Environment(StorageManager.self) private var storageManager
     @Binding var selectedTab: Int
     @State private var searchText = ""
-    @State private var selectedFilter: CardFilter = .all
-    @State private var selectedInkColor: InkColorFilter = .all
-    @State private var selectedVariant: VariantFilter = .all
+    @State private var filters = CardListFilter()
+    @State private var setOptions: [String] = []
+    @State private var franchiseOptions: [String] = []
     @State private var sortOption: SortOption = .recentlyAdded
     @State private var showingManualAdd = false
     @State private var showingBulkImport = false
@@ -35,10 +35,10 @@ struct CollectionView: View {
                 VStack(spacing: 12) {
                     SearchBar(text: $searchText)
                     FilterBar(
-                        selectedFilter: $selectedFilter,
-                        selectedInkColor: $selectedInkColor,
-                        selectedVariant: $selectedVariant,
-                        sortOption: $sortOption
+                        filters: $filters,
+                        sortOption: $sortOption,
+                        setOptions: setOptions,
+                        franchiseOptions: franchiseOptions
                     )
                     if !collectionManager.collectedCards.isEmpty {
                         StorageShelfView(
@@ -119,9 +119,7 @@ struct CollectionView: View {
             #endif
         }
         .onChange(of: searchText) { recomputeFilteredCards() }
-        .onChange(of: selectedFilter) { recomputeFilteredCards() }
-        .onChange(of: selectedInkColor) { recomputeFilteredCards() }
-        .onChange(of: selectedVariant) { recomputeFilteredCards() }
+        .onChange(of: filters) { recomputeFilteredCards() }
         .onChange(of: sortOption) { recomputeFilteredCards() }
         .onChange(of: showUnsortedOnly) { recomputeFilteredCards() }
         .onChange(of: storageManager.storedQuantityByIdentity) { recomputeFilteredCards() }
@@ -172,37 +170,15 @@ struct CollectionView: View {
             cards = cards.filter { unsortedByIdentity[CollectionManager.identityKey(for: $0)] != nil }
         }
         
-        if !searchText.isEmpty {
-            cards = cards.filter { card in
-                card.name.localizedStandardContains(searchText) ||
-                card.cardText.localizedStandardContains(searchText)
-            }
-        }
-        
-        switch selectedFilter {
-        case .all:
-            break
-        case .character:
-            cards = cards.filter { $0.type == "Character" }
-        case .action:
-            cards = cards.filter { $0.type == "Action" }
-        case .item:
-            cards = cards.filter { $0.type == "Item" }
-        case .song:
-            cards = cards.filter { $0.type == "Song" }
-        }
-        
-        if selectedInkColor != .all {
-            cards = cards.filter { card in
-                guard let inkColor = card.inkColor else { return false }
-                let colors = inkColor.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
-                return colors.contains(selectedInkColor.rawValue)
-            }
-        }
-        
-        if selectedVariant != .all {
-            cards = cards.filter { selectedVariant.matches($0.variant) }
-        }
+        let dataManager = SetsDataManager.shared
+        let options = CardListFilter.options(
+            for: cards,
+            setOrder: dataManager.sets.map(\.name),
+            franchiseOf: dataManager.franchise(for:)
+        )
+        setOptions = options.sets
+        franchiseOptions = options.franchises
+        cards = filters.apply(to: cards, searchText: searchText, franchiseOf: dataManager.franchise(for:))
         
         switch sortOption {
         case .recentlyAdded:

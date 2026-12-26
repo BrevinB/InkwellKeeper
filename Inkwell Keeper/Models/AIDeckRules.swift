@@ -61,6 +61,22 @@ enum AIDeckRules {
         return Set(parts)
     }
 
+    /// Whether a theme keyword from the player's description names this character. Whole
+    /// words only: a plain substring check let "wins" pull in "The Twins" and "ice" pull in
+    /// "Alice", and those strays then filled every character slot as priority characters.
+    static func nameMatchesTheme(_ characterName: String, keyword: String) -> Bool {
+        let nameWords = words(in: characterName)
+        let keywordWords = words(in: keyword)
+        guard !keywordWords.isEmpty, keywordWords.count <= nameWords.count else { return false }
+        return (0...(nameWords.count - keywordWords.count)).contains { start in
+            Array(nameWords[start..<start + keywordWords.count]) == keywordWords
+        }
+    }
+
+    private static func words(in text: String) -> [Substring] {
+        text.lowercased().split { !$0.isLetter && !$0.isNumber }
+    }
+
     /// Whether a card can go in a deck limited to `allowedColors`. A dual-ink card is only
     /// legal when the deck plays both of its inks.
     static func fits(inkColor: String?, allowedColors: Set<String>) -> Bool {

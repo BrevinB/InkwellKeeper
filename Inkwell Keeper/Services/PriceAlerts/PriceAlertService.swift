@@ -77,6 +77,8 @@ final class PriceAlertService {
 
     /// The card to offer an alert on after it was added to the wishlist, or
     /// nil when it already has one or the user keeps waving the offer off.
+    private var hasOfferedWishlistAlertThisSession = false
+
     func wishlistOfferCandidate(_ card: LorcanaCard) -> LorcanaCard? {
         let cardId = card.id
         let existing = (try? container?.mainContext.fetchCount(
@@ -84,9 +86,13 @@ final class PriceAlertService {
         )) ?? 0
         let offer = PriceAlertRules.shouldOfferWishlistAlert(
             hasAlert: existing > 0,
-            ignoredOffers: defaults.integer(forKey: Keys.ignoredWishlistOffers)
+            ignoredOffers: defaults.integer(forKey: Keys.ignoredWishlistOffers),
+            offeredThisSession: hasOfferedWishlistAlertThisSession,
+            price: card.price
         )
-        return offer ? card : nil
+        guard offer else { return nil }
+        hasOfferedWishlistAlertThisSession = true
+        return card
     }
 
     func recordWishlistOffer(accepted: Bool) {

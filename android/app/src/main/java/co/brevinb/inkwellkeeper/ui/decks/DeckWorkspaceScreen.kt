@@ -1,5 +1,6 @@
 package co.brevinb.inkwellkeeper.ui.decks
 
+import co.brevinb.inkwellkeeper.model.CardInks
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -390,16 +391,15 @@ private fun BuilderBrowser(deck: Deck, modifier: Modifier) {
         }
         val deckInks = deck.deckInkColors
         if (deckInks.isNotEmpty()) {
-            list = list.filter { card ->
-                val cardInk = card.inkColor ?: return@filter true
-                deckInks.any { it.rawValue.equals(cardInk, ignoreCase = true) }
-            }
+            // Dual-ink cards show when the deck plays both of their inks.
+            val deckInkSet = deckInks.toSet()
+            list = list.filter { CardInks.fits(it.inkColor, deckInkSet) }
         }
         if (search.isNotEmpty()) list = list.filter { it.name.contains(search, true) || it.type.contains(search, true) }
         if (ownedOnly) {
             list = list.filter { app.collection.isCardCollected(it.id) || app.collection.isCardCollectedByName(it.name, it.setName, it.variant) }
         }
-        ink?.let { i -> list = list.filter { it.inkColor.equals(i.rawValue, ignoreCase = true) } }
+        ink?.let { i -> list = list.filter { CardInks.matches(it.inkColor, i) } }
         cost?.let { c -> list = list.filter { it.cost == c } }
         list.sortedBy { it.name }
     }

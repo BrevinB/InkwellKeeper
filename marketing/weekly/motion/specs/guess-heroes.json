@@ -1,0 +1,46 @@
+{
+ "page": "guess",
+ "audio": "sweet-september.m4a",
+ "art": {
+  "moana": "Moana - Of Motunui",
+  "simba": "Simba - Protective Cub",
+  "mickey": "Mickey Mouse - Brave Little Tailor"
+ },
+ "spec": {
+  "rounds": [
+   {
+    "id": "moana",
+    "name": "Moana",
+    "ver": "Of Motunui",
+    "level": "Easy",
+    "ink": "amber",
+    "x": 0.33,
+    "y": 0.37,
+    "from": 90,
+    "to": 140
+   },
+   {
+    "id": "simba",
+    "name": "Simba",
+    "ver": "Protective Cub",
+    "level": "Medium",
+    "ink": "amber",
+    "x": 0.3,
+    "y": 0.4,
+    "from": 85,
+    "to": 130
+   },
+   {
+    "id": "mickey",
+    "name": "Mickey Mouse",
+    "ver": "Brave Little Tailor",
+    "level": "Hard",
+    "ink": "ruby",
+    "x": 0.24,
+    "y": 0.28,
+    "from": 80,
+    "to": 120
+   }
+  ]
+ }
+}

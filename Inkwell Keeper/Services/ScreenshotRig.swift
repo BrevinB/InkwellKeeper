@@ -11,6 +11,12 @@
 //      -rulesQuestion "…"      Rules: asks this question when the assistant is ready.
 //      -demoImport YES         Collection: opens Bulk Import and imports a Dreamborn
 //                              CSV made from the current collection.
+//      -demoDeckBuild YES      Decks: opens a fresh Amber/Steel deck and adds its
+//                              cards one at a time, then shows the finished list.
+//      -demoBinder "Name"      Bookshelf: pulls this binder off the shelf, opens it
+//                              and turns its pages. YES picks the first binder.
+//      -demoAIBuild YES        Decks: opens the AI Deck Builder, types a prompt, picks
+//                              Amber/Steel aggro and generates live (needs the AI key).
 //
 
 #if DEBUG && targetEnvironment(simulator)
@@ -19,6 +25,63 @@ import Foundation
 @MainActor
 enum ScreenshotRig {
     private static let demoDeckName = "Amber Steel Aggro"
+    static let demoBuildDeckName = "Amber Steel Tempo"
+
+    static var playsDeckBuild: Bool {
+        UserDefaults.standard.bool(forKey: "demoDeckBuild")
+    }
+
+    static var playsAIBuild: Bool {
+        UserDefaults.standard.bool(forKey: "demoAIBuild")
+    }
+
+    /// The prompt `-demoAIBuild` types into the AI Deck Builder.
+    static let aiBuildPrompt = "A fast aggro deck that wins by questing with cheap characters"
+
+    /// The binder `-demoBinder` names, or nil when the flag isn't set.
+    static var demoBinderName: String? {
+        UserDefaults.standard.string(forKey: "demoBinder")
+    }
+
+    /// A fresh, empty copy of the deck `-demoDeckBuild` fills in, replacing any left
+    /// from an earlier take.
+    static func freshBuildDeck(deckManager: DeckManager) -> Deck? {
+        guard playsDeckBuild else { return nil }
+        for old in deckManager.decks where old.name == demoBuildDeckName {
+            deckManager.deleteDeck(old)
+        }
+        return deckManager.createDeck(
+            name: demoBuildDeckName,
+            format: .coreConstructed,
+            inkColors: [.amber, .steel],
+            archetype: .aggro
+        )
+    }
+
+    /// Fifteen Core-legal Amber or Steel cards from the catalog, cheapest first, with
+    /// how many copies each goes in at: a 60-card list with a believable curve.
+    static func buildDeckCards() -> [(card: LorcanaCard, copies: Int)] {
+        let cards = SetsDataManager.shared.getAllCards()
+        let legalSets = LorcanaSetRegistry.coreLegalSets
+        let banned = Set(LorcanaSetRegistry.coreBannedCards)
+        var seen = Set<String>()
+        let pool = cards
+            .filter { card in
+                guard let ink = card.inkColor, ink == "Amber" || ink == "Steel" else { return false }
+                return legalSets.contains(card.setName) && !banned.contains(card.name)
+                    && (1...6).contains(card.cost) && card.inkwell != false && card.variant == .normal
+            }
+            .sorted { ($0.cost, $0.name) < ($1.cost, $1.name) }
+            .filter { seen.insert($0.name).inserted }
+
+        // Roughly the curve aggro wants: heavy at 1–3, a few top-end cards.
+        let wanted = [1: 2, 2: 4, 3: 4, 4: 3, 5: 1, 6: 1]
+        var picked: [LorcanaCard] = []
+        for (cost, count) in wanted.sorted(by: { $0.key < $1.key }) {
+            picked += pool.filter { $0.cost == cost }.prefix(count)
+        }
+        return picked.prefix(15).map { (card: $0, copies: 4) }
+    }
 
     static var rulesQuestion: String? {
         UserDefaults.standard.string(forKey: "rulesQuestion")

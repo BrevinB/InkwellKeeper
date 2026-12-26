@@ -15,6 +15,7 @@ struct PriceAlertToolbarButton: View {
 
     @Query private var alerts: [PriceAlert]
     @State private var editing: PriceAlertEditTarget?
+    @State private var quickRequested = false
 
     init(card: LorcanaCard) {
         self.card = card
@@ -30,7 +31,14 @@ struct PriceAlertToolbarButton: View {
         ) {
             editing = target
         }
-        .popoverTip(PriceAlertBellTip(), arrowEdge: .top)
+        .popoverTip(PriceAlertBellTip(), arrowEdge: .top) { action in
+            if action.id == PriceAlertBellTip.quickDropActionId, target.alert == nil {
+                quickRequested = true
+            }
+        }
+        .priceAlertQuickCreate(card: card, source: "tipQuick", isRequested: $quickRequested) {
+            editing = PriceAlertEditTarget.forCard(card, alerts: alerts, source: "toolbar")
+        }
         .sheet(item: $editing) { target in
             PriceAlertEditorView(card: target.card, alert: target.alert, source: target.source)
         }

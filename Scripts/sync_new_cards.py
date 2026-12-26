@@ -23,6 +23,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -283,6 +284,77 @@ def regen_official_ids(dry_run: bool) -> bool:
     if not dry_run:
         path.write_text(new_payload, encoding="utf-8")
     return True
+
+
+def _norm_card_name(name: str) -> str:
+    """Accent-, case- and punctuation-free key: "Mamá Imelda - No-Nonsense" == "Mama Imelda - No Nonsense"."""
+    stripped = "".join(ch for ch in unicodedata.normalize("NFKD", name or "") if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", "", stripped.lower())
+
+
+def backfill_franchises(dry_run: bool) -> int:
+    """Fill each card's `franchise` from LorcanaJSON's `story` (e.g. "Frozen").
+
+    LorCast has no franchise field, so this runs on every sync. A character's franchise
+    is the same on every printing, so cards match by full name first (covers enchanted,
+    promo and reprint rows LorcanaJSON numbers differently); names printed in two
+    franchises ("Distract") fall back to set + collector number, and anything still
+    unmatched tries a unique base name ("Russel" vs LorcanaJSON's "Russell").
+    Returns the number of cards changed.
+    """
+    try:
+        lj_cards = lorcanajson()["cards"]
+    except Exception as e:
+        print(f"  ! couldn't fetch LorcanaJSON allCards: {e}")
+        return 0
+
+    by_name: dict = {}
+    by_number: dict = {}
+    by_base: dict = {}
+    for c in lj_cards:
+        story = c.get("story")
+        if not story:
+            continue
+        by_name.setdefault(_norm_card_name(c.get("fullName")), set()).add(story)
+        by_number[(str(c.get("setCode")), c.get("number"))] = story
+        by_base.setdefault(_norm_card_name(c.get("name")), set()).add(story)
+
+    set_numbers = {e["id"]: str(e.get("setNumber") or "") for e in load_sets_json().get("sets", [])}
+    changed = 0
+    unmatched = []
+    for path in sorted(DATA_DIR.glob("*.json")):
+        set_id = path.stem
+        if set_id not in set_numbers:
+            continue  # sets.json, official_card_ids.json, …
+        raw = path.read_text(encoding="utf-8")
+        doc = json.loads(raw)
+        ascii_only = raw.isascii()  # keep the file's existing \u-escape style, so diffs stay small
+        file_changed = 0
+        for card in doc.get("cards", []):
+            stories = by_name.get(_norm_card_name(card.get("name")), set())
+            story = next(iter(stories)) if len(stories) == 1 else None
+            if story is None:
+                story = by_number.get((set_numbers[set_id], card.get("cardNumber")))
+            if story is None and not stories:
+                base = by_base.get(_norm_card_name((card.get("name") or "").split(" - ")[0]), set())
+                story = next(iter(base)) if len(base) == 1 else None
+            if story is None:
+                unmatched.append(f"{doc.get('setName')}: {card.get('name')}")
+                continue
+            if card.get("franchise") != story:
+                card["franchise"] = story
+                file_changed += 1
+        if file_changed:
+            changed += file_changed
+            print(f"  {doc.get('setName')}: franchise set on {file_changed} cards")
+            if not dry_run:
+                path.write_text(json.dumps(doc, indent=2, ensure_ascii=ascii_only), encoding="utf-8")
+    if unmatched:
+        print(f"  {len(unmatched)} cards have no franchise in LorcanaJSON yet: {', '.join(unmatched[:5])}"
+              f"{' …' if len(unmatched) > 5 else ''}")
+    if not changed:
+        print("  franchises: up to date")
+    return changed
 
 
 IMAGES_DIR = APP_DIR / "Resources" / "CardImages"
@@ -578,6 +650,9 @@ def main():
     print("\n=== Official app backup id map ===")
     ids_changed = regen_official_ids(args.dry_run)
 
+    print("\n=== Franchises (from LorcanaJSON) ===")
+    franchises_changed = backfill_franchises(args.dry_run)
+
     images_added = 0
     if not args.skip_images:
         print("\n=== Bundled card images ===")
@@ -593,7 +668,7 @@ def main():
                 print(f"  {s.get('code')}: {s.get('name')} — rerun with:")
                 print(f"    python3 Scripts/sync_new_cards.py --new-set {s.get('code')} --code <CODE> --name \"{s.get('name')}\"")
 
-    changed = total_added > 0 or total_refreshed > 0 or ids_changed or images_added > 0
+    changed = total_added > 0 or total_refreshed > 0 or ids_changed or images_added > 0 or franchises_changed > 0
     print(f"\n{'DRY RUN — nothing written. ' if args.dry_run else ''}"
           f"{'Changes made.' if changed else 'Everything up to date.'}")
     sys.exit(0)

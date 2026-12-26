@@ -68,7 +68,36 @@ struct AIDeckBuilderView: View {
         .onAppear {
             subscriptionManager.checkSubscriptionStatus()
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .task { await playDemoBuild() }
+        #endif
     }
+
+    #if DEBUG && targetEnvironment(simulator)
+    /// Filming rig (-demoAIBuild): fills in the form as a person would, then generates.
+    private func playDemoBuild() async {
+        guard ScreenshotRig.playsAIBuild, !hasGenerated, userPrompt.isEmpty else { return }
+        try? await Task.sleep(for: .seconds(1.2))
+        withAnimation(.snappy) { selectedFormat = .coreConstructed }
+        try? await Task.sleep(for: .milliseconds(500))
+        for color in [InkColor.amber, .steel] {
+            withAnimation(.snappy) { _ = selectedColors.insert(color) }
+            try? await Task.sleep(for: .milliseconds(400))
+        }
+        withAnimation(.snappy) { selectedArchetype = .aggro }
+        try? await Task.sleep(for: .milliseconds(500))
+        for character in ScreenshotRig.aiBuildPrompt {
+            userPrompt.append(character)
+            try? await Task.sleep(for: .milliseconds(35))
+        }
+        try? await Task.sleep(for: .milliseconds(800))
+        for _ in 0..<40 where aiService.availability != .available {
+            try? await Task.sleep(for: .milliseconds(250))
+        }
+        print("IWK-RIG: AI deck builder \(aiService.availability), generating")
+        generate()
+    }
+    #endif
 
     // MARK: - Input Content
     private var inputContent: some View {

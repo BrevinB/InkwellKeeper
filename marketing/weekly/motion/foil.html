@@ -1,0 +1,51 @@
+<!doctype html><meta charset="utf-8"><title>Foil close-up</title>
+<style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#050506;color:#fff;font-family:"Avenir Next Condensed";font-weight:800}
+#glow{position:absolute;inset:0}#stage{position:absolute;inset:0;perspective:2200px}
+#c{position:absolute;left:90px;top:332px;width:900px;height:1255px;border-radius:44px}
+#edge{position:absolute;inset:0;background:linear-gradient(#0d1a33d0,#0000 24%,#0000 80%,#0d1a33d0)}
+#word{position:absolute;top:290px;width:100%;text-align:center;font-size:190px;line-height:.9;text-transform:uppercase;text-shadow:0 4px 50px #0d0820,0 0 18px #0d0820cc}#word.gold{color:#ffd700}
+#phone{position:absolute;left:255px;top:600px;width:570px;height:1239px;border-radius:84px;border:12px solid #1a0d26;outline:3px solid #ffd700aa;overflow:hidden}
+#phone img{width:100%;display:block}#tilt{position:absolute;inset:0;perspective:1700px}
+#fin{position:absolute;top:290px;width:100%;text-align:center}#fin h1{font-size:140px;line-height:.92;text-transform:uppercase}#fin p{color:#ffd700;font:italic 56px Baskerville;margin-top:16px}
+</style>
+<canvas id="brand" width="1080" height="1920" style="position:absolute;inset:0"></canvas><div id="glow"></div><div id="stage"><canvas id="c" width="900" height="1255"></canvas></div><div id="edge"></div><div id="word"></div>
+<div id="tilt"><div id="phone"><img id="shot"></div></div><div id="fin"><h1>Tilt your phone</h1><p>Ink Well Keeper · free on the App Store</p></div>
+<script src="motion.js"></script><script>
+// The shader is a line-for-line port of Components/FoilShader.metal at full strength, at the
+// size the app draws a card (300pt wide), so the reel shows the effect the app really has.
+const CARDS=window.SPEC?.cards??[["elsa","#8ab4ff","Your foils","amethyst"],["scar","#a6f03c","should","emerald"],["aurora","#3f9cff","look like","sapphire"],["maui","#ff7b52","foils.","ruby"]];
+const LEN=2.4,END=LEN*4;window.DURATION=13;window.SFX=[0,1,2,3,4].map(i=>({t:i*LEN,kind:"hit"}));
+const gl=$("c").getContext("webgl",{preserveDrawingBuffer:true,premultipliedAlpha:true});
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(P,o)};
+const P=gl.createProgram();
+sh(gl.VERTEX_SHADER,"attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}");
+sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D tex;uniform vec2 tilt;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec4 col=texture2D(tex,v);vec2 size=vec2(300.,418.4);vec2 pos=v*size;
+vec2 q=(pos-size*.5)/min(size.x,size.y);float band=dot(q,vec2(.62,.78))*1.4+tilt.x*.85+tilt.y*.55;
+vec3 rainbow=.5+.5*cos(6.28318*(band+vec3(0.,.33,.67)));vec3 base=col.rgb/max(col.a,.001);
+float mask=.3+.7*dot(base,vec3(.299,.587,.114));float d=length(q+tilt*.55);float hl=exp(-d*d*5.);
+vec2 sc=pos/3.;float seed=hash(floor(sc));float speck=smoothstep(.45,0.,length(fract(sc)-.5));
+float glint=step(.982,seed)*speck*pow(max(0.,sin(seed*60.+band*9.)),10.);
+vec3 sheen=rainbow*.2*mask+(rainbow*.4+.6)*hl*.28+glint*.9;gl_FragColor=vec4(clamp(base+sheen,0.,1.)*col.a,col.a);}`);
+gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,"a");gl.vertexAttribPointer(gl.getAttribLocation(P,"a"),2,gl.FLOAT,false,0,0);
+const U=gl.getUniformLocation(P,"tilt");let tex=[];const SHOT=window.SPEC?.shot??"det";$("shot").src=art(SHOT);if(window.SPEC?.headline)document.querySelector("#fin h1").textContent=SPEC.headline;
+window.ready=loadImages([...CARDS.map(c=>c[0]),SHOT]).then(im=>{tex=im.slice(0,4).map(i=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);return t})});
+window.seek=t=>{
+ const end=t>=END,i=Math.min(3,Math.floor(t/LEN)),u=t-i*LEN,c=CARDS[i];
+ const tx=Math.sin(u*2.6-1.1),ty=Math.cos(u*2.1)*.8;
+ gl.bindTexture(gl.TEXTURE_2D,tex[i]);gl.uniform2f(U,tx,ty);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+ // Start in macro on the art, pull back to the whole card, then spin into the next one.
+ const back=inOut(prog(u,.15,1.15)),out=prog(u,LEN-.22,LEN)**2,inn=1-outCubic(prog(u,0,.25));
+ $("c").style.transform=`translateY(${lerp(330,95,back)}px) scale(${lerp(1.75,1,back)}) rotateY(${tx*17+out*80-(i?inn*80:0)}deg) rotateX(${-ty*10}deg)`;
+ $("c").style.boxShadow=`${-tx*50}px ${50+ty*20}px 140px ${c[1]}55`;
+ $("glow").style.background=end?"radial-gradient(circle at 50% 60%,#5a3bd066,#0000 65%)":`radial-gradient(circle at ${50-tx*22}% ${50-ty*12}%,${c[1]}66,#0000 62%)`;
+ $("word").textContent=c[2];$("word").className=i===3?"gold":"";
+ brandBackdrop($("brand"),t,end?{ink:INK.gold,y:1250,amp:240,width:24,draw:outCubic(prog(t,END,END+.7))}:{ink:INK[c[3]],y:960,amp:330,width:30,draw:i?1:outCubic(prog(t,-.3,.6))});$("word").style.transform=`scale(${1.25-.25*spring(u+.08,0)})`;$("word").style.opacity=1-prog(u,LEN-.2,LEN);
+ for(const e of["stage","edge","word"])$(e).style.visibility=end?"hidden":"visible";for(const e of["tilt","fin"])$(e).style.visibility=end?"visible":"hidden";
+ const v=t-END,p=spring(v,0,7,9);$("phone").style.transform=`translateY(${(1-p)*900}px) rotateY(${Math.sin(v*2.4)*24}deg) rotateX(${Math.cos(v*1.9)*7}deg)`;
+ $("fin").style.transform=`translateY(${(1-spring(v,.1))*-90}px)`;$("fin").style.opacity=clamp(v*7);
+};
+</script>

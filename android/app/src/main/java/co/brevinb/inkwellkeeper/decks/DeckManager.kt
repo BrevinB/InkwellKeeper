@@ -231,7 +231,7 @@ class DeckManager(
 
     /** Detects inks from the cards when the deck has one or two. */
     fun updateDeckColorsFromCards(deck: Deck) {
-        val detected = deck.cards.mapNotNull { it.cardInkColor }.toSet()
+        val detected = deck.cards.flatMap { it.cardInks }.toSet()
         if (detected.isNotEmpty() && detected.size <= 2) {
             deck.deckInkColors = detected.sortedBy { it.rawValue }
             deck.lastModified = System.currentTimeMillis()

@@ -19,7 +19,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Tangled",
       "inkColor": "Sapphire"
     },
     {
@@ -38,7 +38,7 @@
       "strength": 3,
       "willpower": 6,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Ruby"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Lilo & Stitch",
       "inkColor": "Amber"
     }
   ]

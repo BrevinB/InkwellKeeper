@@ -19,7 +19,7 @@ struct LorcanaSet: Identifiable, Codable {
     let isReleased: Bool
     
     var releaseDateFormatted: String {
-        guard let releaseDate = releaseDate else { return "Unknown" }
+        guard let releaseDate = releaseDate else { return "TBA" }
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         guard let date = formatter.date(from: releaseDate) else { return releaseDate }
@@ -31,7 +31,12 @@ struct LorcanaSet: Identifiable, Codable {
 
     /// Whether this set hasn't reached its release day yet (see `ReleaseSchedule`).
     func isUpcoming(asOf now: Date = .now) -> Bool {
-        ReleaseSchedule.isUpcoming(releaseDate: releaseDate, asOf: now)
+        ReleaseSchedule.isUpcoming(releaseDate: releaseDate, isReleased: isReleased, asOf: now)
+    }
+
+    /// Announced but not yet dated (e.g. "Q2 2027"), so the UI says "Coming Soon" instead of a date.
+    var hasAnnouncedDate: Bool {
+        ReleaseSchedule.releaseDay(from: releaseDate) != nil
     }
 }
 
@@ -65,6 +70,10 @@ class SetsDataManager {
     private var cachedAllCards: [LorcanaCard] = []
     /// Pre-normalized search text keyed by card ID for O(1) lookup
     private var normalizedSearchIndex: [String: String] = [:]
+    /// Franchise ("Frozen") by catalog card id, and by card name as a fallback for stored
+    /// collection/wishlist rows whose id doesn't match the catalog.
+    private var franchiseById: [String: String] = [:]
+    private var franchiseByName: [String: String] = [:]
     
     private init() {
         loadLocalData()
@@ -142,6 +151,9 @@ class SetsDataManager {
             "illumineers_quest_deep_trouble": "illumineers_quest_deep_trouble.json",
             "illumineers_quest_palace_heist": "illumineers_quest_palace_heist.json",
             "illumineers_quest_the_great_hunny_rescue": "illumineers_quest_the_great_hunny_rescue.json",
+            "promo_set_rph": "promo_set_rph.json",
+            "into_the_inkdark": "into_the_inkdark.json",
+            "cosmic_quest": "cosmic_quest.json",
             "attack_of_the_vine": "attack_of_the_vine.json"
         ]
 
@@ -292,9 +304,15 @@ class SetsDataManager {
     private func buildSearchIndex() {
         cachedAllCards = []
         normalizedSearchIndex = [:]
+        franchiseById = [:]
+        franchiseByName = [:]
         for set in sets {
             guard let cards = setCards[set.name] else { continue }
             for card in cards {
+                if let franchise = card.franchise, !franchise.isEmpty {
+                    franchiseById[card.id] = franchise
+                    if franchiseByName[card.name] == nil { franchiseByName[card.name] = franchise }
+                }
                 let pricedCard = getCardWithCachedPrice(card)
                 cachedAllCards.append(pricedCard)
                 // Combine all searchable fields into one normalized string
@@ -304,6 +322,18 @@ class SetsDataManager {
                 normalizedSearchIndex[card.id] = combined
             }
         }
+    }
+
+    /// The card's franchise ("Frozen"), looked up from the catalog. Collection and wishlist
+    /// rows don't store it, so this is the one place filters should read it from.
+    func franchise(for card: LorcanaCard) -> String? {
+        if let franchise = card.franchise, !franchise.isEmpty { return franchise }
+        return franchiseById[card.id] ?? franchiseByName[card.name]
+    }
+
+    /// Every franchise in the catalog, sorted, for pickers.
+    var allFranchises: [String] {
+        Set(franchiseById.values).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
     func searchCards(query: String) -> [LorcanaCard] {

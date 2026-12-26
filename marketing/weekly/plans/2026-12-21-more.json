@@ -1,0 +1,391 @@
+{
+  "week": "2026-12-21",
+  "notes": "Fills the 10 open slots around the hand-written 12/21 plan and the app-reels queue. Pillar: build-in-public leads, as the drafts doc says, but without the 3.6.1 franchise filters, Add a Franchise and the dual-ink fix. The doc holds those until 3.6.1 is live on the App Store, and I couldn't confirm that, so the build posts cover the card-update pipeline and the 3.6.0 foil effect. The franchise idea runs as a collector-tip guide reel that only uses the Wishlist. No market post: all five gainers are quarantined, Merida needs a TCGplayer spot-check first, and the drafts say not to run a standalone market post. The weekly chart and reel aren't used. No app_reel: all five clips are already queued as reels this week or next. No screen_reel either. I opened the captures: the stats chart is red and falling, collection shows Enchanted prices that aren't in the drafts, and import is caught mid-animation with blurred numbers. Card ideas: the Lore Counter and wishlist are in the 12/28 plan, so Christmas night uses per-card price history from the 3.6.0 notes. Sunday 16:00 is now a feature post on the Card Sets screen instead of a third tip, so tip is used twice. I opened that capture: it's clean and shows only demo completion numbers, no prices. Every card is grepped in Inkwell Keeper/Data and none appear in the 12/14, 12/21 or 12/28 plans. CTA stays 'Free on iOS & Android' because the Android version has been on Play for a month.",
+  "posts": [
+    {
+      "day": "2026-12-21",
+      "time": "12:00",
+      "pillar": "build-in-public",
+      "type": "shipped",
+      "spec": {
+        "eyebrow": "Build in public",
+        "headline": "How new cards get in",
+        "items": [
+          "A script checks for new cards every week",
+          "It drafts the update, I check it by hand",
+          "Promos and Illumineer's Quest cards too",
+          "Prices come from my own price backend"
+        ],
+        "ink": "steel"
+      },
+      "caption": "Ever wonder how a new set ends up in the app? 🛠️\n\nThere's no team here, just me. Every week a script checks for new Lorcana cards and drafts an update. I check it by hand before it ships, because a wrong card number means somebody's set completion is off.\n\nThe same goes for promos and the Illumineer's Quest sets, like Deep Trouble, Palace Heist and The Great Hunny Rescue. Prices come from a backend I run myself, so normals and foils each get their own price.\n\nWhat's a card or set you'd like to see tracked better? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-22",
+      "time": "19:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Song poll",
+        "headline": "Best villain song?",
+        "cards": [
+          {
+            "name": "Be Prepared",
+            "set": "The First Chapter"
+          },
+          {
+            "name": "Poor Unfortunate Souls",
+            "set": "Ursula's Return"
+          },
+          {
+            "name": "Mother Knows Best",
+            "set": "The First Chapter"
+          },
+          {
+            "name": "Friends on the Other Side",
+            "set": "The First Chapter"
+          }
+        ],
+        "sub": "Comment A, B, C or D",
+        "ink": "amethyst"
+      },
+      "caption": "Villains get the best songs. Which one gets yours? 🎶\n\nA: Be Prepared\nB: Poor Unfortunate Souls\nC: Mother Knows Best\nD: Friends on the Other Side\n\nVote for the card, the song, or the one you can't stop humming. Drop your letter 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCommunity #Lorcana"
+    },
+    {
+      "day": "2026-12-23",
+      "time": "19:00",
+      "pillar": "build-in-public",
+      "type": "card_spotlight",
+      "spec": {
+        "eyebrow": "Build in public",
+        "headline": "Tilt it. It shines.",
+        "card": {
+          "name": "Frozone - Super Cool",
+          "set": "Wilds Unknown",
+          "variant": "Enchanted"
+        },
+        "lines": [
+          "Wilds Unknown",
+          "Enchanted",
+          "Foil sheen that follows your tilt"
+        ],
+        "show_price": false
+      },
+      "caption": "The thing I'm proudest of in 3.6? Foils that look like foils. ✨\n\nFor a long time a foil in the app looked just like the normal card with a label on it. Now when you tilt your phone, a rainbow sheen, a highlight and some glitter move across the card, whichever way you hold it.\n\nGetting it right took a lot of tries. It had to look good without draining your battery while you scroll a binder, so I rebuilt it to be smoother and lighter on power.\n\nWhat's the foil in your collection you'd tilt first? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Foils that shine"
+    },
+    {
+      "day": "2026-12-24",
+      "time": "12:00",
+      "pillar": "feature",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Works offline",
+        "headline": "No signal at Grandma's?",
+        "accent": "card images work offline",
+        "cards": [
+          {
+            "name": "Lilo - Escape Artist",
+            "set": "Azurite Sea"
+          },
+          {
+            "name": "Pascal - Garden Chameleon",
+            "set": "Archazia's Island"
+          }
+        ],
+        "points": [
+          "Card images are stored right in the app.",
+          "Look up any card with no signal.",
+          "Show the family what you pulled, anywhere."
+        ],
+        "ink": "emerald"
+      },
+      "caption": "Heading somewhere with one bar of signal for the holidays? Your cards still load. 📶\n\nInk Well Keeper keeps its card images inside the app instead of downloading them each time, so you can look up any card and flip through your collection in a basement, on a plane, or at Grandma's.\n\nWhere's the worst place you've ever tried to look up a card? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Works offline"
+    },
+    {
+      "day": "2026-12-24",
+      "time": "16:00",
+      "pillar": "collector-tip",
+      "type": "card_reel",
+      "spec": {
+        "eyebrow": "Hyperia City",
+        "headline": "Hyperia City Legendaries",
+        "accent": "seven worth hunting",
+        "ink": "amber",
+        "cards": [
+          {
+            "name": "Tiana - Party Hostess",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Baymax - Amped Up",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Héctor Rivera - Worldwide Sensation",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Ariel - Collector of Oddities",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Shere Khan - Khan Industries CEO",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Madam Mim - Resourceful Trickster",
+            "set": "Hyperia City"
+          },
+          {
+            "name": "Powerline - Megastar",
+            "set": "Hyperia City"
+          }
+        ],
+        "end": {
+          "headline": "Track your pulls",
+          "accent": "in Ink Well Keeper"
+        }
+      },
+      "caption": "Opening Hyperia City this Christmas? Here are seven of its Legendaries to look out for. 🌆\n\nTiana, Baymax, Héctor Rivera, Ariel, Shere Khan, Madam Mim and Powerline. Hyperia City has 12 Legendaries in all.\n\nPulled one? Log it right away so your set completion stays accurate.\n\nWhich one are you hoping for? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-25",
+      "time": "16:00",
+      "pillar": "collector-tip",
+      "type": "guide_reel",
+      "spec": {
+        "eyebrow": "Collector guide",
+        "headline": "Collect a character, not a set",
+        "accent": "how to build a Stitch binder",
+        "cards": [
+          {
+            "name": "Stitch - Abomination",
+            "set": "The First Chapter"
+          },
+          {
+            "name": "Stitch - Covert Agent",
+            "set": "Into the Inklands"
+          },
+          {
+            "name": "Stitch - Alien Buccaneer",
+            "set": "Azurite Sea"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Define every card",
+            "sub": "before you buy anything",
+            "body": [
+              "One of each version, or foils too?",
+              "Pick a tier and stick to it."
+            ],
+            "cards": [
+              {
+                "name": "Stitch - Experiment 626",
+                "set": "Reign of Jafar"
+              }
+            ]
+          },
+          {
+            "title": "Check the promos",
+            "sub": "the hidden gap",
+            "body": [
+              "Set lists make promos easy to miss.",
+              "Look at promo sets before calling it done."
+            ],
+            "cards": [
+              {
+                "name": "Stitch - Team Underdog",
+                "set": "Promo Set 2",
+                "variant": "Promo"
+              }
+            ]
+          },
+          {
+            "title": "Cheap ones first",
+            "sub": "commons and uncommons",
+            "body": [
+              "They're spread across sets but cost little.",
+              "One singles order clears most of the list."
+            ],
+            "cards": [
+              {
+                "name": "Stitch - Little Trickster",
+                "set": "Azurite Sea"
+              },
+              {
+                "name": "Stitch - Protector of Frogs",
+                "set": "Attack of the Vine"
+              }
+            ]
+          },
+          {
+            "title": "Wishlist the rest",
+            "sub": "and be patient",
+            "body": [
+              "Add the chase versions to your Wishlist.",
+              "Wait for the price you're happy with."
+            ],
+            "cards": [
+              {
+                "name": "Stitch - Carefree Surfer",
+                "set": "The First Chapter",
+                "variant": "Enchanted"
+              }
+            ]
+          }
+        ],
+        "end": {
+          "headline": "Track every version",
+          "accent": "in Ink Well Keeper"
+        }
+      },
+      "caption": "Tired of chasing sets? Collect a character instead. 💙\n\nStitch has cards in lots of sets, plus promos. That makes him a whole binder project of his own:\n\n1. Decide what \"every card\" means. One of each version, foils too, promos included?\n2. Check the promo sets. That's where character binders usually have gaps\n3. Grab the cheap commons and uncommons first, in one singles order\n4. Put the chase versions on your Wishlist and wait for a price you like\n\nWhich character would you build a binder around? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-25",
+      "time": "19:00",
+      "pillar": "feature",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Price history",
+        "headline": "Every card has a past",
+        "accent": "a price chart on every card",
+        "cards": [
+          {
+            "name": "Pocahontas - Peacekeeper",
+            "set": "Winterspell"
+          }
+        ],
+        "points": [
+          "Open any card to see its price chart.",
+          "Zoom from 1 week to all time.",
+          "Drag across the line to see any day."
+        ],
+        "ink": "sapphire"
+      },
+      "caption": "Curious where a card's price has been? Every card in Ink Well Keeper has its own chart. 📈\n\nOpen any card and you'll see its price history. Zoom from one week out to all time, then drag your finger along the line to see the price on any day. The chart marks the high and the low for you.\n\nNormals and foils are priced separately, so you're looking at the right printing.\n\nWhich card's chart would you check first? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Price history"
+    },
+    {
+      "day": "2026-12-26",
+      "time": "19:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Wilds Unknown",
+        "headline": "Which Enchanted gets framed?",
+        "cards": [
+          {
+            "name": "Jessie - Lively Cowgirl",
+            "set": "Wilds Unknown",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Luisa Madrigal - Confident Climber",
+            "set": "Wilds Unknown",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "Alien - True Believer",
+            "set": "Wilds Unknown",
+            "variant": "Enchanted"
+          },
+          {
+            "name": "You've Got a Friend in Me",
+            "set": "Wilds Unknown",
+            "variant": "Enchanted"
+          }
+        ],
+        "sub": "Comment A, B, C or D",
+        "ink": "emerald"
+      },
+      "caption": "One wall, one frame. Which Wilds Unknown Enchanted goes up? 🖼️\n\nA: Jessie - Lively Cowgirl\nB: Luisa Madrigal - Confident Climber\nC: Alien - True Believer\nD: You've Got a Friend in Me\n\nVote on art alone. Drop your letter 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-27",
+      "time": "12:00",
+      "pillar": "community",
+      "type": "card_reel",
+      "spec": {
+        "eyebrow": "Lazy Sunday",
+        "headline": "Best sidekick in Lorcana?",
+        "accent": "remember the number",
+        "ink": "ruby",
+        "cards": [
+          {
+            "name": "Pascal - Rapunzel's Companion",
+            "set": "The First Chapter",
+            "line": "1"
+          },
+          {
+            "name": "Abu - Mischievous Monkey",
+            "set": "The First Chapter",
+            "line": "2"
+          },
+          {
+            "name": "Sebastian - Court Composer",
+            "set": "The First Chapter",
+            "line": "3"
+          },
+          {
+            "name": "Pua - Potbellied Buddy",
+            "set": "Into the Inklands",
+            "line": "4"
+          },
+          {
+            "name": "Gus - Champion of Cheese",
+            "set": "Ursula's Return",
+            "line": "5"
+          },
+          {
+            "name": "Cri-Kee - Good Luck Charm",
+            "set": "Whispers in the Well",
+            "line": "6"
+          },
+          {
+            "name": "Meeko - Skittish Scrounger",
+            "set": "Winterspell",
+            "line": "7"
+          },
+          {
+            "name": "Heihei - At the Crosswalk",
+            "set": "Hyperia City",
+            "line": "8"
+          }
+        ],
+        "end": {
+          "headline": "Track your favorites",
+          "accent": "in Ink Well Keeper"
+        }
+      },
+      "caption": "The heroes get the spotlight, but the sidekicks steal the scene. Who's the best? 🐾\n\n1. Pascal - Rapunzel's Companion\n2. Abu - Mischievous Monkey\n3. Sebastian - Court Composer\n4. Pua - Potbellied Buddy\n5. Gus - Champion of Cheese\n6. Cri-Kee - Good Luck Charm\n7. Meeko - Skittish Scrounger\n8. Heihei - At the Crosswalk\n\nComment your number. Bonus points if you can name a sidekick I left out 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCommunity #Lorcana"
+    },
+    {
+      "day": "2026-12-27",
+      "time": "16:00",
+      "pillar": "feature",
+      "type": "feature",
+      "spec": {
+        "eyebrow": "Set completion",
+        "headline": "See the gaps, set by set",
+        "accent": "how close you are to every set",
+        "screen": "sets",
+        "screen_from": 0.18,
+        "points": [
+          "Every set shows how many cards you have.",
+          "Log the holiday bulk and watch the bars fill."
+        ],
+        "ink": "ruby"
+      },
+      "caption": "A box of holiday bulk is just a pile until you know what's missing. 📦\n\nSort it by set symbol, then by card number, and log it in Ink Well Keeper. Card Sets shows how complete each set is, like 192 of 216 cards, so you can see how close you are without counting by hand.\n\nFoils count as their own printing, so a foil and a normal copy never get mixed up.\n\nWhich set are you closest to finishing? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Set completion"
+    }
+  ]
+}

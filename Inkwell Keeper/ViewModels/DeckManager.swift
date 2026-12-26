@@ -712,9 +712,7 @@ class DeckManager {
         var detectedColors = Set<InkColor>()
 
         for card in deck.cards ?? [] {
-            if let inkColor = card.cardInkColor {
-                detectedColors.insert(inkColor)
-            }
+            detectedColors.formUnion(card.cardInks)
         }
 
         // Only update if we have 1-2 colors

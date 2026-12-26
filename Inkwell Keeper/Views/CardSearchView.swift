@@ -18,16 +18,36 @@ struct CardSearchView: View {
     @State private var selectedCardGroupForAdd: CardGroup?
     @State private var selectedCardGroupForWishlist: CardGroup?
     @State private var alertOfferCard: LorcanaCard?
+    @State private var filters = CardListFilter()
+    @State private var sortOption: SortOption = .name
 
     private var displayedCards: [CardGroup] {
-        searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? allCardGroups : searchResults
+        let groups = searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? allCardGroups : searchResults
+        guard filters.hasActiveFilters else { return groups }
+        // A group (every printing of one card) shows if any printing passes the filters.
+        return groups.filter { group in
+            group.cards.contains { filters.matches($0, franchiseOf: dataManager.franchise(for:)) }
+        }
+    }
+
+    private var setOptions: [String] {
+        dataManager.sets.filter { dataManager.getLocalCardCount(for: $0.name) > 0 }.map(\.name)
     }
 
     var body: some View {
         NavigationStack {
             VStack {
-                SearchBar(text: $searchText, placeholder: "Search all cards...")
-                    .padding()
+                VStack(spacing: 12) {
+                    SearchBar(text: $searchText, placeholder: "Search all cards...")
+                    FilterBar(
+                        filters: $filters,
+                        sortOption: $sortOption,
+                        setOptions: setOptions,
+                        franchiseOptions: dataManager.allFranchises,
+                        showsSort: false
+                    )
+                }
+                .padding()
                     .onChange(of: searchText) { _, newValue in
                         searchTask?.cancel()
                         searchTask = Task {
@@ -40,12 +60,12 @@ struct CardSearchView: View {
                         }
                     }
 
-                if displayedCards.isEmpty && !searchText.isEmpty {
+                if displayedCards.isEmpty && (!searchText.isEmpty || filters.hasActiveFilters) {
                     VStack(spacing: 16) {
                         Image(systemName: "magnifyingglass")
                             .font(.largeTitle)
                             .foregroundStyle(.gray)
-                        Text("No cards found for '\(searchText)'")
+                        Text(searchText.isEmpty ? "No cards match these filters" : "No cards found for '\(searchText)'")
                             .foregroundStyle(.gray)
                             .multilineTextAlignment(.center)
                     }

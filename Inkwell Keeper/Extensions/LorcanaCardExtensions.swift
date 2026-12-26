@@ -66,6 +66,9 @@ extension LorcanaCard {
             "Illumineer's Quest: Deep Trouble": "illumineers_quest_deep_trouble",
             "Illumineer's Quest: Palace Heist": "illumineers_quest_palace_heist",
             "Illumineer's Quest: The Great Hunny Rescue": "illumineers_quest_the_great_hunny_rescue",
+            "Promo Set RPH": "promo_set_rph",
+            "Into the Inkdark": "into_the_inkdark",
+            "Cosmic Quest": "cosmic_quest",
             "Attack of the Vine!": "attack_of_the_vine",
             "Promo Set PD1": "promo_set_pd1"
         ]

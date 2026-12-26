@@ -76,7 +76,7 @@ symbols in card text · offline card images.
 - **Instagram/Threads**: PRIORITY CHANNEL (verified driving downloads and
   subscriptions, Aug 2026) — one feed post per day, planned as a weekly
   calendar (see `drafts/ig-week-*.md` for the format: hook first line,
-  CTA "Free on iOS · link in bio", 4 hashtags). Visual-first: branded
+  CTA "Free on iOS & Android · link in bio", 4 hashtags). Visual-first: branded
   1080×1350 images in the app-theme style (gradient + gold sparkles +
   ink ribbon; see `drafts/images/`), rotating through feature spotlights,
   share-card showcases, and one market-data post per week with real

@@ -99,7 +99,13 @@ struct DecksView: View {
             deckManager.loadDecks(context: modelContext)
             #if DEBUG && targetEnvironment(simulator)
             Task {
-                if path.isEmpty, let deck = await ScreenshotRig.demoAIDeck(deckManager: deckManager) {
+                if ScreenshotRig.playsAIBuild, !showingAIDeckBuilder {
+                    try? await Task.sleep(for: .seconds(1.2))
+                    showingAIDeckBuilder = true
+                } else if path.isEmpty, let deck = ScreenshotRig.freshBuildDeck(deckManager: deckManager) {
+                    try? await Task.sleep(for: .seconds(1))
+                    path = [deck]
+                } else if path.isEmpty, let deck = await ScreenshotRig.demoAIDeck(deckManager: deckManager) {
                     path = [deck]
                 }
             }
@@ -1741,6 +1747,24 @@ struct DeckWorkspaceView: View {
                 }
             }
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .task {
+            // Filming rig: fill the deck in on screen, a card at a time.
+            guard ScreenshotRig.playsDeckBuild, deck.name == ScreenshotRig.demoBuildDeckName,
+                  (deck.cards ?? []).isEmpty else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            withAnimation(.snappy) { mode = .deck }
+            try? await Task.sleep(for: .seconds(0.6))
+            let entries = ScreenshotRig.buildDeckCards()
+            print("IWK-RIG: building deck from \(entries.count) cards")
+            for entry in entries {
+                withAnimation(.snappy) {
+                    deckManager.addCard(entry.card, to: deck, quantity: entry.copies)
+                }
+                try? await Task.sleep(for: .milliseconds(450))
+            }
+        }
+        #endif
         .onDisappear {
             // Only auto-detect inks when the user didn't choose them at creation
             if deck.deckInkColors.isEmpty {
@@ -1874,20 +1898,11 @@ struct BuilderBrowser: View {
             return [card, card.withVariant(.foil)]
         }
 
-        // Filter by deck ink colors FIRST (most restrictive)
+        // Filter by deck ink colors FIRST (most restrictive). Dual-ink cards show when the
+        // deck plays both of their inks.
         if !deck.deckInkColors.isEmpty {
-            let cardsWithInk = cards.filter { $0.inkColor != nil }
-
-            if !cardsWithInk.isEmpty {
-                cards = cards.filter { card in
-                    guard let cardInk = card.inkColor else {
-                        return true
-                    }
-                    return deck.deckInkColors.contains { deckColor in
-                        deckColor.rawValue.lowercased() == cardInk.lowercased()
-                    }
-                }
-            }
+            let deckInks = Set(deck.deckInkColors)
+            cards = cards.filter { CardInks.fits($0.inkColor, deckInks: deckInks) }
         }
 
         // Filter by search text
@@ -1915,9 +1930,7 @@ struct BuilderBrowser: View {
 
         // Filter by ink color (manual selection)
         if let inkColor = selectedInkColor {
-            cards = cards.filter { card in
-                card.inkColor?.lowercased() == inkColor.rawValue.lowercased()
-            }
+            cards = cards.filter { CardInks.matches($0.inkColor, ink: inkColor) }
         }
 
         // Filter by cost

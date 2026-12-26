@@ -1,0 +1,568 @@
+{
+  "week": "2026-12-28",
+  "notes": "Fills the 13 open slots around the hand-written Dec 28 plan (build-in-public lead). 3.6.1 claims (franchise filters, price alerts, dual-ink fix) are left out because 3.6.1 isn't confirmed live; build-in-public uses 3.6 release notes only. No market posts. Reels: card_reel, app_reel (import clip, cut on the foil/normal split), guide_reel, card_reel, screen_reel, guide_reel, so no reel type runs two days in a row after Monday's deck-build app_reel. Stats and import stills were skipped (red chart, mid-animation counts), and so was rules (used Dec 23). Every card name was checked against Data/*.json.",
+  "posts": [
+    {
+      "day": "2026-12-28",
+      "time": "12:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Monday poll",
+        "headline": "Goodest dog in Lorcana?",
+        "cards": [
+          {
+            "name": "Dug - Good Boy",
+            "set": "Attack of the Vine!"
+          },
+          {
+            "name": "Pluto - Friendly Pooch",
+            "set": "Into the Inklands"
+          },
+          {
+            "name": "Lady - Elegant Spaniel",
+            "set": "Archazia's Island"
+          },
+          {
+            "name": "Dante - Loyal Alebrije",
+            "set": "Hyperia City"
+          }
+        ],
+        "sub": "Comment A, B, C or D",
+        "ink": "amber"
+      },
+      "caption": "Settle it before the year ends: who's the goodest dog in Lorcana? 🐶\n\nA: Dug - Good Boy\nB: Pluto - Friendly Pooch\nC: Lady - Elegant Spaniel\nD: Dante - Loyal Alebrije\n\nVote for the art, the card, or the dog you'd actually take home. Bonus points if you can name a good boy who isn't on this list.\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCommunity #Lorcana",
+      "story_reshare": false
+    },
+    {
+      "day": "2026-12-29",
+      "time": "16:00",
+      "pillar": "community",
+      "type": "card_reel",
+      "spec": {
+        "eyebrow": "Grail check",
+        "headline": "Lorcana's Iconic cards",
+        "accent": "seven of the rarest printings",
+        "ink": "amethyst",
+        "cards": [
+          {
+            "name": "Lilo & Stitch - Fun-Loving Friends",
+            "set": "Attack of the Vine!",
+            "variant": "Iconic",
+            "line": "Attack of the Vine!"
+          },
+          {
+            "name": "Belle & Beast - Certain as the Sun",
+            "set": "Attack of the Vine!",
+            "variant": "Iconic",
+            "line": "Attack of the Vine!"
+          },
+          {
+            "name": "Moana - Curious Explorer",
+            "set": "Winterspell",
+            "variant": "Iconic",
+            "line": "Winterspell"
+          },
+          {
+            "name": "Ariel - Ethereal Voice",
+            "set": "Whispers in the Well",
+            "variant": "Iconic",
+            "line": "Whispers in the Well"
+          },
+          {
+            "name": "Hades - Looking for a Deal",
+            "set": "Whispers in the Well",
+            "variant": "Iconic",
+            "line": "Whispers in the Well"
+          },
+          {
+            "name": "Cinderella - Unintentional Icon",
+            "set": "Hyperia City",
+            "variant": "Iconic",
+            "line": "Hyperia City"
+          },
+          {
+            "name": "Mickey Mouse - Best in Town",
+            "set": "Hyperia City",
+            "variant": "Iconic",
+            "line": "Hyperia City"
+          }
+        ],
+        "end": {
+          "headline": "Which one's your grail?",
+          "accent": "track it in Ink Well Keeper"
+        }
+      },
+      "caption": "Enchanteds get the attention, but Iconics are the cards most collectors never see in person. 👑\n\nHere are seven of them:\n• Lilo & Stitch - Fun-Loving Friends\n• Belle & Beast - Certain as the Sun\n• Moana - Curious Explorer\n• Ariel - Ethereal Voice\n• Hades - Looking for a Deal\n• Cinderella - Unintentional Icon\n• Mickey Mouse - Best in Town\n\nIf you could pull one in 2027, which would it be? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-29",
+      "time": "19:00",
+      "pillar": "build-in-public",
+      "type": "card_spotlight",
+      "spec": {
+        "eyebrow": "Build in public",
+        "headline": "One printing, one count",
+        "card": {
+          "name": "Raya - Determined Explorer",
+          "set": "Hyperia City",
+          "variant": "Enchanted"
+        },
+        "lines": [
+          "Hyperia City",
+          "Enchanted",
+          "Counted on its own since 3.6"
+        ],
+        "show_price": false
+      },
+      "caption": "A small fix from 3.6 that I'm glad got done: your Enchanted count now only counts the Enchanted. 🔧\n\nBefore, if you owned the normal Raya - Determined Explorer, the Enchanted could show as owned too, because they shared a count. That's not how anyone collects. Now Enchanted, Epic, Iconic and Promo printings each count only their own copies.\n\nIf you've got a counting bug like this, tell me. That's how most of these get fixed.\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": false
+    },
+    {
+      "day": "2026-12-30",
+      "time": "16:00",
+      "pillar": "collector-tip",
+      "type": "carousel",
+      "spec": {
+        "cover": {
+          "eyebrow": "Collector tip",
+          "headline": "Read the bottom of a card",
+          "accent": "the small print, decoded",
+          "cards": [
+            {
+              "name": "Merlin - Profoundly Curious",
+              "set": "Hyperia City",
+              "variant": "Enchanted"
+            },
+            {
+              "name": "Marie - Caught in the Act",
+              "set": "Hyperia City",
+              "variant": "Enchanted"
+            }
+          ],
+          "swipe": "swipe to decode it",
+          "ink": "sapphire"
+        },
+        "slides": [
+          {
+            "title": "The card number",
+            "sub": "like 240/204",
+            "body": [
+              "Card number first, then the set's size.",
+              "Higher than the total? It's a special printing."
+            ],
+            "cards": [
+              {
+                "name": "Thomas O'Malley - Savvy Vagabond",
+                "set": "Hyperia City",
+                "variant": "Enchanted"
+              }
+            ]
+          },
+          {
+            "title": "Language and set",
+            "sub": "like EN · 14",
+            "body": [
+              "EN is the language.",
+              "The last number is the set. 14 is Hyperia City."
+            ],
+            "cards": [
+              {
+                "name": "Pepita - Imelda's Right Hand",
+                "set": "Hyperia City",
+                "variant": "Enchanted"
+              }
+            ]
+          },
+          {
+            "title": "The rarity symbol",
+            "sub": "bottom of the card",
+            "body": [
+              "Its shape tells you common through Legendary.",
+              "Check it before a bulk card goes in a box."
+            ],
+            "cards": [
+              {
+                "name": "Mufasa - King of the Pride Lands",
+                "set": "The First Chapter"
+              },
+              {
+                "name": "Belle - Strange but Special",
+                "set": "The First Chapter"
+              }
+            ]
+          },
+          {
+            "title": "The artist",
+            "sub": "bottom left",
+            "body": [
+              "Every card credits its illustrator.",
+              "Some collectors build a binder around one artist."
+            ],
+            "cards": [
+              {
+                "name": "Héctor Rivera - Worldwide Sensation",
+                "set": "Hyperia City",
+                "variant": "Enchanted"
+              }
+            ],
+            "cta": "Log it in Ink Well Keeper"
+          }
+        ]
+      },
+      "caption": "The bottom strip of a Lorcana card tells you more than most people realize. 🔍\n\n1. The card number, like 240/204. If the first number is higher than the set's size, it's a special printing like an Enchanted\n2. Language and set, like EN · 14. The 14 means Hyperia City\n3. The rarity symbol, which tells you if that card belongs in the binder or the bulk box\n4. The artist credit. Some collectors build whole binders around one illustrator\n\nWhich artist would you build a binder around? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Read the small print"
+    },
+    {
+      "day": "2026-12-30",
+      "time": "19:00",
+      "pillar": "feature",
+      "type": "app_reel",
+      "spec": {
+        "eyebrow": "Bulk import",
+        "headline": "Every foil, counted apart",
+        "accent": "a 640-line Dreamborn file",
+        "ink": "emerald",
+        "clips": [
+          {
+            "video": "import.mov",
+            "start": 5,
+            "end": 32,
+            "speed": 3,
+            "hold": 1.5,
+            "title": "Foils counted apart",
+            "sub": "normal and foil, side by side"
+          }
+        ],
+        "end": {
+          "headline": "Bring your collection",
+          "accent": "in Ink Well Keeper"
+        }
+      },
+      "caption": "Watch the counts climb: a 640-line Dreamborn export goes in, and normals and foils come out counted separately. ✨\n\nThis import ends at 767 cards: 706 normal and 61 foil. Foil and normal are separate printings at separate prices, so Ink Well Keeper tracks them as different cards. Your collection value stays honest that way.\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-31",
+      "time": "12:00",
+      "pillar": "collector-tip",
+      "type": "guide_reel",
+      "spec": {
+        "eyebrow": "Collector guide",
+        "headline": "Run a fair trade night",
+        "accent": "four steps, no regrets",
+        "ink": "ruby",
+        "cards": [
+          {
+            "name": "Aladdin - Heroic Outlaw",
+            "set": "The First Chapter"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Pull your doubles",
+            "sub": "before anyone arrives",
+            "body": [
+              "Only bring what you're happy to let go.",
+              "Keep the binder you love at home."
+            ],
+            "cards": [
+              {
+                "name": "Simba - Protective Cub",
+                "set": "The First Chapter"
+              },
+              {
+                "name": "Peter Pan - Never Landing",
+                "set": "The First Chapter"
+              }
+            ]
+          },
+          {
+            "title": "Bring a want list",
+            "sub": "your wishlist, on your phone",
+            "body": [
+              "Know which cards you're hunting.",
+              "It keeps you from trading on impulse."
+            ],
+            "cards": [
+              {
+                "name": "Tinker Bell - Giant Fairy",
+                "set": "The First Chapter"
+              }
+            ]
+          },
+          {
+            "title": "Check prices first",
+            "sub": "both sides of the deal",
+            "body": [
+              "Look up each card before you swap.",
+              "Fair for you, fair for them."
+            ],
+            "cards": [
+              {
+                "name": "Jasmine - Queen of Agrabah",
+                "set": "The First Chapter"
+              }
+            ]
+          },
+          {
+            "title": "Log it after",
+            "sub": "while you remember",
+            "body": [
+              "Add what came in, remove what left."
+            ],
+            "cards": [
+              {
+                "name": "Mickey Mouse - Wayward Sorcerer",
+                "set": "The First Chapter"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "New Year's Eve trade night with friends? Four steps so nobody wakes up regretting a swap. 🤝\n\n1. Pull your doubles before anyone arrives, and leave the binder you love at home\n2. Bring a want list. Your wishlist on your phone works\n3. Check the price of both sides before you swap\n4. Log it right after: add what came in, remove what left\n\nWhat's the best trade you've ever made? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2026-12-31",
+      "time": "16:00",
+      "pillar": "feature",
+      "type": "tip",
+      "spec": {
+        "eyebrow": "Last day of 2026",
+        "headline": "Back it up before 2027",
+        "accent": "export your whole collection",
+        "cards": [
+          {
+            "name": "Lucky - The 15th Puppy",
+            "set": "Into the Inklands"
+          }
+        ],
+        "points": [
+          "Export your whole collection to a file.",
+          "Keep a copy somewhere off your phone.",
+          "Handy for insurance, a move, or peace of mind."
+        ],
+        "ink": "steel"
+      },
+      "caption": "One last chore for 2026, and it takes about a minute: back up your collection. 💾\n\nInk Well Keeper can export your whole collection to a file. Save a copy somewhere besides your phone, like your email, a cloud drive or your computer. If you ever need a list for insurance, or you're moving your cards somewhere new, it's ready.\n\nWhen did you last back yours up?\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": false,
+      "story_label": "Back it up"
+    },
+    {
+      "day": "2027-01-01",
+      "time": "16:00",
+      "pillar": "build-in-public",
+      "type": "card_reel",
+      "spec": {
+        "eyebrow": "New in 3.6",
+        "headline": "Illumineer's Quest, now tracked",
+        "accent": "three co-op boxes to collect",
+        "ink": "emerald",
+        "cards": [
+          {
+            "name": "Minnie Mouse - Wild-Eyed Diver",
+            "set": "Illumineer's Quest: Deep Trouble",
+            "line": "Deep Trouble"
+          },
+          {
+            "name": "Tamatoa - Grabby Crab",
+            "set": "Illumineer's Quest: Deep Trouble",
+            "line": "Deep Trouble"
+          },
+          {
+            "name": "Genie - Towering Phantasm",
+            "set": "Illumineer's Quest: Palace Heist",
+            "line": "Palace Heist"
+          },
+          {
+            "name": "Jasmine - Ephemeral Princess",
+            "set": "Illumineer's Quest: Palace Heist",
+            "line": "Palace Heist"
+          },
+          {
+            "name": "Sulley - Rescued from the Garden",
+            "set": "Illumineer's Quest: The Great Hunny Rescue",
+            "line": "The Great Hunny Rescue"
+          },
+          {
+            "name": "Rapunzel - Made by the Vine",
+            "set": "Illumineer's Quest: The Great Hunny Rescue",
+            "line": "The Great Hunny Rescue"
+          }
+        ],
+        "end": {
+          "headline": "Collect the quests",
+          "accent": "in Ink Well Keeper"
+        }
+      },
+      "caption": "Spending New Year's Day on a co-op game? Your Illumineer's Quest cards can go in your collection now. 🧭\n\nIn 3.6 I added all three Illumineer's Quest boxes: Deep Trouble, Palace Heist and The Great Hunny Rescue. Their cards show up in the app like any set, so you can log them, track them and see what you're missing.\n\nWhich quest have you beaten? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2027-01-01",
+      "time": "19:00",
+      "pillar": "community",
+      "type": "this_or_that",
+      "spec": {
+        "eyebrow": "Happy New Year",
+        "headline": "Your main ink for 2027?",
+        "cards": [
+          {
+            "name": "Moana - Of Motunui",
+            "set": "The First Chapter"
+          },
+          {
+            "name": "Rafiki - Mysterious Sage",
+            "set": "The First Chapter"
+          },
+          {
+            "name": "Maui - Hero to All",
+            "set": "The First Chapter"
+          },
+          {
+            "name": "Robin Hood - Unrivaled Archer",
+            "set": "The First Chapter"
+          }
+        ],
+        "sub": "Amber, Amethyst, Ruby or Sapphire?",
+        "ink": "sapphire"
+      },
+      "caption": "New year, new deck. Which ink are you playing most in 2027? 🎨\n\nA: Amber (Moana - Of Motunui)\nB: Amethyst (Rafiki - Mysterious Sage)\nC: Ruby (Maui - Hero to All)\nD: Sapphire (Robin Hood - Unrivaled Archer)\n\nEmerald and Steel players, I see you. Tell me in the comments too, along with the ink you're pairing it with.\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaDecks #Lorcana",
+      "story_reshare": false
+    },
+    {
+      "day": "2027-01-02",
+      "time": "16:00",
+      "pillar": "community",
+      "type": "card_spotlight",
+      "spec": {
+        "eyebrow": "Weekend art pick",
+        "headline": "A slow, hunny kind of Saturday",
+        "card": {
+          "name": "Winnie the Pooh & Piglet - Hunny Mages",
+          "set": "Attack of the Vine!",
+          "variant": "Enchanted"
+        },
+        "lines": [
+          "Attack of the Vine!",
+          "Enchanted"
+        ],
+        "show_price": false
+      },
+      "caption": "First Saturday of the year. Pooh and Piglet have the right idea. 🍯\n\nWinnie the Pooh & Piglet - Hunny Mages, an Enchanted from Attack of the Vine! That pair has some of the coziest art in the game.\n\nWhat's the coziest card in your collection? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": false,
+      "story_label": "Weekend art pick"
+    },
+    {
+      "day": "2027-01-02",
+      "time": "19:00",
+      "pillar": "collector-tip",
+      "type": "screen_reel",
+      "spec": {
+        "eyebrow": "Collector tip",
+        "headline": "Which set to finish first?",
+        "accent": "start with the closest one",
+        "ink": "amber",
+        "scenes": [
+          {
+            "screen": "sets",
+            "from": 0.18,
+            "title": "Find your closest set",
+            "sub": "here, The First Chapter at 88%"
+          },
+          {
+            "screen": "collection",
+            "from": 0.4,
+            "title": "Know what you own",
+            "sub": "every card with its value"
+          }
+        ],
+        "end": {
+          "headline": "Finish a set in 2027",
+          "accent": "in Ink Well Keeper"
+        }
+      },
+      "caption": "Want to finish a set this year? Start with the one you're closest to, not the one you like most. 🎯\n\nThe last 10% of a set is the hardest part. Starting near the finish line means you'll actually get there. Open Card Sets in Ink Well Keeper, find your highest percentage, and make that your 2027 set.\n\nWhich set is yours? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2027-01-03",
+      "time": "12:00",
+      "pillar": "feature",
+      "type": "guide_reel",
+      "spec": {
+        "eyebrow": "Share cards",
+        "headline": "Show off your pulls",
+        "accent": "three ways to share",
+        "ink": "amethyst",
+        "cards": [
+          {
+            "name": "Ariel - Spectacular Singer",
+            "set": "The First Chapter"
+          }
+        ],
+        "steps": [
+          {
+            "title": "Share the haul",
+            "sub": "after you scan a stack",
+            "body": [
+              "Turn a whole pack opening into one image."
+            ],
+            "cards": [
+              {
+                "name": "Meilin Lee - Popular Red Panda",
+                "set": "Attack of the Vine!"
+              }
+            ]
+          },
+          {
+            "title": "Mark a milestone",
+            "sub": "for big moments",
+            "body": [
+              "Celebrate a collection milestone with a card."
+            ],
+            "cards": [
+              {
+                "name": "Mickey Mouse & Minnie Mouse - Adventuring Duo",
+                "set": "Attack of the Vine!"
+              }
+            ]
+          },
+          {
+            "title": "Flex one card",
+            "sub": "for the big pull",
+            "body": [
+              "Give your best pull its own image."
+            ],
+            "cards": [
+              {
+                "name": "Maleficent & Diablo - Evil Incarnate",
+                "set": "Attack of the Vine!",
+                "variant": "Enchanted"
+              }
+            ]
+          }
+        ]
+      },
+      "caption": "Pulled something good? Ink Well Keeper turns it into an image you can share. 📸\n\n• Share your haul after scanning a stack\n• Mark a collection milestone\n• Flex one card on its own\n\nEvery share card is branded and ready for your story, your group chat or your local game store's Discord.\n\nWhat was your best pull of the holidays? 👇\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana"
+    },
+    {
+      "day": "2027-01-03",
+      "time": "16:00",
+      "pillar": "build-in-public",
+      "type": "shipped",
+      "spec": {
+        "eyebrow": "Build in public",
+        "headline": "The quiet parts of 3.6",
+        "items": [
+          "Stack several copies in one binder pocket",
+          "Value charts zoom from 1 week to all time",
+          "Charts call out the high and the low",
+          "Smoother, battery-friendly card effects"
+        ],
+        "ink": "steel"
+      },
+      "caption": "The foil sheen got the attention in 3.6, but these are the parts I use every day. 🛠️\n\n• Stack several copies in one binder pocket, like three normals and a foil, and set how many of each are in it\n• Value charts zoom from 1 week to all time, and you can drag along the line to see any day\n• Charts mark where the value started and call out the high and the low\n• Card effects are smoother and easier on your battery\n\nWhat should I build next? Your requests decide it.\n\nFree on iOS & Android · link in bio\n\n#DisneyLorcana #LorcanaTCG #LorcanaCollector #Lorcana",
+      "story_reshare": true,
+      "story_label": "Shipped in 3.6"
+    }
+  ]
+}

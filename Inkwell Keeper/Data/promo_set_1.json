@@ -19,7 +19,7 @@
       "strength": 5,
       "willpower": 5,
       "lore": 4,
-      "franchise": "",
+      "franchise": "Brave Little Tailor",
       "inkColor": "Ruby"
     },
     {
@@ -38,7 +38,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Lilo & Stitch",
       "inkColor": "Amber"
     },
     {
@@ -57,7 +57,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Amethyst"
     },
     {
@@ -76,7 +76,7 @@
       "strength": 1,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "101 Dalmatians",
       "inkColor": "Emerald"
     },
     {
@@ -95,7 +95,7 @@
       "strength": 7,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Sleeping Beauty",
       "inkColor": "Ruby"
     },
     {
@@ -114,7 +114,7 @@
       "strength": 4,
       "willpower": 4,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Robin Hood",
       "inkColor": "Sapphire"
     },
     {
@@ -133,7 +133,7 @@
       "strength": 1,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Peter Pan",
       "inkColor": "Steel"
     },
     {
@@ -152,7 +152,7 @@
       "strength": 1,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Sapphire"
     },
     {
@@ -171,7 +171,7 @@
       "strength": 1,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Moana",
       "inkColor": "Amber"
     },
     {
@@ -190,7 +190,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Emperor's New Groove",
       "inkColor": "Amethyst"
     },
     {
@@ -209,7 +209,7 @@
       "strength": 2,
       "willpower": 7,
       "lore": 2,
-      "franchise": "",
+      "franchise": "The Three Musketeers",
       "inkColor": "Steel"
     },
     {
@@ -228,7 +228,7 @@
       "strength": 3,
       "willpower": 6,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Three Musketeers",
       "inkColor": "Amber"
     },
     {
@@ -247,7 +247,7 @@
       "strength": 2,
       "willpower": 5,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Three Musketeers",
       "inkColor": "Steel"
     },
     {
@@ -266,7 +266,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Cinderella",
       "inkColor": "Steel"
     },
     {
@@ -285,7 +285,7 @@
       "strength": 1,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Emperor's New Groove",
       "inkColor": "Emerald"
     },
     {
@@ -304,7 +304,7 @@
       "strength": 2,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Ruby"
     },
     {
@@ -323,7 +323,7 @@
       "strength": 1,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Robin Hood",
       "inkColor": "Steel"
     },
     {
@@ -342,7 +342,7 @@
       "strength": 1,
       "willpower": 6,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Amber"
     },
     {
@@ -361,7 +361,7 @@
       "strength": 3,
       "willpower": 4,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Frozen",
       "inkColor": "Amethyst"
     },
     {
@@ -380,7 +380,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Aladdin",
       "inkColor": "Emerald"
     },
     {
@@ -399,7 +399,7 @@
       "strength": 4,
       "willpower": 6,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Lilo & Stitch",
       "inkColor": "Ruby"
     },
     {
@@ -418,7 +418,7 @@
       "strength": 3,
       "willpower": 6,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Sleeping Beauty",
       "inkColor": "Sapphire"
     },
     {
@@ -437,7 +437,7 @@
       "strength": 8,
       "willpower": 8,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Moana",
       "inkColor": "Steel"
     },
     {
@@ -456,7 +456,7 @@
       "strength": 4,
       "willpower": 2,
       "lore": 0,
-      "franchise": "",
+      "franchise": "Beauty and the Beast",
       "inkColor": "Ruby"
     },
     {
@@ -475,7 +475,7 @@
       "strength": 2,
       "willpower": 2,
       "lore": 1,
-      "franchise": "",
+      "franchise": "TaleSpin",
       "inkColor": "Emerald"
     },
     {
@@ -494,7 +494,7 @@
       "strength": 0,
       "willpower": 5,
       "lore": 0,
-      "franchise": "",
+      "franchise": "Peter Pan",
       "inkColor": "Ruby"
     },
     {
@@ -513,7 +513,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Moana",
       "inkColor": "Sapphire"
     },
     {
@@ -532,7 +532,7 @@
       "strength": 3,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Treasure Planet",
       "inkColor": "Steel"
     },
     {
@@ -551,7 +551,7 @@
       "strength": 3,
       "willpower": 5,
       "lore": 3,
-      "franchise": "",
+      "franchise": "Lilo & Stitch",
       "inkColor": "Amber"
     },
     {
@@ -570,7 +570,7 @@
       "strength": 0,
       "willpower": 6,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Tangled",
       "inkColor": "Amber"
     },
     {
@@ -589,7 +589,7 @@
       "strength": 1,
       "willpower": 1,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Pinocchio",
       "inkColor": "Amethyst"
     },
     {
@@ -608,7 +608,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Beauty and the Beast",
       "inkColor": "Sapphire"
     },
     {
@@ -627,7 +627,7 @@
       "strength": 2,
       "willpower": 5,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Amber"
     },
     {
@@ -646,7 +646,7 @@
       "strength": 0,
       "willpower": 6,
       "lore": 1,
-      "franchise": "",
+      "franchise": "The Little Mermaid",
       "inkColor": "Amethyst"
     },
     {
@@ -665,7 +665,7 @@
       "strength": null,
       "willpower": null,
       "lore": null,
-      "franchise": "",
+      "franchise": "Lorcana",
       "inkColor": "Emerald"
     },
     {
@@ -684,7 +684,7 @@
       "strength": 1,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "Mulan",
       "inkColor": "Ruby"
     },
     {
@@ -703,7 +703,7 @@
       "strength": 4,
       "willpower": 7,
       "lore": 3,
-      "franchise": "",
+      "franchise": "The Little Mermaid",
       "inkColor": "Amethyst"
     },
     {
@@ -722,7 +722,7 @@
       "strength": 1,
       "willpower": 3,
       "lore": 1,
-      "franchise": "",
+      "franchise": "DuckTales",
       "inkColor": "Sapphire"
     },
     {
@@ -741,7 +741,7 @@
       "strength": 5,
       "willpower": 5,
       "lore": 2,
-      "franchise": "",
+      "franchise": "The Little Mermaid",
       "inkColor": "Amethyst"
     },
     {
@@ -760,7 +760,7 @@
       "strength": 3,
       "willpower": 3,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Amber"
     },
     {
@@ -779,7 +779,7 @@
       "strength": 3,
       "willpower": 3,
       "lore": 2,
-      "franchise": "",
+      "franchise": "Mickey Mouse & Friends",
       "inkColor": "Amber"
     }
   ]

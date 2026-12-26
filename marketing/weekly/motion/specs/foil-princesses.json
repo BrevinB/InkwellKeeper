@@ -1,0 +1,52 @@
+{
+ "page": "foil",
+ "audio": "sun-in-your-eyes.m4a",
+ "art": {
+  "ariel": {
+   "name": "Ariel - Collector of Oddities",
+   "variant": "Enchanted"
+  },
+  "jasmine": {
+   "name": "Jasmine - Fearless Princess",
+   "variant": "Enchanted"
+  },
+  "mulan": {
+   "name": "Mulan - Considerate Diplomat",
+   "variant": "Enchanted"
+  },
+  "rapunzel": {
+   "name": "Rapunzel - High Climber",
+   "variant": "Enchanted"
+  }
+ },
+ "spec": {
+  "shot": "det-ariel",
+  "headline": "Tilt to shine",
+  "cards": [
+   [
+    "ariel",
+    "#5fd0ff",
+    "Pick",
+    "sapphire"
+   ],
+   [
+    "jasmine",
+    "#c4a6ff",
+    "your",
+    "steel"
+   ],
+   [
+    "mulan",
+    "#8fe07a",
+    "favorite",
+    "sapphire"
+   ],
+   [
+    "rapunzel",
+    "#ff9ad0",
+    "princess.",
+    "emerald"
+   ]
+  ]
+ }
+}

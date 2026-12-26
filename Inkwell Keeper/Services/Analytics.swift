@@ -29,6 +29,8 @@ enum Analytics {
         case collectionQuantityChanged
         case wishlistAdded
         case wishlistRemoved
+        /// "Add a franchise to Wishlist" confirmed. `count` is how many cards were added.
+        case wishlistFranchiseAdded(franchise: String, count: Int, includeSpecial: Bool, skipOwned: Bool)
 
         // MARK: Scanning
         case scanStarted(mode: String)
@@ -70,6 +72,9 @@ enum Analytics {
         /// The alert editor appeared. `source` is "toolbar", "callout", "chart",
         /// "alertsList", "picker" or "wishlistOffer"; `existing` is an edit.
         case priceAlertEditorOpened(source: String, existing: Bool)
+        /// The editor closed without saving. `editedTarget` is whether the target
+        /// was touched; `hadPrice` whether a market price loaded to aim from.
+        case priceAlertEditorAbandoned(source: String, editedTarget: Bool, hadPrice: Bool, seconds: Int)
         /// The result of the one-time notification permission prompt.
         case priceAlertPermissionAnswered(granted: Bool)
         /// "Send Test Notification" result: "sent", "dry_run", "failed",
@@ -130,6 +135,9 @@ enum Analytics {
         /// Copies were put into a container. `source` is "detail", "picker", "autoFill" or "scan".
         case storageCardsStored(count: Int, kind: String, source: String)
         case storageBinderAutoFilled(count: Int, order: String)
+        /// The Edit Pocket sheet opened. Read with `storagePocketStacked` to tell
+        /// a feature nobody finds from one people find but don't use.
+        case storagePocketOpened
         /// A binder pocket was left holding more than one copy. `printings` is how
         /// many different printings (normal, foil, …) share it.
         case storagePocketStacked(copies: Int, printings: Int)
@@ -159,6 +167,7 @@ enum Analytics {
             case .collectionQuantityChanged: "collection.quantityChanged"
             case .wishlistAdded: "wishlist.added"
             case .wishlistRemoved: "wishlist.removed"
+            case .wishlistFranchiseAdded: "wishlist.franchiseAdded"
             case .scanStarted: "scan.started"
             case .scanCardRecognized: "scan.cardRecognized"
             case .scanMultiConfirmed: "scan.multiConfirmed"
@@ -177,6 +186,7 @@ enum Analytics {
             case .aiDeckRated: "ai.deckRated"
             case .priceAlertCreated: "priceAlert.created"
             case .priceAlertEditorOpened: "priceAlert.editorOpened"
+            case .priceAlertEditorAbandoned: "priceAlert.editorAbandoned"
             case .priceAlertPermissionAnswered: "priceAlert.permissionAnswered"
             case .priceAlertTestSent: "priceAlert.testSent"
             case .priceAlertOfferShown: "priceAlert.offerShown"
@@ -206,6 +216,7 @@ enum Analytics {
             case .storageCardsStored: "storage.cardsStored"
             case .storageBinderAutoFilled: "storage.binderAutoFilled"
             case .storagePocketStacked: "storage.pocketStacked"
+            case .storagePocketOpened: "storage.pocketOpened"
             case .chartRangeChanged: "chart.rangeChanged"
             case .chartScrubbed: "chart.scrubbed"
             case .deckBuildStarted: "deck.buildStarted"
@@ -228,6 +239,11 @@ enum Analytics {
                 ["mode": mode]
             case let .scanMultiConfirmed(count):
                 ["count": String(count)]
+            case let .wishlistFranchiseAdded(franchise, count, includeSpecial, skipOwned):
+                [
+                    "franchise": franchise, "count": String(count),
+                    "includeSpecial": String(includeSpecial), "skipOwned": String(skipOwned)
+                ]
             case let .scanFailed(reason):
                 ["reason": reason]
             case let .scanCorrected(from, to):
@@ -253,6 +269,8 @@ enum Analytics {
                 ["direction": direction, "foil": String(foil), "source": source, "method": method]
             case let .priceAlertEditorOpened(source, existing):
                 ["source": source, "existing": String(existing)]
+            case let .priceAlertEditorAbandoned(source, editedTarget, hadPrice, seconds):
+                ["source": source, "editedTarget": String(editedTarget), "hadPrice": String(hadPrice), "seconds": String(seconds)]
             case let .priceAlertPermissionAnswered(granted):
                 ["granted": String(granted)]
             case let .priceAlertTestSent(result):

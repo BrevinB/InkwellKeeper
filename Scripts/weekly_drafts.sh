@@ -1,9 +1,11 @@
 #!/bin/bash
 #
-# Weekly marketing drafts — run Mondays by the com.inkwellkeeper.weekly-drafts
-# LaunchAgent (see Scripts/install_weekly_drafts_agent.sh). Gathers real data
-# (market movers, shipped work), has headless Claude write the drafts per
-# marketing/PLAYBOOK.md, and commits marketing/drafts/<date>.md to main.
+# Weekly marketing drafts — run Sunday evenings by ~/Developer/insta-scheduler/
+# weekly/run_weekly.sh (LaunchAgent com.brevin.insta-weekly), dated for the
+# coming Monday. Gathers real data (market movers, shipped work), has headless
+# Claude write the drafts per marketing/PLAYBOOK.md, commits
+# marketing/drafts/<date>.md to main, renders the market reel, and writes the
+# week's Instagram queue (marketing/queue/<date>.yaml) for insta-scheduler.
 #
 # Env overrides for testing:
 #   DRAFTS_DATE=test-run   write to marketing/drafts/test-run.md
@@ -11,10 +13,12 @@
 #
 set -u
 # launchd does not inherit the login shell PATH
-export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/.local/bin:$PATH"
+# ~/.local/bin first: it has the current Claude Code (Homebrew's copy is older).
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 REPO="/Users/brevin/Developer/Inkwell Keeper"
 LOG="$HOME/Library/Logs/inkwellkeeper-weekly-drafts.log"
-DATE="${DRAFTS_DATE:-$(date +%Y-%m-%d)}"
+# The coming Monday (today, if run on a Monday) — the week the posts are for.
+DATE="${DRAFTS_DATE:-$(date -v+mon +%Y-%m-%d)}"
 OUT="marketing/drafts/$DATE.md"
 
 mkdir -p "$(dirname "$LOG")"
@@ -22,7 +26,7 @@ exec >> "$LOG" 2>&1
 echo "=== run started $(date) ==="
 
 cd "$REPO" || { echo "repo not found"; exit 1; }
-git pull --rebase --quiet || echo "warn: git pull failed, continuing with local tree"
+git pull --rebase --autostash --quiet || echo "warn: git pull failed, continuing with local tree"
 
 if [ -f "$OUT" ]; then
     echo "drafts for $DATE already exist — skipping"
@@ -49,17 +53,25 @@ Write the complete weekly drafts markdown document: a title with today's date, t
 Output ONLY the markdown document. No preamble, no commentary."
 
 mkdir -p marketing/drafts
-claude -p "$PROMPT" --allowedTools "Read Glob" > "$OUT.tmp" &
-CLAUDE_PID=$!
-for _ in $(seq 1 90); do
-    kill -0 "$CLAUDE_PID" 2>/dev/null || break
-    sleep 10
-done
-if kill -0 "$CLAUDE_PID" 2>/dev/null; then
-    kill "$CLAUDE_PID"
-    echo "claude timed out after 15 minutes"
-fi
-wait "$CLAUDE_PID" 2>/dev/null
+# Run headless Claude with a wall-clock timeout. (The Oct 26 / Nov 2 failures were
+# the Mac sleeping mid-run with system sleep at 1 min; run_weekly.sh now holds a
+# caffeinate assertion, and the limit is 30 min as a backstop.)
+run_claude() {  # run_claude <prompt> <outfile> <minutes>
+    claude -p "$1" --permission-mode dontAsk --allowedTools "Read Glob Grep" > "$2" &
+    local pid=$! start=$SECONDS
+    while kill -0 "$pid" 2>/dev/null; do
+        if (( SECONDS - start > $3 * 60 )); then
+            kill "$pid"
+            echo "claude timed out after $3 minutes"
+            break
+        fi
+        sleep 5
+    done
+    wait "$pid" 2>/dev/null
+    echo "claude finished in $(( (SECONDS - start) / 60 ))m$(( (SECONDS - start) % 60 ))s"
+}
+
+run_claude "$PROMPT" "$OUT.tmp" 30
 
 if [ -s "$OUT.tmp" ] && grep -q "^#" "$OUT.tmp"; then
     mv "$OUT.tmp" "$OUT"
@@ -86,12 +98,11 @@ fi
 
 if [ "${NO_COMMIT:-0}" = "1" ]; then
     echo "NO_COMMIT set — leaving $OUT uncommitted"
-    exit 0
+else
+    git add "$OUT" && git commit -q -m "Weekly marketing drafts $DATE" && git push -q \
+        && echo "committed and pushed" \
+        || echo "ERROR: commit/push failed — drafts are in $OUT locally"
 fi
-
-git add "$OUT" && git commit -q -m "Weekly marketing drafts $DATE" && git push -q \
-    && echo "committed and pushed" \
-    || echo "ERROR: commit/push failed — drafts are in $OUT locally"
 
 # Weekly Instagram market reel (reels outperform statics — see PLAYBOOK.md).
 # Non-fatal: a missing Chrome/ffmpeg or a blip-only week just skips the reel.
@@ -99,10 +110,16 @@ git add "$OUT" && git commit -q -m "Weekly marketing drafts $DATE" && git push -
 # and chart stay local on this Mac — nothing to commit.
 REEL="marketing/drafts/reels/$DATE/reel-market.mp4"
 CHART="marketing/drafts/images/$DATE/ig-market-chart.png"
-if python3 Scripts/weekly_market_reel.py --out "$REEL" --static-out "$CHART"; then
+# --days 7 matches market_report.py above, so on-image numbers match the captions
+if python3 Scripts/weekly_market_reel.py --days 7 --out "$REEL" --static-out "$CHART"; then
     echo "reel + chart written locally: $REEL, $CHART"
 else
     echo "WARN: market reel generation skipped/failed"
 fi
+
+# Instagram week for insta-scheduler: plan, render, visual check → marketing/queue/<date>.yaml
+# (3 feed posts a day with a daily reel; see Scripts/weekly_ig.sh and marketing/weekly/PLAN_FORMAT.md).
+# `insta push` (run after this script by run_weekly.sh) then schedules it.
+DRAFTS="$OUT" /bin/bash Scripts/weekly_ig.sh "$DATE" || echo "WARN: Instagram week failed (exit $?)"
 
 echo "=== run finished $(date) ==="

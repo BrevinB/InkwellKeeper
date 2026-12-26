@@ -20,6 +20,8 @@ final class PriceAlertEditorModel {
     /// How the target was last set, for analytics.
     enum ThresholdMethod: String {
         case suggested, preset, nudge, typed, drag
+        /// Created in one tap with the suggested target, without the editor.
+        case quick
     }
 
     /// The printing being watched. Switches between normal and foil while a
@@ -119,6 +121,11 @@ final class PriceAlertEditorModel {
         threshold = method == .drag ? PriceAlertRules.snapped(value) : value
         thresholdMethod = method
         hasEditedThreshold = true
+    }
+
+    /// Keeps the suggested target but records the alert as a one-tap quick alert.
+    func useQuickTarget() {
+        thresholdMethod = .quick
     }
 
     func nudge(up: Bool) {

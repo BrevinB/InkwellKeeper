@@ -60,7 +60,8 @@ data class DeckValidation(val isValid: Boolean, val warnings: List<String>, val 
                 if (card.quantity > max) errors += "${card.name}: ${card.quantity} copies (max $max)"
             }
 
-            val wrongInk = deck.cards.filter { card -> card.cardInkColor?.let { it !in inks } ?: false }
+            val inkSet = inks.toSet()
+            val wrongInk = deck.cards.filter { card -> !co.brevinb.inkwellkeeper.model.CardInks.fits(card.inkColor, inkSet) }
             if (wrongInk.isNotEmpty() && inks.isNotEmpty()) warnings += "${wrongInk.size} cards don't match deck ink colors"
 
             val inkable = deck.cards.filter { it.inkwell }.sumOf { it.quantity }

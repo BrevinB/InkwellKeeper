@@ -33,9 +33,21 @@ enum PriceAlertRules {
     /// before they stop appearing. Accepting one resets the count.
     static let maxIgnoredWishlistOffers = 3
 
-    /// Whether adding a card to the wishlist should offer an alert on it.
-    static func shouldOfferWishlistAlert(hasAlert: Bool, ignoredOffers: Int) -> Bool {
-        !hasAlert && ignoredOffers < maxIgnoredWishlistOffers
+    /// Cards cheaper than this aren't worth watching, so they get no offer.
+    static let minimumWishlistOfferPrice = 5.0
+
+    /// Whether adding a card to the wishlist should offer an alert on it: at
+    /// most once a session, never for a watched or cheap card, and not once
+    /// the user keeps waving it off. An unknown price still gets the offer.
+    static func shouldOfferWishlistAlert(
+        hasAlert: Bool,
+        ignoredOffers: Int,
+        offeredThisSession: Bool,
+        price: Double?
+    ) -> Bool {
+        guard !hasAlert, !offeredThisSession, ignoredOffers < maxIgnoredWishlistOffers else { return false }
+        guard let price else { return true }
+        return price >= minimumWishlistOfferPrice
     }
 
     static func canCreateAlert(armedCount: Int, isSubscribed: Bool) -> Bool {

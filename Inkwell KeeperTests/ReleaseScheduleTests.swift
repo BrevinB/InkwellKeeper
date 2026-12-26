@@ -45,4 +45,17 @@ struct ReleaseScheduleTests {
     func badDatesAreReleased(releaseDate: String?) {
         #expect(!ReleaseSchedule.isUpcoming(releaseDate: releaseDate, asOf: .distantPast))
     }
+
+    @Test("An announced set with no date is upcoming only when marked unreleased", arguments: [nil, "", "TBD"])
+    func undatedUnreleasedSetIsUpcoming(releaseDate: String?) {
+        #expect(ReleaseSchedule.isUpcoming(releaseDate: releaseDate, isReleased: false, asOf: .distantFuture))
+        #expect(!ReleaseSchedule.isUpcoming(releaseDate: releaseDate, isReleased: true, asOf: .distantPast))
+    }
+
+    @Test("A real date wins over the isReleased flag")
+    func dateOverridesFlag() throws {
+        let now = try instant("2026-10-16T12:00:00Z")
+        #expect(!ReleaseSchedule.isUpcoming(releaseDate: "2026-07-17", isReleased: false, asOf: now, calendar: pacific))
+        #expect(ReleaseSchedule.isUpcoming(releaseDate: "2027-02-12", isReleased: true, asOf: now, calendar: pacific))
+    }
 }

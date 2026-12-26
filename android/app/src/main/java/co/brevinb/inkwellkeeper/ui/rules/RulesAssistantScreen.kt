@@ -72,6 +72,7 @@ import co.brevinb.inkwellkeeper.ui.components.FullScreenSheet
 import co.brevinb.inkwellkeeper.ui.components.markdown
 import co.brevinb.inkwellkeeper.ui.components.InkwellScaffold
 import co.brevinb.inkwellkeeper.ui.components.LorcanaPrimaryButton
+import co.brevinb.inkwellkeeper.ui.components.ReportAIResponseButton
 import co.brevinb.inkwellkeeper.ui.navigation.LocalNav
 import co.brevinb.inkwellkeeper.ui.navigation.Routes
 import co.brevinb.inkwellkeeper.ui.scan.CardPickerSheet
@@ -137,6 +138,11 @@ fun RulesAssistantScreen() {
                     }
                     items(service.messages, key = { it.id }) { message ->
                         MessageBubble(message)
+                        if (!message.isUser && !message.isError) {
+                            val index = service.messages.indexOf(message)
+                            val question = service.messages.take(index).lastOrNull { it.isUser }?.content
+                            ReportAIResponseButton("Rules Assistant", message.content, prompt = question)
+                        }
                         val isLastAssistant = !message.isUser && !message.isError && message == service.messages.lastOrNull()
                         if (isLastAssistant) {
                             val cards = service.messages.lastOrNull { it.isUser }?.attachedCards.orEmpty()

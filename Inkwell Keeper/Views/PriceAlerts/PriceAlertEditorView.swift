@@ -21,6 +21,8 @@ struct PriceAlertEditorView: View {
     @State private var showingNotificationsOff = false
     @State private var showingDeleteConfirmation = false
     @State private var isSaving = false
+    @State private var didSave = false
+    @State private var openedAt = ContinuousClock.now
 
     init(card: LorcanaCard, alert: PriceAlert? = nil, source: String) {
         _model = State(initialValue: PriceAlertEditorModel(card: card, alert: alert, source: source))
@@ -77,7 +79,17 @@ struct PriceAlertEditorView: View {
             }
             .task { await model.loadPriceHistory() }
             .onAppear {
+                openedAt = .now
                 Analytics.send(.priceAlertEditorOpened(source: model.source, existing: model.isEditing))
+            }
+            .onDisappear {
+                guard !didSave, !model.isEditing else { return }
+                Analytics.send(.priceAlertEditorAbandoned(
+                    source: model.source,
+                    editedTarget: model.hasEditedThreshold,
+                    hadPrice: model.currentPrice != nil,
+                    seconds: openedAt.millisecondsElapsed / 1000
+                ))
             }
             .sheet(isPresented: $showingPaywall) {
                 RulesPaywallView(source: "priceAlerts")
@@ -121,6 +133,7 @@ struct PriceAlertEditorView: View {
             showingPaywall = true
             return
         }
+        didSave = true
 
         // Someone who set an alert has found the bell; stop pointing at it.
         PriceAlertBellTip().invalidate(reason: .actionPerformed)

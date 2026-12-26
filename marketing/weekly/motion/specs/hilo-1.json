@@ -1,0 +1,23 @@
+{
+ "page": "hilo",
+ "audio": "better-times-are-coming.m4a",
+ "art": {
+  "genie": {
+   "name": "Genie - On the Job",
+   "variant": "Enchanted"
+  },
+  "stitchs": {
+   "name": "Stitch - Carefree Surfer",
+   "variant": "Enchanted"
+  },
+  "ursula": {
+   "name": "Ursula - Deceiver of All",
+   "variant": "Enchanted"
+  },
+  "elsa": {
+   "name": "Elsa - Spirit of Winter",
+   "variant": "Enchanted"
+  }
+ },
+ "spec": {}
+}
