@@ -40,6 +40,14 @@ class CloudKitKeyService {
             return cached
         }
 
+        #if DEBUG && targetEnvironment(simulator)
+        // Filming rig: simulators without an iCloud account never get an answer from
+        // CloudKit, so the capture script can hand the key in (IWK_OPENAI_KEY).
+        if let key = ProcessInfo.processInfo.environment["IWK_\(keyName.uppercased())_KEY"], !key.isEmpty {
+            return key
+        }
+        #endif
+
         let container = CKContainer.default()
         print("[CloudKit] Using container: \(container.containerIdentifier ?? "nil")")
         let database = container.publicCloudDatabase

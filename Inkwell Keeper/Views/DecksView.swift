@@ -99,7 +99,13 @@ struct DecksView: View {
             deckManager.loadDecks(context: modelContext)
             #if DEBUG && targetEnvironment(simulator)
             Task {
-                if path.isEmpty, let deck = await ScreenshotRig.demoAIDeck(deckManager: deckManager) {
+                if ScreenshotRig.playsAIBuild, !showingAIDeckBuilder {
+                    try? await Task.sleep(for: .seconds(1.2))
+                    showingAIDeckBuilder = true
+                } else if path.isEmpty, let deck = ScreenshotRig.freshBuildDeck(deckManager: deckManager) {
+                    try? await Task.sleep(for: .seconds(1))
+                    path = [deck]
+                } else if path.isEmpty, let deck = await ScreenshotRig.demoAIDeck(deckManager: deckManager) {
                     path = [deck]
                 }
             }
@@ -1741,6 +1747,24 @@ struct DeckWorkspaceView: View {
                 }
             }
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .task {
+            // Filming rig: fill the deck in on screen, a card at a time.
+            guard ScreenshotRig.playsDeckBuild, deck.name == ScreenshotRig.demoBuildDeckName,
+                  (deck.cards ?? []).isEmpty else { return }
+            try? await Task.sleep(for: .seconds(1.5))
+            withAnimation(.snappy) { mode = .deck }
+            try? await Task.sleep(for: .seconds(0.6))
+            let entries = ScreenshotRig.buildDeckCards()
+            print("IWK-RIG: building deck from \(entries.count) cards")
+            for entry in entries {
+                withAnimation(.snappy) {
+                    deckManager.addCard(entry.card, to: deck, quantity: entry.copies)
+                }
+                try? await Task.sleep(for: .milliseconds(450))
+            }
+        }
+        #endif
         .onDisappear {
             // Only auto-detect inks when the user didn't choose them at creation
             if deck.deckInkColors.isEmpty {

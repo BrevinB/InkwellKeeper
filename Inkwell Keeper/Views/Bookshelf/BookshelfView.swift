@@ -140,6 +140,17 @@ struct BookshelfView: View {
             .task(id: prewarmKey(for: containers)) {
                 await model.prewarmSnapshots(for: containers, renderer: snapshotRenderer)
             }
+            #if DEBUG && targetEnvironment(simulator)
+            .task {
+                // Filming rig: take the named binder off the shelf once the shelf has settled.
+                guard let name = ScreenshotRig.demoBinderName else { return }
+                try? await Task.sleep(for: .seconds(2.5))
+                let binders = BookcaseLayout.ordered(storageManager.containers).filter { $0.kind == .binder }
+                if let binder = binders.first(where: { $0.name == name }) ?? binders.first {
+                    open(binder)
+                }
+            }
+            #endif
             .sensoryFeedback(.impact(weight: .light), trigger: model.pullCount)
             .sensoryFeedback(.impact(weight: .medium), trigger: model.openCount)
         }
