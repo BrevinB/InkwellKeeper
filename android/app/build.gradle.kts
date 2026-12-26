@@ -31,8 +31,8 @@ android {
         // AVIF card art decodes natively through ImageDecoder from Android 12.
         minSdk = 29
         targetSdk = 36
-        versionCode = 4
-        versionName = "3.5.3"
+        versionCode = 5
+        versionName = "3.6.1"
         buildConfigField("String", "AI_PROXY_URL", "\"${localProps.getProperty("ai.proxyUrl", "")}\"")
         buildConfigField("String", "REVENUECAT_API_KEY", "\"${localProps.getProperty("revenuecat.googleKey", "")}\"")
     }

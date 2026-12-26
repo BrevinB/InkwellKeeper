@@ -13,6 +13,25 @@ data class ChangelogEntry(
 // Add new versions at the top of this list (kept in step with iOS WhatsNewView).
 val changelogEntries: List<ChangelogEntry> = listOf(
     ChangelogEntry(
+        version = "3.6.1",
+        date = "December 2026",
+        features = listOf(
+            "Filter your Collection, Wishlist and card search by franchise, set and rarity",
+            "Add a whole franchise to your Wishlist at once: tap + and choose Add a Franchise",
+            "Hyperia City launch promos (RPH) and more PD1 promos",
+            "Into the Inkdark, Cosmic Quest, and EPCOT Festival of the Arts 2027 now appear in Sets as Coming Soon"
+        ),
+        improvements = listOf(
+            "Card search now has filters",
+            "Report a problem with any AI answer, deck or strategy guide"
+        ),
+        bugFixes = listOf(
+            "Dual-ink cards now show up when building a deck, and in Collection and Wishlist ink filters",
+            "The Songs filter now finds songs, and there's a new Locations filter"
+        ),
+        inProgress = listOf("Price alerts")
+    ),
+    ChangelogEntry(
         version = "3.5.1",
         date = "October 2026",
         features = listOf(
