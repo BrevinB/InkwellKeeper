@@ -269,4 +269,27 @@ struct PortfolioHistoryTests {
 
         #expect(PortfolioHistoryBuilder.change(in: points, overTrailing: 7) == nil)
     }
+
+    // MARK: - Cache
+
+    /// Pinned to a fixed value: a signature that varies between launches means the saved
+    /// history is never reused.
+    @Test func cacheSignatureIsStableAcrossLaunches() {
+        let expected = "7000395e4d3f4ee0638b1a713580793b6c22caafb3bdaf7261be78067767fcca"
+
+        #expect(PortfolioHistoryCache.signature(of: [holding("a|Normal", 1), holding("b|Foil", 2)]) == expected)
+        #expect(PortfolioHistoryCache.signature(of: [holding("b|Foil", 2), holding("a|Normal", 1)]) == expected)
+        #expect(PortfolioHistoryCache.signature(of: [holding("a|Normal", 1), holding("b|Foil", 3)]) != expected)
+    }
+
+    @Test func cachedSeriesIsReadBackOnlyForTheSameCollection() {
+        let fileName = "portfolio-history-test-\(UUID().uuidString).json"
+        defer { try? FileManager.default.removeItem(at: URL.cachesDirectory.appending(path: fileName)) }
+        let series = ["a": [Point(day: 10, price: 1.5)]]
+
+        PortfolioHistoryCache(fileName: fileName).save(series: series, signature: "one")
+
+        #expect(PortfolioHistoryCache(fileName: fileName).load(signature: "one") == series)
+        #expect(PortfolioHistoryCache(fileName: fileName).load(signature: "two") == nil)
+    }
 }

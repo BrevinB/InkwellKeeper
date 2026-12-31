@@ -38,7 +38,7 @@ final class PortfolioHistoryViewModel {
 
     private let pricingService: PricingService
     private let cache: PortfolioHistoryCache
-    private var lastHoldingsSignature: Int?
+    private var lastHoldingsSignature: String?
 
     init(
         pricingService: PricingService = .shared,
@@ -102,12 +102,7 @@ final class PortfolioHistoryViewModel {
         // Keyed on printings and quantities only: a stored price changing
         // doesn't alter the history the backend returns, so it shouldn't
         // invalidate the cached series.
-        var hasher = Hasher()
-        for holding in holdings.sorted(by: { $0.cardKey < $1.cardKey }) {
-            hasher.combine(holding.cardKey)
-            hasher.combine(holding.quantity)
-        }
-        let signature = hasher.finalize()
+        let signature = PortfolioHistoryCache.signature(of: holdings)
 
         // Re-fetching costs a few seconds of backend time, so only do it when
         // the collection actually changed or the cached series went stale.
