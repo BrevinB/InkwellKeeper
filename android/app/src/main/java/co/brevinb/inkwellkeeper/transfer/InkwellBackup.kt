@@ -3,6 +3,7 @@ package co.brevinb.inkwellkeeper.transfer
 import co.brevinb.inkwellkeeper.model.CardRarity
 import co.brevinb.inkwellkeeper.model.CardVariant
 import co.brevinb.inkwellkeeper.model.LorcanaCard
+import co.brevinb.inkwellkeeper.storage.PocketPlaceholder
 import co.brevinb.inkwellkeeper.storage.StorageContainer
 import co.brevinb.inkwellkeeper.storage.StoredCard
 import kotlinx.serialization.Serializable
@@ -63,12 +64,15 @@ data class InkwellBackup(
         val hasFoilPockets: Boolean,
         val linkedDeckId: String? = null,
         val items: List<Item>,
+        /** Pockets kept empty; missing from older backups. */
+        val placeholders: List<PocketPlaceholder>? = null,
     ) {
         fun toContainer(): StorageContainer = StorageContainer(
             id = id, name = name, kindRaw = kind, coverStyle = coverStyle, colorName = colorName, sortOrder = sortOrder,
             notes = notes, pocketsPerPage = pocketsPerPage, sheetCount = sheetCount, isDoubleSided = isDoubleSided,
             capacity = capacity, linkedSetName = linkedSetName, hasFoilPockets = hasFoilPockets, linkedDeckId = linkedDeckId,
             items = items.map { it.toStoredCard(id) }.toMutableList(),
+            placeholders = placeholders.orEmpty(),
         )
 
         companion object {
@@ -78,6 +82,7 @@ data class InkwellBackup(
                 pocketsPerPage = container.pocketsPerPage, sheetCount = container.sheetCount, isDoubleSided = container.isDoubleSided,
                 capacity = container.capacity, linkedSetName = container.linkedSetName, hasFoilPockets = container.hasFoilPockets,
                 linkedDeckId = container.linkedDeckId?.uppercase(), items = container.items.map { Item.from(it) },
+                placeholders = container.placeholders.ifEmpty { null },
             )
         }
     }

@@ -63,6 +63,8 @@ struct InkwellBackup: Codable {
         let hasFoilPockets: Bool
         let linkedDeckId: UUID?
         let items: [Item]
+        /// Pockets kept empty; missing from older backups.
+        var placeholders: [PocketPlaceholder]?
     }
 
     /// Copies of one card in a container: one pocket of a binder, or every copy in a box.
@@ -158,7 +160,8 @@ extension InkwellBackup.Container {
             linkedSetName: container.linkedSetName,
             hasFoilPockets: container.hasFoilPockets,
             linkedDeckId: container.linkedDeckId,
-            items: (container.items ?? []).map(InkwellBackup.Item.init)
+            items: (container.items ?? []).map(InkwellBackup.Item.init),
+            placeholders: container.placeholders.isEmpty ? nil : container.placeholders
         )
     }
 }

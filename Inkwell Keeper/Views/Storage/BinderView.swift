@@ -27,8 +27,12 @@ struct BinderView: View {
     @State private var detailCard: LorcanaCard?
     @State private var fillSlot: SlotTarget?
     @State private var openPocket: PocketTarget?
-    @State private var showingAddCards = false
-    @State private var showingAutoFill = false
+    @State private var addTarget: BulkTarget?
+    @State private var autoFillTarget: BulkTarget?
+    /// Auto-fill asked for from the pocket sheet, opened once that sheet has closed.
+    @State private var pendingAutoFill: BulkTarget?
+    /// Missing cards that kept pockets are waiting for.
+    @State private var awaitedBySlot: [Int: LorcanaCard] = [:]
     @State private var showingEditor = false
     @State private var showingDeleteConfirmation = false
     @State private var moveFeedback = 0
@@ -41,6 +45,12 @@ struct BinderView: View {
     private struct SlotTarget: Identifiable {
         let slot: Int
         var id: Int { slot }
+    }
+
+    /// A bulk add or auto-fill; `start` is nil to begin at the first empty pocket.
+    private struct BulkTarget: Identifiable {
+        var start: Int?
+        var id: Int { start ?? -1 }
     }
 
     private struct PocketTarget: Identifiable {
@@ -64,6 +74,8 @@ struct BinderView: View {
 
     var body: some View {
         let stacksBySlot = Self.stacksBySlot(container.items ?? [])
+        let heldSlots = storageManager.heldSlots(in: container)
+        let pocketGhosts = ghostsBySlot.merging(awaitedBySlot.filter { heldSlots.contains($0.key) }) { ghost, _ in ghost }
 
         VStack(spacing: 12) {
             if model.isEditing {
@@ -83,7 +95,8 @@ struct BinderView: View {
                             page: page,
                             layout: model.layout,
                             stacksBySlot: stacksBySlot,
-                            ghostsBySlot: ghostsBySlot,
+                            ghostsBySlot: pocketGhosts,
+                            heldSlots: heldSlots,
                             model: model,
                             namespace: pocketNamespace,
                             onTap: handleTap,
@@ -92,7 +105,10 @@ struct BinderView: View {
                             onEditPocket: editPocket,
                             onShowDetails: { detailCard = $0.toLorcanaCard },
                             upgradeableFoil: upgradeableFoil,
-                            onUpgrade: upgrade
+                            onUpgrade: upgrade,
+                            onToggleHeld: container.linkedSetName == nil ? toggleHeld : nil,
+                            onAddFrom: { addTarget = BulkTarget(start: $0) },
+                            onAutoFillFrom: { autoFillTarget = BulkTarget(start: $0) }
                         )
                     } else {
                         BinderInsideCover(
@@ -124,8 +140,8 @@ struct BinderView: View {
             if showsFillPrompt {
                 BinderFillPrompt(
                     setName: container.linkedSetName,
-                    onAutoFill: { showingAutoFill = true },
-                    onAddCards: { showingAddCards = true },
+                    onAutoFill: { autoFillTarget = BulkTarget() },
+                    onAddCards: { addTarget = BulkTarget() },
                     onDismiss: { withAnimation(.snappy) { fillPromptDismissed = true } }
                 )
                 // Sit above the page scrubber.
@@ -180,6 +196,9 @@ struct BinderView: View {
         .task(id: "\(container.linkedSetName ?? "")|\(container.hasFoilPockets)|\(container.sheetCount)|\(container.pocketsPerPage)") {
             ghostsBySlot = storageManager.checklistGhosts(for: container)
         }
+        .task(id: container.placeholdersData) {
+            awaitedBySlot = storageManager.awaitedCards(in: container)
+        }
         .sheet(item: $detailCard) { card in
             CollectionCardDetailView(
                 card: card,
@@ -191,14 +210,19 @@ struct BinderView: View {
             PocketContentsSheet(container: container, slot: target.slot, card: target.card)
                 .presentationDetents([.medium, .large])
         }
-        .sheet(item: $fillSlot) { target in
-            AddToContainerSheet(container: container, targetSlot: target.slot, suggestedCard: ghostsBySlot[target.slot])
+        .sheet(item: $fillSlot, onDismiss: openPendingAutoFill) { target in
+            AddToContainerSheet(
+                container: container,
+                targetSlot: target.slot,
+                suggestedCard: ghostsBySlot[target.slot] ?? awaitedBySlot[target.slot],
+                onAutoFill: { pendingAutoFill = BulkTarget(start: $0) }
+            )
         }
-        .sheet(isPresented: $showingAddCards) {
-            AddToContainerSheet(container: container, targetSlot: nil, suggestedCard: nil)
+        .sheet(item: $addTarget) { target in
+            AddToContainerSheet(container: container, targetSlot: nil, suggestedCard: nil, startSlot: target.start)
         }
-        .sheet(isPresented: $showingAutoFill) {
-            BinderAutoFillSheet(container: container) { firstSlot in
+        .sheet(item: $autoFillTarget) { target in
+            BinderAutoFillSheet(container: container, startSlot: target.start) { firstSlot in
                 if let firstSlot {
                     withAnimation(.snappy) { model.show(slot: firstSlot) }
                 }
@@ -253,9 +277,10 @@ struct BinderView: View {
             Menu("More", systemImage: "ellipsis.circle") {
                 Button("Select Cards", systemImage: "checkmark.circle") { model.isSelecting = true }
                     .disabled((container.items ?? []).isEmpty)
-                Button("Auto-Fill…", systemImage: "wand.and.stars") { showingAutoFill = true }
-                Button("Add Cards…", systemImage: "plus.rectangle.on.rectangle") { showingAddCards = true }
-                    .disabled(storageManager.isFull(container))
+                Button("Auto-Fill…", systemImage: "wand.and.stars") { autoFillTarget = BulkTarget() }
+                Button("Add Cards…", systemImage: "plus.rectangle.on.rectangle") { addTarget = BulkTarget() }
+                    // A pocket kept for a missing card can still take that card.
+                    .disabled(storageManager.isFull(container) && container.placeholders.isEmpty)
                 Button("Close Gaps", systemImage: "arrow.left.to.line.compact") {
                     withAnimation(.spring(duration: 0.5)) { storageManager.compact(container) }
                 }
@@ -285,6 +310,16 @@ struct BinderView: View {
         } completion: {
             coverAngle = nil
         }
+    }
+
+    private func toggleHeld(_ slot: Int) {
+        withAnimation(.snappy) { storageManager.toggleHeldPocket(slot, in: container) }
+        moveFeedback += 1
+    }
+
+    private func openPendingAutoFill() {
+        autoFillTarget = pendingAutoFill
+        pendingAutoFill = nil
     }
 
     /// An empty binder, open and not being arranged, suggests how to fill it.

@@ -12,10 +12,17 @@ import SwiftUI
 
 struct AddToContainerSheet: View {
     let container: StorageContainer
-    /// When set, the chosen card goes into exactly this binder pocket.
-    let targetSlot: Int?
-    /// In a set binder, the card that belongs in the target pocket.
+    /// The card that belongs in the target pocket: a set binder's, or the missing card
+    /// the pocket is kept for.
     let suggestedCard: LorcanaCard?
+    /// Asked to auto-fill from the target pocket; the sheet closes itself.
+    let onAutoFill: (Int) -> Void
+
+    /// When set, the chosen card goes into exactly this binder pocket. Cleared when the
+    /// collector decides to add several cards from here instead.
+    @State private var targetSlot: Int?
+    /// Where picks start filling the binder; nil for the first empty pocket.
+    @State private var startSlot: Int?
 
     @Environment(StorageManager.self) private var storageManager
     @Environment(CollectionManager.self) private var collectionManager
@@ -32,6 +39,21 @@ struct AddToContainerSheet: View {
     @State private var storedCount = 0
     @State private var hitRoomLimit = 0
 
+    init(
+        container: StorageContainer,
+        targetSlot: Int?,
+        suggestedCard: LorcanaCard?,
+        startSlot: Int? = nil,
+        onAutoFill: @escaping (Int) -> Void = { _ in }
+    ) {
+        self.container = container
+        self.suggestedCard = suggestedCard
+        self.onAutoFill = onAutoFill
+        _targetSlot = State(initialValue: targetSlot)
+        _startSlot = State(initialValue: startSlot)
+    }
+
+    private var isOpenBinder: Bool { container.kind.usesSlots && !isSetBinder }
     private var isSetBinder: Bool { container.linkedSetName != nil }
     private var isBrowsingAllCards: Bool { source == .allCards }
 
@@ -79,7 +101,7 @@ struct AddToContainerSheet: View {
     }
 
     private var suggestion: LorcanaCard? {
-        guard let suggestedCard else { return nil }
+        guard let suggestedCard, targetSlot != nil else { return nil }
         return candidates.first {
             $0.setName == suggestedCard.setName && $0.cardNumber == suggestedCard.cardNumber
         }
@@ -94,7 +116,17 @@ struct AddToContainerSheet: View {
 
     /// Room left after the current selection; nil when the container has no limit.
     private var roomLeft: Int? {
-        storageManager.freeSpace(in: container).map { max(0, $0 - selectedTotal) }
+        storageManager.freeSpace(in: container, startingAt: startSlot)
+            .map { max(0, $0 - selectedTotal + selectedForKeptPockets) }
+    }
+
+    /// Selected cards that have a pocket kept for them, which takes no free room.
+    private var selectedForKeptPockets: Int {
+        guard !selection.isEmpty, !container.placeholders.isEmpty else { return 0 }
+        let pockets = candidates
+            .filter { (selection[CollectionManager.identityKey(for: $0)] ?? 0) > 0 }
+            .compactMap { storageManager.heldPocket(for: $0, in: container) }
+        return Set(pockets).count
     }
 
     var body: some View {
@@ -107,6 +139,35 @@ struct AddToContainerSheet: View {
                     roomLeft: targetSlot == nil ? roomLeft : nil,
                     isBrowsingAllCards: isBrowsingAllCards
                 )
+
+                if isOpenBinder {
+                    if let targetSlot {
+                        EmptyPocketActions(
+                            isHeld: storageManager.heldSlots(in: container).contains(targetSlot),
+                            awaitedCard: suggestedCard,
+                            onAddFromHere: { addSeveral(from: targetSlot) },
+                            onAutoFillFromHere: {
+                                onAutoFill(targetSlot)
+                                dismiss()
+                            },
+                            onToggleHeld: {
+                                storageManager.toggleHeldPocket(targetSlot, in: container)
+                                dismiss()
+                            }
+                        )
+                        .padding(.horizontal)
+                        .padding(.bottom, 8)
+                    } else {
+                        HStack {
+                            Text("Start at")
+                                .foregroundStyle(.white)
+                            Spacer()
+                            StartPocketPicker(layout: container.binderLayout, start: $startSlot)
+                        }
+                        .padding(.horizontal)
+                        .padding(.bottom, 8)
+                    }
+                }
 
                 HStack {
                     Picker("Cards", selection: $source) {
@@ -299,7 +360,8 @@ struct AddToContainerSheet: View {
         }
         // Tapping past the last available copy clears the card; tapping when the
         // container has no room left does nothing but warn.
-        if current < available, roomLeft == 0 {
+        let hasKeptPocket = current == 0 && storageManager.heldPocket(for: card, in: container) != nil
+        if current < available, roomLeft == 0, !hasKeptPocket {
             hitRoomLimit += 1
             return
         }
@@ -315,7 +377,7 @@ struct AddToContainerSheet: View {
                 guard let count = selection[CollectionManager.identityKey(for: card)], count > 0 else { return nil }
                 return (card, count)
             }
-            total = storageManager.storeAddingToCollection(picks, in: container, collection: collectionManager).stored
+            total = storageManager.storeAddingToCollection(picks, in: container, collection: collectionManager, startingAt: startSlot).stored
         } else {
             for card in candidates {
                 let key = CollectionManager.identityKey(for: card)
@@ -323,7 +385,7 @@ struct AddToContainerSheet: View {
                 if storageManager.upgradeTarget(for: card, in: container) != nil {
                     total += storageManager.upgradeToFoil(card, in: container) ? 1 : 0
                 } else {
-                    total += storageManager.store(card, quantity: count, in: container, source: "picker")
+                    total += storageManager.store(card, quantity: count, in: container, source: "picker", startingAt: startSlot)
                 }
             }
         }
@@ -332,6 +394,13 @@ struct AddToContainerSheet: View {
             selection = [:]
         }
         closeSoon()
+    }
+
+    private func addSeveral(from slot: Int) {
+        withAnimation(.snappy) {
+            startSlot = slot
+            targetSlot = nil
+        }
     }
 
     private func closeSoon() {

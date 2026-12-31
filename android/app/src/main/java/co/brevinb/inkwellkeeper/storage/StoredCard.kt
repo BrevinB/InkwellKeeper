@@ -38,6 +38,9 @@ class StoredCard(
     val identityKey: String
         get() = if (!uniqueId.isNullOrEmpty()) "$uniqueId|$variant" else "$name|$setName|$variant"
 
+    /** Rows with the same stack key may share a binder pocket. */
+    val stackKey: String get() = stackKey(uniqueId, name, setName, cardVariant)
+
     fun toLorcanaCard(): LorcanaCard = LorcanaCard(
         id = cardId,
         name = name,
@@ -54,6 +57,18 @@ class StoredCard(
     )
 
     companion object {
+        /**
+         * Normal and foil copies of one card stack together; any other printing only stacks
+         * with itself. Same rule as the iOS `StorageManager.stackKey(for:)`.
+         */
+        fun stackKey(card: LorcanaCard): String = stackKey(card.uniqueId, card.name, card.setName, card.variant)
+
+        private fun stackKey(uniqueId: String?, name: String, setName: String, variant: CardVariant): String {
+            val base = if (!uniqueId.isNullOrEmpty()) uniqueId else "$name|$setName"
+            val finish = if (variant == CardVariant.NORMAL || variant == CardVariant.FOIL) "standard" else variant.rawValue
+            return "$base|$finish"
+        }
+
         fun from(card: LorcanaCard, quantity: Int = 1, slotIndex: Int? = null, containerId: String) = StoredCard(
             cardId = card.id,
             name = card.name,

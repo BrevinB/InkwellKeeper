@@ -30,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.AutoFixHigh
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FormatAlignLeft
@@ -65,6 +66,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import co.brevinb.inkwellkeeper.data.SetsDataManager
 import co.brevinb.inkwellkeeper.model.CardVariant
+import co.brevinb.inkwellkeeper.storage.AutoFillOptions
 import co.brevinb.inkwellkeeper.storage.BinderSortOrder
 import co.brevinb.inkwellkeeper.storage.StorageContainer
 import co.brevinb.inkwellkeeper.storage.StoredCard
@@ -75,6 +77,7 @@ import co.brevinb.inkwellkeeper.ui.components.FormSection
 import co.brevinb.inkwellkeeper.ui.components.FullScreenSheet
 import co.brevinb.inkwellkeeper.ui.components.InkwellScaffold
 import co.brevinb.inkwellkeeper.ui.components.LorcanaPrimaryButton
+import co.brevinb.inkwellkeeper.ui.components.LorcanaSecondaryButton
 import co.brevinb.inkwellkeeper.ui.components.MenuPickerRow
 import co.brevinb.inkwellkeeper.ui.components.ToggleRow
 import co.brevinb.inkwellkeeper.ui.navigation.CardDetailMode
@@ -142,9 +145,17 @@ private fun BinderScreen(binder: StorageContainer) {
     var dialog by remember { mutableStateOf<String?>(null) }
     var pickedUp by remember { mutableStateOf<String?>(null) }
     var fillSlot by remember { mutableStateOf<Int?>(null) }
-    var menuFor by remember { mutableStateOf<StoredCard?>(null) }
-    val bySlot = binder.items.filter { it.slotIndex != null }.associateBy { it.slotIndex!! }
+    // The pocket being looked into, and the card on top when it was opened.
+    var openPocket by remember { mutableStateOf<Pair<Int, StoredCard>?>(null) }
+    // Where a bulk add or auto-fill begins; null means the first empty pocket.
+    var startSlot by remember { mutableStateOf<Int?>(null) }
+    val bySlot = app.storage.stacksBySlot(binder)
     val ghosts = remember(binder.id, binder.linkedSetName, binder.hasFoilPockets, layout) { app.storage.checklistGhosts(binder) }
+    val held = app.storage.heldSlots(binder)
+    val awaited = remember(binder.placeholders, binder.linkedSetName) {
+        if (binder.linkedSetName != null) emptyMap()
+        else binder.placeholders.mapNotNull { p -> app.storage.awaitedCard(p)?.let { p.slot to it } }.toMap()
+    }
 
     InkwellScaffold(
         title = binder.name,
@@ -153,8 +164,8 @@ private fun BinderScreen(binder: StorageContainer) {
             ContainerMenu(
                 binder,
                 extra = { dismiss ->
-                    DropdownMenuItem(text = { Text("Auto-Fill…") }, leadingIcon = { Icon(Icons.Filled.AutoFixHigh, null) }, onClick = { dismiss(); dialog = "autofill" })
-                    DropdownMenuItem(text = { Text("Add Cards…") }, leadingIcon = { Icon(Icons.Filled.Add, null) }, onClick = { dismiss(); dialog = "add" })
+                    DropdownMenuItem(text = { Text("Auto-Fill…") }, leadingIcon = { Icon(Icons.Filled.AutoFixHigh, null) }, onClick = { dismiss(); startSlot = null; dialog = "autofill" })
+                    DropdownMenuItem(text = { Text("Add Cards…") }, leadingIcon = { Icon(Icons.Filled.Add, null) }, onClick = { dismiss(); startSlot = null; dialog = "add" })
                     DropdownMenuItem(text = { Text("Close Gaps") }, leadingIcon = { Icon(Icons.Filled.FormatAlignLeft, null) }, enabled = binder.linkedSetName == null, onClick = { dismiss(); app.storage.compact(binder) })
                     DropdownMenuItem(text = { Text("Add 5 Sheets") }, leadingIcon = { Icon(Icons.Filled.NoteAdd, null) }, onClick = { dismiss(); app.storage.addSheets(5, binder) })
                     HorizontalDivider()
@@ -168,7 +179,7 @@ private fun BinderScreen(binder: StorageContainer) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 BinderCoverArtwork(binder.coverColor, binder.cover, Modifier.height(56.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("${binder.cardCount} of ${layout.totalSlots} pockets filled", style = MaterialTheme.typography.bodyMedium, color = Color.White)
+                    Text("${bySlot.size} of ${layout.totalSlots} pockets filled" + (if (binder.cardCount > bySlot.size) " · ${binder.cardCount} cards" else "") + if (held.isEmpty()) "" else " · ${held.size} kept empty", style = MaterialTheme.typography.bodyMedium, color = Color.White)
                     binder.linkedSetName?.let { set ->
                         val filled = ghosts.keys.count { bySlot[it] != null }
                         Text("$set checklist · $filled/${ghosts.size}" + if (binder.hasFoilPockets) " (master set)" else "", style = MaterialTheme.typography.labelMedium, color = LorcanaGold)
@@ -188,7 +199,8 @@ private fun BinderScreen(binder: StorageContainer) {
                     columns = layout.columns,
                     slots = layout.slotsOnPage(page).toList(),
                     bySlot = bySlot,
-                    ghosts = ghosts,
+                    ghosts = ghosts + awaited,
+                    held = held,
                     pickedUp = pickedUp,
                     onTap = { slot, occupant ->
                         val moving = pickedUp?.let { id -> binder.items.firstOrNull { it.id == id } }
@@ -197,11 +209,13 @@ private fun BinderScreen(binder: StorageContainer) {
                                 app.storage.moveItem(moving, slot)
                                 pickedUp = null
                             }
-                            occupant != null -> menuFor = occupant
+                            occupant != null -> openPocket = slot to occupant
                             else -> fillSlot = slot
                         }
                     },
-                    onLongPress = { occupant -> pickedUp = occupant.id },
+                    onLongPress = { slot, occupant ->
+                        if (occupant != null) pickedUp = occupant.id else app.storage.toggleHeld(slot, binder)
+                    },
                 )
             }
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -218,30 +232,28 @@ private fun BinderScreen(binder: StorageContainer) {
         }
     }
 
-    menuFor?.let { item ->
-        val foil = item.toLorcanaCard().withVariant(CardVariant.FOIL)
-        val canUpgrade = item.cardVariant == CardVariant.NORMAL && app.storage.upgradeTarget(foil, binder) != null
-        AlertDialog(
-            onDismissRequest = { menuFor = null },
-            title = { Text(item.name) },
-            text = {
-                Column {
-                    val (page, pocket) = layout.position(item.slotIndex ?: 0)
-                    Text("Page ${page + 1}, pocket ${pocket + 1}", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
-                    TextButton(onClick = { menuFor = null; nav.openCard(item.toLorcanaCard(), CardDetailMode.COLLECTION) }) { Text("Card Details") }
-                    TextButton(onClick = { menuFor = null; pickedUp = item.id }) { Text("Move to Another Pocket") }
-                    if (canUpgrade) TextButton(onClick = { menuFor = null; app.storage.upgradeToFoil(foil, binder) }) { Text("Upgrade to Foil") }
-                    TextButton(onClick = { menuFor = null; app.storage.remove(item) }) { Text("Remove from Pocket", color = SystemColors.red) }
-                }
-            },
-            confirmButton = {},
-            dismissButton = { TextButton(onClick = { menuFor = null }) { Text("Close") } },
+    openPocket?.let { (slot, opened) ->
+        val card = opened.toLorcanaCard()
+        val foil = card.withVariant(CardVariant.FOIL)
+        val top = app.storage.item(slot, binder)
+        PocketContentsSheet(
+            binder, slot, card,
+            onShowDetails = { openPocket = null; nav.openCard(card, CardDetailMode.COLLECTION) },
+            onMove = { openPocket = null; pickedUp = top?.id },
+            onUpgrade = if (app.storage.upgradeTarget(foil, binder) != null) ({ openPocket = null; app.storage.upgradeToFoil(foil, binder); Unit }) else null,
+            onDismiss = { openPocket = null },
         )
     }
-    fillSlot?.let { slot -> FillPocketSheet(binder, slot, ghosts[slot]) { fillSlot = null } }
+    fillSlot?.let { slot ->
+        FillPocketSheet(
+            binder, slot, ghosts[slot], awaited[slot],
+            onStartHere = { fillSlot = null; startSlot = slot; dialog = it },
+            onDismiss = { fillSlot = null },
+        )
+    }
     when (dialog) {
-        "add" -> AddToContainerSheet(binder) { dialog = null }
-        "autofill" -> BinderAutoFillSheet(binder) { dialog = null }
+        "add" -> AddToContainerSheet(binder, startSlot) { dialog = null }
+        "autofill" -> BinderAutoFillSheet(binder, startSlot) { dialog = null }
         "edit" -> ContainerEditorSheet(binder, onDismiss = { dialog = null })
         "delete" -> DeleteContainerDialog(binder) { dialog = null }
     }
@@ -252,11 +264,12 @@ private fun BinderScreen(binder: StorageContainer) {
 private fun BinderPage(
     columns: Int,
     slots: List<Int>,
-    bySlot: Map<Int, StoredCard>,
+    bySlot: Map<Int, List<StoredCard>>,
     ghosts: Map<Int, co.brevinb.inkwellkeeper.model.LorcanaCard>,
+    held: Set<Int>,
     pickedUp: String?,
     onTap: (Int, StoredCard?) -> Unit,
-    onLongPress: (StoredCard) -> Unit,
+    onLongPress: (Int, StoredCard?) -> Unit,
 ) {
     Column(
         Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).background(Color(0xFF1E1D2A)).border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(12.dp))
@@ -266,20 +279,28 @@ private fun BinderPage(
         slots.chunked(columns).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 row.forEach { slot ->
-                    val item = bySlot[slot]
+                    val stack = bySlot[slot].orEmpty()
+                    val item = stack.firstOrNull()
                     val ghost = ghosts[slot]
                     Box(
                         Modifier.weight(1f).aspectRatio(0.716f).clip(RoundedCornerShape(6.dp))
                             .background(Color.White.copy(alpha = 0.05f))
                             .border(if (item?.id == pickedUp && item != null) 3.dp else 1.dp, if (item?.id == pickedUp && item != null) LorcanaGold else Color.White.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
-                            .combinedClickable(onClick = { onTap(slot, item) }, onLongClick = { item?.let(onLongPress) }),
+                            .combinedClickable(onClick = { onTap(slot, item) }, onLongClick = { onLongPress(slot, item) }),
                         contentAlignment = Alignment.Center,
                     ) {
                         when {
-                            item != null -> CardImage(item.toLorcanaCard(), Modifier.fillMaxSize())
+                            item != null -> {
+                                CardImage(item.toLorcanaCard(), Modifier.fillMaxSize())
+                                if (stack.size > 1) PocketStackBadge(stack.size, stack.any { it.cardVariant == CardVariant.FOIL }, Modifier.align(Alignment.TopEnd).padding(3.dp))
+                            }
                             ghost != null -> {
                                 CardImage(ghost, Modifier.fillMaxSize().alpha(0.22f))
                                 Text("#${ghost.cardNumber ?: ""}" + if (ghost.variant == CardVariant.FOIL) " ✦" else "", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                            }
+                            slot in held -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Icon(Icons.Filled.BookmarkBorder, null, tint = LorcanaGold.copy(alpha = 0.7f))
+                                Text("Kept empty", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
                             }
                             else -> Icon(Icons.Filled.Add, contentDescription = "Empty pocket", tint = Color.White.copy(alpha = 0.2f))
                         }
@@ -291,27 +312,69 @@ private fun BinderPage(
     }
 }
 
-/** Fill one empty pocket: the checklist card for set binders, else any unsorted card. */
+/** How many copies share a pocket, with a sparkle when one is a foil. */
 @Composable
-private fun FillPocketSheet(binder: StorageContainer, slot: Int, ghost: co.brevinb.inkwellkeeper.model.LorcanaCard?, onDismiss: () -> Unit) {
+private fun PocketStackBadge(count: Int, hasFoil: Boolean, modifier: Modifier = Modifier) {
+    Text(
+        (if (hasFoil) "✦" else "") + "×$count",
+        style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.Black,
+        modifier = modifier.clip(RoundedCornerShape(50)).background(LorcanaGold).padding(horizontal = 6.dp, vertical = 1.dp),
+    )
+}
+
+/**
+ * Fill one empty pocket: the checklist card for set binders, else any unsorted card, with the
+ * card the pocket is kept for ([awaited]) first. [onStartHere] opens "add" or "autofill" from here.
+ */
+@Composable
+private fun FillPocketSheet(
+    binder: StorageContainer,
+    slot: Int,
+    ghost: co.brevinb.inkwellkeeper.model.LorcanaCard?,
+    awaited: co.brevinb.inkwellkeeper.model.LorcanaCard?,
+    onStartHere: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
     val app = LocalApp.current
     val unsorted = app.storage.unsortedQuantitiesByIdentity()
-    val candidates = if (ghost != null) listOf(ghost) else app.collection.collectedCards.filter { (unsorted[it.identityKey] ?: 0) > 0 }.distinctBy { it.identityKey }
+    val candidates = if (ghost != null) listOf(ghost) else {
+        app.collection.collectedCards.filter { (unsorted[it.identityKey] ?: 0) > 0 }.distinctBy { it.identityKey }
+            .sortedByDescending { awaited != null && it.setName == awaited.setName && it.cardNumber == awaited.cardNumber }
+    }
+    val isHeld = slot in app.storage.heldSlots(binder)
     val (page, pocket) = binder.binderLayout.position(slot)
     FullScreenSheet(title = "Page ${page + 1}, Pocket ${pocket + 1}", onDismiss = onDismiss) { padding ->
-        if (candidates.isEmpty()) {
-            EmptyState(Icons.Filled.Inventory2, "No Unsorted Cards", "Every card you own is already put away. Use Add Cards to pick from the whole catalog.", Modifier.padding(padding))
-            return@FullScreenSheet
-        }
-        LazyVerticalGrid(GridCells.Adaptive(100.dp), Modifier.padding(padding), contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            items(candidates, key = { it.variantAwareId }) { card ->
-                Column(Modifier.clickable {
-                    app.storage.placeAddingToCollection(card, slot, binder)
-                    onDismiss()
-                }, horizontalAlignment = Alignment.CenterHorizontally) {
-                    CardImage(card, Modifier.clip(RoundedCornerShape(6.dp)))
-                    Text(card.name, style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 2, textAlign = TextAlign.Center)
-                    if (ghost != null && (unsorted[card.identityKey] ?: 0) == 0) Text("Adds to collection", style = MaterialTheme.typography.labelSmall, color = LorcanaGold)
+        Column(Modifier.padding(padding).fillMaxSize()) {
+            if (binder.linkedSetName == null) {
+                Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (isHeld) {
+                        Text(
+                            if (awaited != null) "Kept for ${awaited.name}, #${awaited.cardNumber}" else "This pocket is kept empty, so bulk adds skip it.",
+                            style = MaterialTheme.typography.labelMedium, color = LorcanaGold,
+                        )
+                    } else {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            LorcanaSecondaryButton(onClick = { onStartHere("add") }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(10.dp)) { Text("Add Cards from Here", textAlign = TextAlign.Center) }
+                            LorcanaSecondaryButton(onClick = { onStartHere("autofill") }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(10.dp)) { Text("Auto-Fill from Here", textAlign = TextAlign.Center) }
+                        }
+                    }
+                    LorcanaSecondaryButton(onClick = { app.storage.toggleHeld(slot, binder); onDismiss() }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(10.dp)) {
+                        Text(if (isHeld) "Stop Keeping This Pocket Empty" else "Keep This Pocket Empty")
+                    }
+                }
+            }
+            if (candidates.isEmpty()) {
+                EmptyState(Icons.Filled.Inventory2, "No Unsorted Cards", "Every card you own is already put away. Use Add Cards to pick from the whole catalog.")
+            } else LazyVerticalGrid(GridCells.Adaptive(100.dp), contentPadding = PaddingValues(16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(candidates, key = { it.variantAwareId }) { card ->
+                    Column(Modifier.clickable {
+                        app.storage.placeAddingToCollection(card, slot, binder)
+                        onDismiss()
+                    }, horizontalAlignment = Alignment.CenterHorizontally) {
+                        CardImage(card, Modifier.clip(RoundedCornerShape(6.dp)))
+                        Text(card.name, style = MaterialTheme.typography.labelSmall, color = Color.White, maxLines = 2, textAlign = TextAlign.Center)
+                        if (ghost != null && (unsorted[card.identityKey] ?: 0) == 0) Text("Adds to collection", style = MaterialTheme.typography.labelSmall, color = LorcanaGold)
+                    }
                 }
             }
         }
@@ -320,41 +383,60 @@ private fun FillPocketSheet(binder: StorageContainer, slot: Int, ghost: co.brevi
 
 /** Fill free pockets with unsorted cards in a chosen order. */
 @Composable
-private fun BinderAutoFillSheet(binder: StorageContainer, onDismiss: () -> Unit) {
+private fun BinderAutoFillSheet(binder: StorageContainer, startingAt: Int?, onDismiss: () -> Unit) {
     val app = LocalApp.current
+    val isChecklist = binder.linkedSetName != null
     var setFilter by remember { mutableStateOf(binder.linkedSetName) }
     var order by remember { mutableStateOf(BinderSortOrder.SET_NUMBER) }
+    var start by remember { mutableStateOf(startingAt) }
+    var options by remember { mutableStateOf(AutoFillOptions()) }
     var growToFit by remember { mutableStateOf(false) }
-    val unsorted = app.storage.unsortedQuantitiesByIdentity()
-    val cards = app.collection.collectedCards.filter { (unsorted[it.identityKey] ?: 0) > 0 && (setFilter == null || it.setName == setFilter) }.distinctBy { it.identityKey }
-    val copies = cards.sumOf { unsorted[it.identityKey] ?: 0 }
-    val free = app.storage.freeSpace(binder) ?: 0
+    val canLeaveGaps = !isChecklist && setFilter != null && order == BinderSortOrder.SET_NUMBER
+    val plan = remember(app.storage.revision, app.collection.revision, setFilter, order, options, canLeaveGaps) {
+        val cards = app.collection.collectedCards.filter { setFilter == null || it.setName == setFilter }.distinctBy { it.identityKey }
+        app.storage.autoFillPlan(binder, cards, order, options.copy(gapsForMissing = options.gapsForMissing && canLeaveGaps))
+    }
+    val free = app.storage.freeSpace(binder, start) ?: 0
+    val needed = app.storage.pocketsNeeded(plan, binder)
     FullScreenSheet(
         title = "Auto-Fill",
         onDismiss = onDismiss,
         confirmLabel = "Fill",
-        confirmEnabled = copies > 0,
+        confirmEnabled = plan.cardCount > 0,
         onConfirm = {
-            if (growToFit && copies > free && binder.linkedSetName == null) {
-                val needed = binder.binderLayout.sheetsNeeded(binder.cardCount + copies)
-                app.storage.addSheets(maxOf(0, needed - binder.sheetCount), binder)
-            }
-            app.storage.autoFill(binder, cards, order)
+            if (growToFit && needed > free && !isChecklist) app.storage.addSheets(binder.binderLayout.sheetsNeeded(needed - free), binder)
+            app.storage.autoFill(binder, plan, order, start)
             onDismiss()
         },
     ) { padding ->
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             FormSection("Cards", footer = binder.linkedSetName?.let { "This is a $it checklist, so each card goes in its own numbered pocket. Extra copies and cards from other sets stay unsorted." }) {
-                if (binder.linkedSetName == null) {
+                if (!isChecklist) {
                     MenuPickerRow("From", listOf<String?>(null) + app.collection.collectedCards.map { it.setName }.distinct().sortedBy { s -> SetsDataManager.setOrder()[s] ?: Int.MAX_VALUE }, setFilter, { setFilter = it }, { it ?: "All unsorted cards" })
+                    ToggleRow("One of each card", options.oneOfEach, { options = options.copy(oneOfEach = it, preferFoil = it) })
                 }
-                Text("$copies unsorted copies · $free free pockets", style = MaterialTheme.typography.labelMedium, color = Color.Gray)
+                if (options.oneOfEach || (isChecklist && !binder.hasFoilPockets)) {
+                    ToggleRow("Use the foil when I have one", options.preferFoil, { options = options.copy(preferFoil = it) })
+                }
+                Text(
+                    "${plan.cardCount} cards to place" + (if (plan.gapCount > 0) " · ${plan.gapCount} missing" else "") + " · $free free pockets" + if (start != null) " from here on" else "",
+                    style = MaterialTheme.typography.labelMedium, color = Color.Gray,
+                )
             }
             FormSection("Arrange by") {
                 MenuPickerRow("Arrange by", BinderSortOrder.entries, order, { order = it }, { it.displayName })
+                if (!isChecklist) StartPocketPicker(binder.binderLayout, start) { start = it }
             }
-            if (binder.linkedSetName == null && copies > free) {
-                FormSection(footer = if (growToFit) null else "${copies - free} cards won't fit and will stay unsorted.") {
+            if (!isChecklist) {
+                FormSection(
+                    footer = if (canLeaveGaps) "Each missing card's pocket stays empty until you add that card."
+                    else "To use this, choose one set above and arrange by Set & Number.",
+                ) {
+                    ToggleRow("Leave pockets for missing cards", options.gapsForMissing && canLeaveGaps, { options = options.copy(gapsForMissing = it) }, enabled = canLeaveGaps)
+                }
+            }
+            if (!isChecklist && needed > free) {
+                FormSection(footer = if (growToFit) null else "This needs ${needed - free} more pockets. Cards that don't fit stay unsorted.") {
                     ToggleRow("Add sheets so everything fits", growToFit, { growToFit = it })
                 }
             }

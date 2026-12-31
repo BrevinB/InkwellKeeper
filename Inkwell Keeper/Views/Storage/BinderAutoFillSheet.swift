@@ -9,7 +9,7 @@ import SwiftUI
 
 struct BinderAutoFillSheet: View {
     let container: StorageContainer
-    /// Called with the first free pocket, so the binder can turn to it before filling.
+    /// Called with the first pocket that will be filled, so the binder can turn to it.
     let onFilled: (Int?) -> Void
 
     @Environment(StorageManager.self) private var storageManager
@@ -18,42 +18,46 @@ struct BinderAutoFillSheet: View {
 
     @State private var order: BinderSortOrder = .setNumber
     @State private var setFilter: String?
+    @State private var options = AutoFillOptions()
+    /// Where filling starts; nil for the first empty pocket.
+    @State private var startSlot: Int?
     /// Off by default: filling never makes the binder bigger unless asked to.
     @State private var growToFit = false
-    @State private var unsortedByIdentity: [String: Int] = [:]
+    @State private var availableSets: [String] = []
+    @State private var plan = AutoFillPlan()
+
+    init(container: StorageContainer, startSlot: Int? = nil, onFilled: @escaping (Int?) -> Void) {
+        self.container = container
+        self.onFilled = onFilled
+        _startSlot = State(initialValue: startSlot)
+    }
+
+    /// Everything the plan depends on; it's worked out again when any of these change.
+    private struct PlanInputs: Equatable {
+        var order: BinderSortOrder
+        var set: String?
+        var options: AutoFillOptions
+    }
 
     /// Set checklist binders are locked to their set.
     private var lockedSet: String? { container.linkedSetName }
 
     private var sourceCards: [LorcanaCard] {
         let set = lockedSet ?? setFilter
-        return collectionManager.collectedCards.filter { card in
-            (unsortedByIdentity[CollectionManager.identityKey(for: card)] ?? 0) > 0
-                && (set == nil || card.setName == set)
-        }
+        return collectionManager.collectedCards.filter { set == nil || $0.setName == set }
     }
 
-    private var copiesToPlace: Int {
-        if lockedSet != nil {
-            // One card per empty numbered pocket; extra copies and variants share it.
-            let occupied = storageManager.occupiedSlots(in: container)
-            let slots = sourceCards.compactMap { storageManager.setPocket(for: $0, in: container) }
-            return Set(slots).subtracting(occupied).count
-        }
-        return sourceCards.reduce(0) { $0 + (unsortedByIdentity[CollectionManager.identityKey(for: $1)] ?? 0) }
+    /// Gaps only make sense for one set in number order.
+    private var canLeaveGaps: Bool { setFilter != nil && order == .setNumber }
+
+    private var effectiveOptions: AutoFillOptions {
+        var options = options
+        options.leavesGapsForMissing = options.leavesGapsForMissing && canLeaveGaps
+        return options
     }
 
-    private var freePockets: Int {
-        container.binderLayout.totalSlots - storageManager.occupiedSlots(in: container).count
-    }
-
-    private var availableSets: [String] {
-        let names = Set(collectionManager.collectedCards
-            .filter { (unsortedByIdentity[CollectionManager.identityKey(for: $0)] ?? 0) > 0 }
-            .map(\.setName))
-        let setOrder = BinderSortOrder.catalogSetOrder()
-        return names.sorted { (setOrder[$0] ?? .max, $0) < (setOrder[$1] ?? .max, $1) }
-    }
+    private var freePockets: Int { storageManager.freeSpace(in: container, startingAt: startSlot) ?? 0 }
+    private var pocketsNeeded: Int { storageManager.pocketsNeeded(for: plan, in: container) }
 
     var body: some View {
         NavigationStack {
@@ -61,7 +65,10 @@ struct BinderAutoFillSheet: View {
                 if let lockedSet {
                     Section {
                         LabeledContent("From", value: lockedSet)
-                        LabeledContent("Cards to place", value: "\(copiesToPlace)")
+                        if !container.hasFoilPockets {
+                            Toggle("Use the foil when I have one", isOn: $options.prefersFoil)
+                        }
+                        LabeledContent("Cards to place", value: "\(plan.cards.count)")
                     } header: {
                         Text("Cards")
                     } footer: {
@@ -75,6 +82,10 @@ struct BinderAutoFillSheet: View {
                                 Text(name).tag(Optional(name))
                             }
                         }
+                        Toggle("One of each card", isOn: $options.oneOfEach)
+                        if options.oneOfEach {
+                            Toggle("Use the foil when I have one", isOn: $options.prefersFoil)
+                        }
                     }
 
                     Section("Order") {
@@ -83,19 +94,32 @@ struct BinderAutoFillSheet: View {
                                 Label(order.displayName, systemImage: order.systemImage).tag(order)
                             }
                         }
-                        .pickerStyle(.inline)
-                        .labelsHidden()
+                        StartPocketPicker(layout: container.binderLayout, start: $startSlot)
                     }
 
                     Section {
-                        LabeledContent("Cards to place", value: "\(copiesToPlace)")
-                        LabeledContent("Free pockets", value: "\(freePockets)")
-                        if copiesToPlace > freePockets {
+                        Toggle("Leave pockets for missing cards", isOn: $options.leavesGapsForMissing)
+                            .disabled(!canLeaveGaps)
+                    } footer: {
+                        if canLeaveGaps {
+                            Text("Each missing card's pocket stays empty until you add that card.")
+                        } else {
+                            Text("To use this, choose one set above and arrange by Set & Number.")
+                        }
+                    }
+
+                    Section {
+                        LabeledContent("Cards to place", value: "\(plan.cards.count)")
+                        if !plan.gapNumbers.isEmpty {
+                            LabeledContent("Pockets for missing cards", value: "\(plan.gapNumbers.count)")
+                        }
+                        LabeledContent(startSlot == nil ? "Free pockets" : "Free pockets from there", value: "\(freePockets)")
+                        if pocketsNeeded > freePockets {
                             Toggle("Add sheets so everything fits", isOn: $growToFit)
                         }
                     } footer: {
-                        if copiesToPlace > freePockets && !growToFit {
-                            Text("\(copiesToPlace - freePockets) cards won't fit and will stay unsorted.")
+                        if pocketsNeeded > freePockets && !growToFit {
+                            Text("This needs ^[\(pocketsNeeded - freePockets) more pocket](inflect: true). Cards that don't fit stay unsorted.")
                         }
                     }
                 }
@@ -111,29 +135,47 @@ struct BinderAutoFillSheet: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Fill", action: fill)
                         .bold()
-                        .disabled(copiesToPlace == 0 || (lockedSet == nil && freePockets == 0 && !growToFit))
+                        .disabled(plan.cards.isEmpty || (lockedSet == nil && pocketsNeeded > 0 && freePockets == 0 && !growToFit))
                 }
             }
-            .onAppear {
-                unsortedByIdentity = storageManager.unsortedQuantitiesByIdentity()
+            .onAppear(perform: loadSets)
+            .onChange(of: PlanInputs(order: order, set: setFilter, options: effectiveOptions), initial: true) {
+                plan = storageManager.autoFillPlan(
+                    for: container,
+                    with: sourceCards,
+                    order: order,
+                    setOrder: BinderSortOrder.catalogSetOrder(),
+                    options: effectiveOptions
+                )
+            }
+            .onChange(of: options.oneOfEach) { _, oneOfEach in
+                options.prefersFoil = oneOfEach
             }
         }
         .tint(.lorcanaGold)
     }
 
+    private func loadSets() {
+        let unsorted = storageManager.unsortedQuantitiesByIdentity()
+        let names = Set(collectionManager.collectedCards
+            .filter { (unsorted[CollectionManager.identityKey(for: $0)] ?? 0) > 0 }
+            .map(\.setName))
+        let setOrder = BinderSortOrder.catalogSetOrder()
+        availableSets = names.sorted { (setOrder[$0] ?? .max, $0) < (setOrder[$1] ?? .max, $1) }
+    }
+
     private func fill() {
-        if lockedSet == nil, growToFit, copiesToPlace > freePockets {
-            let layout = container.binderLayout
-            let neededSlots = copiesToPlace - freePockets
-            let perSheet = layout.pocketsPerPage * layout.pagesPerSheet
-            storageManager.addSheets((neededSlots + perSheet - 1) / perSheet, to: container)
+        if lockedSet == nil, growToFit, pocketsNeeded > freePockets {
+            storageManager.addSheets(container.binderLayout.sheetsNeeded(for: pocketsNeeded - freePockets), to: container)
         }
         let cards = sourceCards
         let order = order
-        let occupied = storageManager.occupiedSlots(in: container)
+        let options = effectiveOptions
+        let start = startSlot
+        let occupied = storageManager.occupiedSlots(in: container).union(storageManager.heldSlots(in: container))
         let firstFree = lockedSet == nil
-            ? container.binderLayout.firstEmptySlot(occupied: occupied)
-            : cards.compactMap { storageManager.setPocket(for: $0, in: container) }.filter { !occupied.contains($0) }.min()
+            ? container.binderLayout.firstEmptySlot(occupied: occupied, startingAt: start ?? 0)
+            : plan.cards.compactMap { storageManager.setPocket(for: $0, in: container) }.min()
 
         // Turn to the first free pocket while the sheet slides away, then drop the
         // cards in so the cascade happens in view.
@@ -141,7 +183,14 @@ struct BinderAutoFillSheet: View {
         dismiss()
         Task { [storageManager, container] in
             try? await Task.sleep(for: .milliseconds(450))
-            storageManager.autoFill(container, with: cards, order: order, setOrder: BinderSortOrder.catalogSetOrder())
+            storageManager.autoFill(
+                container,
+                with: cards,
+                order: order,
+                setOrder: BinderSortOrder.catalogSetOrder(),
+                options: options,
+                startingAt: start
+            )
         }
     }
 }

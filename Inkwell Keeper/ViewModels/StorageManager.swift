@@ -262,11 +262,14 @@ final class StorageManager {
 
     // MARK: - Room
 
-    /// Copies that still fit: free pockets in a binder, remaining capacity in a box.
+    /// Copies that still fit: free pockets in a binder (from `start` on, not counting
+    /// pockets kept empty), remaining capacity in a box.
     /// Nil means the container has no limit (a box without a capacity set).
-    func freeSpace(in container: StorageContainer) -> Int? {
+    func freeSpace(in container: StorageContainer, startingAt start: Int? = nil) -> Int? {
         if container.kind.usesSlots {
-            return max(0, container.binderLayout.totalSlots - occupiedSlots(in: container).count)
+            let unavailable = occupiedSlots(in: container).union(heldSlots(in: container))
+            let total = container.binderLayout.totalSlots
+            return (min(max(0, start ?? 0), total)..<total).count { !unavailable.contains($0) }
         }
         guard let capacity = container.capacity else { return nil }
         return max(0, capacity - container.cardCount)
@@ -284,9 +287,10 @@ final class StorageManager {
         _ card: LorcanaCard,
         quantity: Int = 1,
         in container: StorageContainer,
-        source: String = "detail"
+        source: String = "detail",
+        startingAt start: Int? = nil
     ) -> Int {
-        let stored = insert(card, quantity: min(quantity, unsortedQuantity(for: card)), into: container)
+        let stored = insert(card, quantity: min(quantity, unsortedQuantity(for: card)), into: container, startingAt: start)
         guard stored > 0 else { return 0 }
         save()
         Analytics.send(.storageCardsStored(count: stored, kind: container.kind.rawValue, source: source))
@@ -296,21 +300,25 @@ final class StorageManager {
     /// Puts cards away even when the collector has no unsorted copies of them: copies
     /// beyond what's unsorted are added to the collection first. Only copies that will
     /// actually fit are added, so a full binder never leaves stray copies in Unsorted.
+    /// In a binder, pockets are filled from `start` on.
     /// Returns how many copies were stored and how many were added to the collection.
     @discardableResult
     func storeAddingToCollection(
         _ picks: [(card: LorcanaCard, quantity: Int)],
         in container: StorageContainer,
-        collection: CollectionManager
+        collection: CollectionManager,
+        startingAt start: Int? = nil
     ) -> (stored: Int, added: Int) {
-        var room = freeSpace(in: container)
+        var room = freeSpace(in: container, startingAt: start)
         var claimedPockets: Set<Int> = []
         var plan: [(card: LorcanaCard, quantity: Int)] = []
         var added = 0
 
         for pick in picks {
             guard canAccept(pick.card, in: container) else { continue }
-            var take = min(pick.quantity, room ?? pick.quantity)
+            // The pocket kept for this card isn't part of the free room.
+            let kept = heldPocket(for: pick.card, in: container).map { claimedPockets.insert($0).inserted ? 1 : 0 } ?? 0
+            var take = min(pick.quantity, room.map { $0 + kept } ?? pick.quantity)
             if let pocket = setPocket(for: pick.card, in: container) {
                 // A checklist pocket holds one card, and two picks can't share it.
                 guard claimedPockets.insert(pocket).inserted else { continue }
@@ -322,37 +330,41 @@ final class StorageManager {
                 collection.addCard(pick.card, quantity: missing, bulkImport: true, source: "storage")
                 added += missing
             }
-            room = room.map { $0 - take }
+            room = room.map { $0 - max(0, take - kept) }
             plan.append((pick.card, take))
         }
 
         if added > 0 {
             collection.finalizeBulkImport()
         }
-        let stored = plan.reduce(0) { $0 + store($1.card, quantity: $1.quantity, in: container, source: "catalog") }
+        let stored = plan.reduce(0) { $0 + store($1.card, quantity: $1.quantity, in: container, source: "catalog", startingAt: start) }
         return (stored, added)
     }
 
     /// Inserts without the owned-quantity check or a save; callers must validate that.
     /// Room is enforced here, so no path can overfill a binder or box.
-    private func insert(_ card: LorcanaCard, quantity requested: Int, into container: StorageContainer) -> Int {
-        let quantity = min(requested, freeSpace(in: container) ?? requested)
-        guard let context = modelContext, quantity > 0, accepts(card, in: container) else { return 0 }
+    private func insert(
+        _ card: LorcanaCard,
+        quantity requested: Int,
+        into container: StorageContainer,
+        startingAt start: Int? = nil
+    ) -> Int {
+        guard let context = modelContext, requested > 0, accepts(card, in: container) else { return 0 }
 
         if container.kind.usesSlots {
             var occupied = occupiedSlots(in: container)
             var stored = 0
-            for _ in 0..<quantity {
-                guard let slot = preferredSlot(for: card, in: container, occupied: occupied) else { break }
-                let item = StoredCard(from: card, quantity: 1, slotIndex: slot)
-                context.insert(item)
-                item.container = container
+            for _ in 0..<requested {
+                guard let slot = preferredSlot(for: card, in: container, occupied: occupied, startingAt: start) else { break }
+                putInPocket(card, slot: slot, binder: container, context: context)
                 occupied.insert(slot)
                 stored += 1
             }
             return stored
         }
 
+        let quantity = min(requested, freeSpace(in: container) ?? requested)
+        guard quantity > 0 else { return 0 }
         let key = CollectionManager.identityKey(for: card)
         if let existing = (container.items ?? []).first(where: {
             $0.identityKey == key && $0.originContainerId == nil && $0.originSlot == nil
@@ -490,13 +502,37 @@ final class StorageManager {
 
     /// Set binders reserve pocket (number − 1) for each card of their set; everything
     /// else takes the first free pocket.
-    private func preferredSlot(for card: LorcanaCard, in binder: StorageContainer, occupied: Set<Int>) -> Int? {
+    private func preferredSlot(
+        for card: LorcanaCard,
+        in binder: StorageContainer,
+        occupied: Set<Int>,
+        startingAt start: Int? = nil
+    ) -> Int? {
         if binder.linkedSetName != nil {
             // Checklist binders: a card goes in its own numbered pocket or not at all.
             guard let slot = setPocket(for: card, in: binder), !occupied.contains(slot) else { return nil }
             return slot
         }
-        return binder.binderLayout.firstEmptySlot(occupied: occupied)
+        if let kept = heldPocket(for: card, in: binder), !occupied.contains(kept) { return kept }
+        return binder.binderLayout.firstEmptySlot(
+            occupied: occupied.union(heldSlots(in: binder)),
+            startingAt: start ?? 0
+        )
+    }
+
+    /// Puts one copy in a pocket, which stops being kept empty. Doesn't save.
+    @discardableResult
+    private func putInPocket(
+        _ card: LorcanaCard,
+        slot: Int,
+        binder: StorageContainer,
+        context: ModelContext
+    ) -> StoredCard {
+        let item = StoredCard(from: card, quantity: 1, slotIndex: slot)
+        context.insert(item)
+        item.container = binder
+        releaseHeldPocket(slot, in: binder)
+        return item
     }
 
     // MARK: - Set checklist binders
@@ -589,7 +625,8 @@ final class StorageManager {
     /// Whether at least one copy of this card could go in right now: allowed, room left,
     /// and — for set binders — its numbered pocket still empty.
     func canAccept(_ card: LorcanaCard, in container: StorageContainer) -> Bool {
-        guard accepts(card, in: container), !isFull(container) else { return false }
+        guard accepts(card, in: container),
+              !isFull(container) || heldPocket(for: card, in: container) != nil else { return false }
         if container.linkedSetName != nil, let slot = setPocket(for: card, in: container) {
             return item(atSlot: slot, in: container) == nil
         }
@@ -601,7 +638,7 @@ final class StorageManager {
         if !accepts(card, in: container) {
             return String(localized: "Only \(container.linkedSetName ?? "") cards")
         }
-        if isFull(container) { return String(localized: "Full") }
+        if isFull(container), heldPocket(for: card, in: container) == nil { return String(localized: "Full") }
         if !canAccept(card, in: container) {
             if upgradeTarget(for: card, in: container) != nil {
                 return String(localized: "Pocket #\(card.cardNumber ?? 0) has the normal copy")
@@ -619,9 +656,7 @@ final class StorageManager {
               item(atSlot: slot, in: binder) == nil,
               binder.linkedSetName == nil || setPocket(for: card, in: binder) == slot,
               unsortedQuantity(for: card) > 0 else { return false }
-        let item = StoredCard(from: card, quantity: 1, slotIndex: slot)
-        context.insert(item)
-        item.container = binder
+        putInPocket(card, slot: slot, binder: binder, context: context)
         save()
         Analytics.send(.storageCardsStored(count: 1, kind: binder.kind.rawValue, source: "pocket"))
         return true
@@ -657,6 +692,7 @@ final class StorageManager {
         for copy in moving {
             copy.slotIndex = slot
         }
+        releaseHeldPocket(slot, in: binder)
         save()
     }
 
@@ -664,7 +700,10 @@ final class StorageManager {
     func compact(_ binder: StorageContainer) {
         let items = binder.items ?? []
         // One entry per pocket, so a stack doesn't count as several pockets.
-        let map = BinderLayout.compactionMap(occupied: Array(Set(items.compactMap(\.slotIndex))))
+        let map = BinderLayout.compactionMap(
+            occupied: Array(Set(items.compactMap(\.slotIndex))),
+            held: heldSlots(in: binder)
+        )
         for item in items {
             if let slot = item.slotIndex, let newSlot = map[slot] {
                 item.slotIndex = newSlot
@@ -673,36 +712,83 @@ final class StorageManager {
         save()
     }
 
-    /// Fills free pockets with unsorted copies of `cards`, in the chosen order.
+    /// Works out what auto-fill would put in `binder` from the unsorted copies of `cards`.
+    func autoFillPlan(
+        for binder: StorageContainer,
+        with cards: [LorcanaCard],
+        order: BinderSortOrder,
+        setOrder: [String: Int],
+        options: AutoFillOptions = AutoFillOptions()
+    ) -> AutoFillPlan {
+        let unsorted = unsortedQuantitiesByIdentity()
+        var seen: Set<String> = []
+        let available = cards.filter { card in
+            let key = CollectionManager.identityKey(for: card)
+            return (unsorted[key] ?? 0) > 0 && seen.insert(key).inserted
+        }
+        let sorted = order.sorted(available, setOrder: setOrder)
+
+        if binder.linkedSetName != nil {
+            return .checklist(sorted: sorted, occupied: occupiedSlots(in: binder), prefersFoil: options.prefersFoil) {
+                setPocket(for: $0, in: binder)
+            }
+        }
+        let sets = Set(sorted.map(\.setName))
+        let gapSet = options.leavesGapsForMissing && order == .setNumber && sets.count == 1 ? sets.first : nil
+        return .openBinder(
+            sorted: sorted,
+            copies: unsorted,
+            inBinder: (binder.items ?? []).map(\.toLorcanaCard),
+            placeholders: binder.placeholders,
+            options: options,
+            gapSet: gapSet,
+            printings: gapSet.map { printings(for: $0) } ?? [:]
+        )
+    }
+
+    /// Free pockets the plan uses up; a card going to the pocket kept for it needs none.
+    func pocketsNeeded(for plan: AutoFillPlan, in binder: StorageContainer) -> Int {
+        guard !binder.placeholders.isEmpty else { return plan.steps.count }
+        return plan.steps.count - Set(plan.cards.compactMap { heldPocket(for: $0, in: binder) }).count
+    }
+
+    /// Fills free pockets with unsorted copies of `cards`, in the chosen order, from
+    /// `start` on. Gaps left for missing cards become pockets kept for them.
     /// Returns the cards that were placed, in placement order, for the drop-in animation.
     @discardableResult
     func autoFill(
         _ binder: StorageContainer,
         with cards: [LorcanaCard],
         order: BinderSortOrder,
-        setOrder: [String: Int]
+        setOrder: [String: Int],
+        options: AutoFillOptions = AutoFillOptions(),
+        startingAt start: Int? = nil
     ) -> [StoredCard] {
         guard let context = modelContext, binder.kind.usesSlots else { return [] }
+        let plan = autoFillPlan(for: binder, with: cards, order: order, setOrder: setOrder, options: options)
         var occupied = occupiedSlots(in: binder)
         var placed: [StoredCard] = []
-        // The stored index only refreshes on save, so count this run's placements here.
-        var placedByIdentity: [String: Int] = [:]
+        // Collected here and saved at the end, so each gap doesn't rewrite the binder.
+        var gaps: [PocketPlaceholder] = []
 
-        for card in order.sorted(cards, setOrder: setOrder) {
-            let key = CollectionManager.identityKey(for: card)
-            let copies = unsortedQuantity(for: card) - placedByIdentity[key, default: 0]
-            for _ in 0..<max(0, copies) {
-                guard let slot = preferredSlot(for: card, in: binder, occupied: occupied) else { break }
-                let item = StoredCard(from: card, quantity: 1, slotIndex: slot)
-                context.insert(item)
-                item.container = binder
+        for step in plan.steps {
+            switch step {
+            case .place(let card):
+                guard let slot = preferredSlot(for: card, in: binder, occupied: occupied, startingAt: start) else { continue }
+                placed.append(putInPocket(card, slot: slot, binder: binder, context: context))
                 occupied.insert(slot)
-                placed.append(item)
-                placedByIdentity[key, default: 0] += 1
+            case .gap(let setName, let number):
+                guard let slot = binder.binderLayout.firstEmptySlot(
+                    occupied: occupied.union(heldSlots(in: binder)),
+                    startingAt: start ?? 0
+                ) else { continue }
+                gaps.append(PocketPlaceholder(slot: slot, setName: setName, cardNumber: number))
+                occupied.insert(slot)
             }
         }
 
-        guard !placed.isEmpty else { return [] }
+        guard !placed.isEmpty || !gaps.isEmpty else { return [] }
+        if !gaps.isEmpty { binder.placeholders += gaps }
         save()
         Analytics.send(.storageBinderAutoFilled(count: placed.count, order: order.rawValue))
         return placed
@@ -720,7 +806,11 @@ final class StorageManager {
         guard let context = modelContext else { return }
         let layout = binder.binderLayout
         let items = binder.items ?? []
+        if binder.placeholders.contains(where: { !layout.contains(slot: $0.slot) }) {
+            binder.placeholders.removeAll { !layout.contains(slot: $0.slot) }
+        }
         var occupied = Set(items.compactMap(\.slotIndex).filter { layout.contains(slot: $0) })
+            .union(heldSlots(in: binder))
         let stranded = Dictionary(grouping: items.filter { $0.slotIndex.map { !layout.contains(slot: $0) } ?? false }) {
             $0.slotIndex ?? 0
         }
@@ -817,7 +907,7 @@ final class StorageManager {
                 var stackBySlot: [Int: String] = [:]
                 // Where each displaced stack went, so its other copies follow it.
                 var relocated: [String: Int] = [:]
-                var allOccupied = Set(items.compactMap(\.slotIndex))
+                var allOccupied = Set(items.compactMap(\.slotIndex)).union(heldSlots(in: container))
                 for item in items.sorted(by: { $0.dateStored < $1.dateStored }) {
                     guard let slot = item.slotIndex else { continue }
                     let key = item.stackKey
@@ -873,6 +963,54 @@ final class StorageManager {
     }
 }
 
+// MARK: - Pockets kept empty
+
+extension StorageManager {
+    /// Pockets that automatic placement must leave alone.
+    func heldSlots(in binder: StorageContainer) -> Set<Int> {
+        guard binder.kind.usesSlots, binder.linkedSetName == nil else { return [] }
+        return Set(binder.placeholders.map(\.slot))
+    }
+
+    /// The pocket being kept for exactly this card, if any.
+    func heldPocket(for card: LorcanaCard, in binder: StorageContainer) -> Int? {
+        guard binder.kind.usesSlots, binder.linkedSetName == nil else { return nil }
+        return binder.placeholders.first { $0.isFor(card) }?.slot
+    }
+
+    /// The card each kept pocket is waiting for, to show as a ghost, keyed by slot.
+    func awaitedCards(in binder: StorageContainer) -> [Int: LorcanaCard] {
+        guard binder.linkedSetName == nil else { return [:] }
+        var awaited: [Int: LorcanaCard] = [:]
+        for (setName, placeholders) in Dictionary(grouping: binder.placeholders, by: \.setName) {
+            guard let setName else { continue }
+            let cards = SetsDataManager.shared.getCardsForSet(setName)
+            for placeholder in placeholders {
+                awaited[placeholder.slot] = cards.first(where: placeholder.isFor)
+            }
+        }
+        return awaited
+    }
+
+    /// Keeps an empty pocket empty, or frees it up again.
+    func toggleHeldPocket(_ slot: Int, in binder: StorageContainer) {
+        guard binder.linkedSetName == nil,
+              binder.binderLayout.contains(slot: slot),
+              item(atSlot: slot, in: binder) == nil else { return }
+        if heldSlots(in: binder).contains(slot) {
+            releaseHeldPocket(slot, in: binder)
+        } else {
+            binder.placeholders.append(PocketPlaceholder(slot: slot))
+        }
+        save()
+    }
+
+    private func releaseHeldPocket(_ slot: Int, in binder: StorageContainer) {
+        guard binder.placeholders.contains(where: { $0.slot == slot }) else { return }
+        binder.placeholders.removeAll { $0.slot == slot }
+    }
+}
+
 // MARK: - Pocket stacks
 
 /// A binder pocket can hold several copies of one card — e.g. "3 normal, 1 foil" —
@@ -923,9 +1061,7 @@ extension StorageManager {
 
         if target > current {
             for _ in current..<target {
-                let copy = StoredCard(from: card, quantity: 1, slotIndex: slot)
-                context.insert(copy)
-                copy.container = binder
+                putInPocket(card, slot: slot, binder: binder, context: context)
             }
         } else {
             let key = CollectionManager.identityKey(for: card)
@@ -972,13 +1108,12 @@ extension StorageManager {
                 !occupied.contains(pocket) && cards.allSatisfy { setPocket(for: $0, in: binder) == pocket } ? pocket : nil
             }
         } else {
-            slot = binder.binderLayout.firstEmptySlot(occupied: occupied)
+            // Together in the pocket kept for this card, else the first free one.
+            slot = preferredSlot(for: first, in: binder, occupied: occupied)
         }
         guard let slot else { return false }
         for card in cards {
-            let copy = StoredCard(from: card, quantity: 1, slotIndex: slot)
-            context.insert(copy)
-            copy.container = binder
+            putInPocket(card, slot: slot, binder: binder, context: context)
         }
         return true
     }
@@ -1253,12 +1388,10 @@ extension StorageManager {
                         }
                         // Checklist binders only take a card back into its own pocket.
                         let fallback = origin.linkedSetName == nil
-                            ? origin.binderLayout.firstEmptySlot(occupied: Set(stackBySlot.keys))
+                            ? origin.binderLayout.firstEmptySlot(occupied: Set(stackBySlot.keys).union(heldSlots(in: origin)))
                             : nil
                         guard let slot = preferred ?? fallback else { break }
-                        let restored = StoredCard(from: card, quantity: 1, slotIndex: slot)
-                        context.insert(restored)
-                        restored.container = origin
+                        putInPocket(card, slot: slot, binder: origin, context: context)
                         stackBySlot[slot] = key
                         copies -= 1
                         returned += 1
@@ -1349,6 +1482,9 @@ extension StorageManager {
                 context.insert(row)
                 room[key, default: 0] -= copies
                 summary.cards += copies
+            }
+            container.placeholders = (saved.placeholders ?? []).filter {
+                container.binderLayout.contains(slot: $0.slot) && stackBySlot[$0.slot] == nil
             }
         }
 
