@@ -152,6 +152,24 @@ struct ChangelogEntry {
 // Add new versions at the top of this array
 private let changelogEntries: [ChangelogEntry] = [
     ChangelogEntry(
+        version: "3.6.2",
+        date: "January 2027",
+        features: [
+            "Choose the pocket where bulk adds and auto-fill start in a binder",
+            "Keep pockets empty on purpose: bulk adds and auto-fill skip them",
+            "Auto-fill with just one of each card, foils first if you like",
+            "Auto-fill can leave empty pockets for the cards you're missing, and each one goes to its own pocket when you add it"
+        ],
+        improvements: [
+            "Settings now shows how many unique cards you own",
+            "Stats opens faster by reusing recent price history"
+        ],
+        bugFixes: [
+            "Total cards and total value in Settings, and the value in the Collection menu, now count every copy you own"
+        ],
+        inProgress: []
+    ),
+    ChangelogEntry(
         version: "3.6.1",
         date: "December 2026",
         features: [
