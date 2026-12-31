@@ -171,7 +171,8 @@ struct SettingsView: View {
     }
 
     private var statsSection: some View {
-        Section("Collection") {
+        let stats = collectionManager.getCollectionStats()
+        return Section("Collection") {
             Button {
                 showingPriceAlerts = true
             } label: {
@@ -181,7 +182,15 @@ struct SettingsView: View {
             HStack {
                 Label("Total Cards", systemImage: "rectangle.stack.fill")
                 Spacer()
-                Text("\(collectionManager.collectedCards.count)")
+                Text(stats.cardCount, format: .number)
+                    .foregroundStyle(.lorcanaGold)
+                    .fontWeight(.semibold)
+            }
+
+            HStack {
+                Label("Unique Cards", systemImage: "square.stack.3d.up.fill")
+                Spacer()
+                Text(stats.uniqueCount, format: .number)
                     .foregroundStyle(.lorcanaGold)
                     .fontWeight(.semibold)
             }
@@ -197,7 +206,7 @@ struct SettingsView: View {
             HStack {
                 Label("Total Value", systemImage: "dollarsign.circle.fill")
                 Spacer()
-                Text(totalCollectionValue)
+                Text(PricingService.formatPrice(stats.totalValue))
                     .foregroundStyle(.lorcanaGold)
                     .fontWeight(.semibold)
             }
@@ -453,11 +462,6 @@ struct SettingsView: View {
     }
 
     // MARK: - Helper Methods
-
-    private var totalCollectionValue: String {
-        let total = collectionManager.collectedCards.compactMap { $0.price }.reduce(0, +)
-        return PricingService.formatPrice(total)
-    }
 
     private func requestReview() {
         if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {

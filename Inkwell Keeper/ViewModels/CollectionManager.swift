@@ -23,6 +23,9 @@ class CollectionManager {
 
     var collectedCards: [LorcanaCard] = []
     var wishlistCards: [LorcanaCard] = []
+    /// Latest market price per printing (`variantAwareId`), handed over by Stats once its price
+    /// history loads, so totals shown elsewhere match the ones on that screen.
+    var livePrices: [String: Double] = [:]
     /// Card key ("name||setName") → total owned quantity (normal + foil), for AI deck building
     var collectedCardQuantities: [String: Int] = [:]
 
@@ -754,8 +757,12 @@ class CollectionManager {
         }
     }
 
-    func getCollectionStats() -> (totalValue: Double, cardCount: Int, rarityBreakdown: [CardRarity: Int]) {
-        guard let context = modelContext else { return (0, 0, [:]) }
+    /// Totals for the whole collection, counting every copy. Follows the same rules as
+    /// `StatsViewModel`, so Settings and the Collection header agree with Stats.
+    func getCollectionStats() -> (totalValue: Double, cardCount: Int, uniqueCount: Int) {
+        // A fetch isn't observable; reading this redraws the totals when the collection changes.
+        _ = collectedCards
+        guard let context = modelContext else { return (0, 0, 0) }
         
         do {
             let descriptor = FetchDescriptor<CollectedCard>(
@@ -763,19 +770,23 @@ class CollectionManager {
             )
             let cards = try context.fetch(descriptor)
             
-            let totalValue = cards.compactMap { $0.price }.reduce(0, +)
-            let cardCount = cards.reduce(0) { $0 + $1.quantity }
-
-            var rarityBreakdown: [CardRarity: Int] = [:]
+            // Live prices are USD only
+            let prices = PortfolioHistoryViewModel.historyMatchesDisplayCurrency ? livePrices : [:]
+            var totalValue = 0.0
+            var cardCount = 0
             for card in cards {
-                let rarity = card.cardRarity
-                rarityBreakdown[rarity, default: 0] += card.quantity
+                let quantity = max(1, card.quantity)
+                cardCount += quantity
+                let livePrice = prices.isEmpty ? nil : prices[card.toLorcanaCard.variantAwareId]
+                if let price = livePrice ?? card.price, price > 0 {
+                    totalValue += price * Double(quantity)
+                }
             }
-            
-            return (totalValue, cardCount, rarityBreakdown)
+
+            return (totalValue, cardCount, cards.count)
 
         } catch {
-            return (0, 0, [:])
+            return (0, 0, 0)
         }
     }
     

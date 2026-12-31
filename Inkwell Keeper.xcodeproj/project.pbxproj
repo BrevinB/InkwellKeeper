@@ -209,6 +209,7 @@
 		4A606643A1D9335E7A70120B /* ShareImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CA7F430112A28FB4022621C /* ShareImageRenderer.swift */; };
 		4E2517F4FD307C3DF1EAA542 /* CloudKitSchemaInitializer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B157168B7FC08A5BA2FC96A4 /* CloudKitSchemaInitializer.swift */; };
 		4E828086B9D10700893E1F95 /* PriceAlertCardPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4163A77904ACAC4424EE8FEC /* PriceAlertCardPicker.swift */; };
+		4F8E5A3AFB7BB250A77ADB72 /* CollectionTotalsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 332731DB2476957E28279ECF /* CollectionTotalsTests.swift */; };
 		501AAF3C2545DF55235693A7 /* PortfolioHistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F51216821FF17628653B7C /* PortfolioHistoryViewModel.swift */; };
 		50597E11048AF006F8F845F8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 93242F4A5019C1D04A3502E5 /* PrivacyInfo.xcprivacy */; };
 		529DE4583C4BFDF9D263E7D3 /* TradeSideSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBE0EB3B25D0218BC93A2F63 /* TradeSideSection.swift */; };
@@ -636,6 +637,7 @@
 		322C5D95D7B11F95103B4212 /* StorageContainerScreen.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StorageContainerScreen.swift; sourceTree = "<group>"; };
 		3236C3DA0DE7F5B85D1B4126 /* StoredInRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoredInRow.swift; sourceTree = "<group>"; };
 		33233037A62E8C2037FE8F37 /* ContainerDraftTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContainerDraftTests.swift; sourceTree = "<group>"; };
+		332731DB2476957E28279ECF /* CollectionTotalsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CollectionTotalsTests.swift; sourceTree = "<group>"; };
 		3340E1A1EA634987F9242042 /* PriceAlertsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PriceAlertsView.swift; sourceTree = "<group>"; };
 		34FE064D459E933C25DF25BB /* SpineShadow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpineShadow.swift; sourceTree = "<group>"; };
 		35322599272AEDCD58EDB4D9 /* BookcaseItemView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BookcaseItemView.swift; sourceTree = "<group>"; };
@@ -1446,6 +1448,7 @@
 				DCAEDAD448A5CC0805E823E9 /* CardListFilterTests.swift */,
 				256DD088DD0A2B1AADFE52EF /* FranchiseWishlistPlannerTests.swift */,
 				0060698BA20BDD58F1D8D51F /* BinderPlacementTests.swift */,
+				332731DB2476957E28279ECF /* CollectionTotalsTests.swift */,
 			);
 			path = "Inkwell KeeperTests";
 			sourceTree = "<group>";
@@ -2155,6 +2158,7 @@
 				8B884D95E5E33F6F31E064A9 /* CardListFilterTests.swift in Sources */,
 				6121B2CD427A5876CA450029 /* FranchiseWishlistPlannerTests.swift in Sources */,
 				165E79DB28C9F94170159FDB /* BinderPlacementTests.swift in Sources */,
+				4F8E5A3AFB7BB250A77ADB72 /* CollectionTotalsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

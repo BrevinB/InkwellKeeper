@@ -112,9 +112,11 @@ fun SettingsScreen() {
             }
 
             FormSection("Collection") {
-                LabeledRow("Total Cards", "${app.collection.collectedCards.size}")
+                val totals = app.collection.totals()
+                LabeledRow("Total Cards", "%,d".format(totals.cards))
+                LabeledRow("Unique Cards", "%,d".format(totals.unique))
                 LabeledRow("Wishlist", "${app.collection.wishlistCards.size}")
-                LabeledRow("Total Value", PricingService.formatPrice(app.collection.collectedRows.sumOf { it.price ?: 0.0 }), valueColor = LorcanaGold)
+                LabeledRow("Total Value", PricingService.formatPrice(totals.value), valueColor = LorcanaGold)
             }
 
             FormSection("Backup & Transfer", footer = "JSON backups use the same format as the iPhone app, so you can move your collection, binders and boxes between devices.") {
