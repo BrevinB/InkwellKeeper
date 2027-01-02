@@ -14,6 +14,8 @@ struct BinderPageView: View {
     /// Every pocket's copies, top card first.
     let stacksBySlot: [Int: [StoredCard]]
     let ghostsBySlot: [Int: LorcanaCard]
+    /// Empty pockets kept that way on purpose.
+    var heldSlots: Set<Int> = []
     let model: BinderViewModel
     let namespace: Namespace.ID
     let onTap: (_ slot: Int, _ occupant: StoredCard?) -> Void
@@ -24,6 +26,10 @@ struct BinderPageView: View {
     /// The foil that could replace a normal copy in a checklist pocket, if one is unsorted.
     var upgradeableFoil: (StoredCard) -> LorcanaCard? = { _ in nil }
     var onUpgrade: (StoredCard) -> Void = { _ in }
+    /// Actions for an empty pocket; nil in set checklists, whose pockets are assigned.
+    var onToggleHeld: ((_ slot: Int) -> Void)?
+    var onAddFrom: (_ slot: Int) -> Void = { _ in }
+    var onAutoFillFrom: (_ slot: Int) -> Void = { _ in }
 
     /// Gap between pockets and around the page edge, in points.
     static let gap: CGFloat = 6
@@ -67,6 +73,7 @@ struct BinderPageView: View {
         let stack = stacksBySlot[slot] ?? []
         let item = stack.first
         let ghost = item == nil ? ghostsBySlot[slot] : nil
+        let isHeld = item == nil && heldSlots.contains(slot)
 
         return Button {
             onTap(slot, item)
@@ -79,7 +86,8 @@ struct BinderPageView: View {
                 isFocused: model.focusedSlot == slot,
                 namespace: namespace,
                 canUpgrade: item.map { upgradeableFoil($0) != nil } ?? false,
-                isSelected: model.isSelecting && item != nil ? stack.allSatisfy { model.selectedItemIds.contains($0.id) } : nil
+                isSelected: model.isSelecting && item != nil ? stack.allSatisfy { model.selectedItemIds.contains($0.id) } : nil,
+                isHeld: isHeld
             )
         }
         .buttonStyle(.plain)
@@ -114,9 +122,22 @@ struct BinderPageView: View {
                 Button("Fill This Pocket", systemImage: "plus.rectangle.portrait") {
                     onTap(slot, nil)
                 }
+                if let onToggleHeld {
+                    if !isHeld {
+                        Button("Add Several from Here", systemImage: "plus.rectangle.on.rectangle") {
+                            onAddFrom(slot)
+                        }
+                        Button("Auto-Fill from Here", systemImage: "wand.and.stars") {
+                            onAutoFillFrom(slot)
+                        }
+                    }
+                    Button(isHeld ? "Stop Keeping Empty" : "Keep Empty", systemImage: isHeld ? "bookmark.slash" : "bookmark") {
+                        onToggleHeld(slot)
+                    }
+                }
             }
         }
-        .accessibilityLabel(pocketLabel(pocket: pocket, stack: stack, ghost: ghost))
+        .accessibilityLabel(pocketLabel(pocket: pocket, stack: stack, ghost: ghost, isHeld: isHeld))
         .accessibilityActions {
             if let item, upgradeableFoil(item) != nil {
                 Button("Upgrade to Foil") { onUpgrade(item) }
@@ -125,7 +146,7 @@ struct BinderPageView: View {
         .accessibilityHint(pocketHint(item: item))
     }
 
-    private func pocketLabel(pocket: Int, stack: [StoredCard], ghost: LorcanaCard?) -> String {
+    private func pocketLabel(pocket: Int, stack: [StoredCard], ghost: LorcanaCard?, isHeld: Bool) -> String {
         let position = "Page \(page + 1), pocket \(pocket + 1)"
         if let item = stack.first {
             guard stack.count > 1 else {
@@ -141,7 +162,7 @@ struct BinderPageView: View {
         if let ghost {
             return "\(position), empty, missing \(ghost.name)"
         }
-        return "\(position), empty"
+        return isHeld ? "\(position), kept empty" : "\(position), empty"
     }
 
     private func pocketHint(item: StoredCard?) -> String {

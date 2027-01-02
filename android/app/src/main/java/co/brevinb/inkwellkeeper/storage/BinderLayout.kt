@@ -84,8 +84,8 @@ data class BinderLayout(
         fun of(pocketsPerPage: Int, sheetCount: Int, isDoubleSided: Boolean) =
             BinderLayout(maxOf(1, pocketsPerPage), maxOf(1, sheetCount), isDoubleSided)
 
-        /** Maps each occupied slot to its new slot when every gap is closed, keeping order. */
-        fun compactionMap(occupied: List<Int>): Map<Int, Int> =
-            occupied.sorted().withIndex().associate { (newSlot, oldSlot) -> oldSlot to newSlot }
+        /** Maps each occupied slot to its new slot when every gap is closed, keeping order and skipping [held] pockets. */
+        fun compactionMap(occupied: List<Int>, held: Set<Int> = emptySet()): Map<Int, Int> =
+            occupied.sorted().zip(generateSequence(0) { it + 1 }.filter { it !in held }.asIterable()).toMap()
     }
 }

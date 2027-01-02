@@ -24,6 +24,8 @@ struct PocketView: View {
     var canUpgrade = false
     /// Whether this card is chosen in select mode; nil when not selecting.
     var isSelected: Bool?
+    /// Kept empty on purpose, so automatic placement skips it.
+    var isHeld = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -67,6 +69,12 @@ struct PocketView: View {
                 RoundedRectangle(cornerRadius: 4)
                     .strokeBorder(Color.white.opacity(0.12), style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
                     .padding(3)
+                if isHeld {
+                    Image(systemName: "bookmark")
+                        .font(.caption)
+                        .foregroundStyle(Color.lorcanaGold.opacity(0.7))
+                        .transition(.scale.combined(with: .opacity))
+                }
             }
 
             // The sleeve's plastic sheen.

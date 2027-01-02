@@ -112,6 +112,7 @@ struct StatsView: View {
                 await portfolio.load(cards: ownedCards())
             }
             .onChange(of: portfolio.livePrices) {
+                collectionManager.livePrices = portfolio.livePrices
                 refreshStats()
             }
             .sheet(isPresented: $showingPaywall) {

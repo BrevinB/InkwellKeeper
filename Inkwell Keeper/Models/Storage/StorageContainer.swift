@@ -38,6 +38,9 @@ final class StorageContainer {
     /// When set, this deck box holds the given deck.
     var linkedDeckId: UUID?
 
+    /// JSON for `placeholders`. Stored as plain data so CloudKit sees one simple field.
+    var placeholdersData: Data?
+
     @Relationship(deleteRule: .cascade, inverse: \StoredCard.container)
     var items: [StoredCard]?
 
@@ -58,6 +61,13 @@ final class StorageContainer {
 
     var binderLayout: BinderLayout {
         BinderLayout(pocketsPerPage: pocketsPerPage, sheetCount: sheetCount, isDoubleSided: isDoubleSided)
+    }
+
+    /// Pockets kept empty on purpose. Unused by set checklists, whose pockets are all
+    /// spoken for.
+    var placeholders: [PocketPlaceholder] {
+        get { placeholdersData.flatMap { try? JSONDecoder().decode([PocketPlaceholder].self, from: $0) } ?? [] }
+        set { placeholdersData = newValue.isEmpty ? nil : try? JSONEncoder().encode(newValue) }
     }
 
     /// Total copies stored here.

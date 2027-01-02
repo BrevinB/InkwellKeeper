@@ -25,6 +25,8 @@ class StorageContainer(
     /** When set, this deck box holds the given deck. */
     var linkedDeckId: String? = null,
     var items: MutableList<StoredCard> = mutableListOf(),
+    /** Pockets kept empty on purpose. Unused by set checklists, whose pockets are all spoken for. */
+    var placeholders: List<PocketPlaceholder> = emptyList(),
 ) {
     var kind: StorageKind
         get() = StorageKind.fromRaw(kindRaw)

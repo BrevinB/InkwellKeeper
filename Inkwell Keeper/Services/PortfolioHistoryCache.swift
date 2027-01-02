@@ -11,6 +11,7 @@
 //  cache hit.
 //
 
+import CryptoKit
 import Foundation
 
 struct PortfolioHistoryCache {
@@ -25,12 +26,22 @@ struct PortfolioHistoryCache {
     }
 
     private struct Payload: Codable {
-        let signature: Int
+        let signature: String
         let savedAt: Date
         let series: [String: [PricingService.PortfolioPricePoint]]
     }
 
-    func load(signature: Int) -> [String: [PricingService.PortfolioPricePoint]]? {
+    /// Identifies a set of printings and quantities. Must be the same on every launch, since it
+    /// is saved with the series — `Hasher` is seeded per launch, so it can't be used here.
+    static func signature(of holdings: [PortfolioHolding]) -> String {
+        let text = holdings
+            .sorted { $0.cardKey < $1.cardKey }
+            .map { "\($0.cardKey)=\($0.quantity)" }
+            .joined(separator: ",")
+        return SHA256.hash(data: Data(text.utf8)).map { ($0 < 16 ? "0" : "") + String($0, radix: 16) }.joined()
+    }
+
+    func load(signature: String) -> [String: [PricingService.PortfolioPricePoint]]? {
         guard let data = try? Data(contentsOf: fileURL),
               let payload = try? JSONDecoder().decode(Payload.self, from: data),
               payload.signature == signature,
@@ -40,7 +51,7 @@ struct PortfolioHistoryCache {
         return payload.series
     }
 
-    func save(series: [String: [PricingService.PortfolioPricePoint]], signature: Int) {
+    func save(series: [String: [PricingService.PortfolioPricePoint]], signature: String) {
         let payload = Payload(signature: signature, savedAt: .now, series: series)
         guard let data = try? JSONEncoder().encode(payload) else { return }
         try? data.write(to: fileURL, options: .atomic)

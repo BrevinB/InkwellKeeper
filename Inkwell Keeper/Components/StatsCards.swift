@@ -177,11 +177,8 @@ struct SetProgressRow: View {
 struct CollectionStatsButton: View {
     @Environment(CollectionManager.self) var collectionManager
 
-    private var stats: (totalValue: Double, cardCount: Int, rarityBreakdown: [CardRarity: Int]) {
-        collectionManager.getCollectionStats()
-    }
-
     var body: some View {
+        let stats = collectionManager.getCollectionStats()
         VStack(alignment: .trailing, spacing: 2) {
             if stats.totalValue > 0 {
                 Text(PricingService.formatPrice(stats.totalValue))

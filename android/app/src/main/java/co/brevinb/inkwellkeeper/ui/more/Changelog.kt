@@ -13,6 +13,25 @@ data class ChangelogEntry(
 // Add new versions at the top of this list (kept in step with iOS WhatsNewView).
 val changelogEntries: List<ChangelogEntry> = listOf(
     ChangelogEntry(
+        version = "3.6.2",
+        date = "January 2027",
+        features = listOf(
+            "Choose the pocket where bulk adds and auto-fill start in a binder",
+            "Keep pockets empty on purpose: bulk adds and auto-fill skip them",
+            "Auto-fill with just one of each card, foils first if you like",
+            "Auto-fill can leave empty pockets for the cards you're missing, and each one goes to its own pocket when you add it",
+            "Stack several copies in one binder pocket, like three normals and a foil, and set how many of each are in it"
+        ),
+        improvements = listOf(
+            "Settings now shows how many unique cards you own"
+        ),
+        bugFixes = listOf(
+            "Total cards and total value in Settings, and the value in the Collection menu, now count every copy you own",
+            "Restoring an iPhone backup now keeps every copy in a stacked pocket"
+        ),
+        inProgress = listOf("Price alerts")
+    ),
+    ChangelogEntry(
         version = "3.6.1",
         date = "December 2026",
         features = listOf(

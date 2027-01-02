@@ -137,8 +137,9 @@ fun CollectionScreen(onScanTapped: () -> Unit) {
                     onClick = { menu = false; nav.navigate(Routes.EXPORT) },
                 )
                 HorizontalDivider()
-                val total = app.collection.collectedRows.sumOf { (it.price ?: 0.0) }
-                val count = app.collection.collectedRows.sumOf { it.quantity }
+                val totals = app.collection.totals()
+                val total = totals.value
+                val count = totals.cards
                 DropdownMenuItem(
                     text = {
                         Column {

@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import co.brevinb.inkwellkeeper.model.CardVariant
 import co.brevinb.inkwellkeeper.model.LorcanaCard
 import co.brevinb.inkwellkeeper.pricing.PricingService
+import co.brevinb.inkwellkeeper.stats.CollectionTotals
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -59,6 +60,13 @@ class CollectionManager(
         revision
         return rows.filter { !it.isWishlisted }
     }
+
+    /** Latest market price per printing, handed over by Stats so other screens show the same totals. */
+    var livePrices: Map<String, Double> by mutableStateOf(emptyMap())
+
+    /** Totals for the whole collection, counting every copy. Live prices are USD only. */
+    fun totals(): CollectionTotals =
+        CollectionTotals.of(collectedRows, if (AppSettings.preferredCurrency == "USD") livePrices else emptyMap())
 
     private fun refresh() {
         val collected = rows.filter { !it.isWishlisted }.sortedByDescending { it.dateAdded }

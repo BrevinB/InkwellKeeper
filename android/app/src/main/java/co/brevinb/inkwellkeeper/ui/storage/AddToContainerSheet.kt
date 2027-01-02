@@ -33,6 +33,7 @@ import co.brevinb.inkwellkeeper.data.SetsDataManager
 import co.brevinb.inkwellkeeper.data.SpoilerSettings
 import co.brevinb.inkwellkeeper.model.CardVariant
 import co.brevinb.inkwellkeeper.model.LorcanaCard
+import co.brevinb.inkwellkeeper.storage.BinderSortOrder
 import co.brevinb.inkwellkeeper.storage.StorageContainer
 import co.brevinb.inkwellkeeper.ui.LocalApp
 import co.brevinb.inkwellkeeper.ui.components.CardImage
@@ -50,8 +51,9 @@ import kotlinx.coroutines.delay
  * that aren't unsorted are added to the collection as they're put away).
  */
 @Composable
-fun AddToContainerSheet(container: StorageContainer, onDismiss: () -> Unit) {
+fun AddToContainerSheet(container: StorageContainer, startingAt: Int? = null, onDismiss: () -> Unit) {
     val app = LocalApp.current
+    var start by remember { mutableStateOf(startingAt) }
     var fromCatalog by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     val picks = remember { mutableStateMapOf<String, Pair<LorcanaCard, Int>>() }
@@ -78,7 +80,8 @@ fun AddToContainerSheet(container: StorageContainer, onDismiss: () -> Unit) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 SegmentedPicker(listOf(false, true), fromCatalog, { fromCatalog = it }, { if (it) "All Cards" else "Unsorted" })
                 SearchBar(query, { query = it }, placeholder = if (fromCatalog) "Search all cards..." else "Search unsorted cards...")
-                app.storage.freeSpace(container)?.let { Text("$it free", style = MaterialTheme.typography.labelMedium, color = Color.Gray) }
+                if (container.kind.usesSlots && container.linkedSetName == null) StartPocketPicker(container.binderLayout, start) { start = it }
+                app.storage.freeSpace(container, start)?.let { Text(if (start == null) "$it free" else "$it free from here on", style = MaterialTheme.typography.labelMedium, color = Color.Gray) }
             }
             LazyColumn(Modifier.weight(1f)) {
                 items(candidates, key = { it.variantAwareId }) { card ->
@@ -115,11 +118,15 @@ fun AddToContainerSheet(container: StorageContainer, onDismiss: () -> Unit) {
             }
             val total = picks.values.sumOf { it.second }
             val toAdd = picks.values.sumOf { (card, q) -> maxOf(0, q - (unsorted[card.identityKey] ?: 0)) }
+            val free = app.storage.freeSpace(container, start)
             Column(Modifier.background(LorcanaDark.copy(alpha = 0.95f)).navigationBarsPadding().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (toAdd > 0) Text("$toAdd card${if (toAdd == 1) "" else "s"} will also be added to your collection.", style = MaterialTheme.typography.labelMedium, color = LorcanaGold)
+                if (start != null && free != null && total > free) Text("Only $free pockets are free from here on. Cards that don't fit won't be added.", style = MaterialTheme.typography.labelMedium, color = LorcanaGold)
                 LorcanaPrimaryButton(
                     onClick = {
-                        app.storage.storeAddingToCollection(picks.values.toList(), container)
+                        // The picks map has no order of its own, so file them the way collectors do.
+                        val sorted = BinderSortOrder.SET_NUMBER.sorted(picks.values.map { it.first }, SetsDataManager.setOrder())
+                        app.storage.storeAddingToCollection(sorted.mapNotNull { picks[it.identityKey] }, container, start)
                         onDismiss()
                     },
                     enabled = total > 0,

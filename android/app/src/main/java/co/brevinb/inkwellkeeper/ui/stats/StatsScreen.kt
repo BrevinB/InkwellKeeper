@@ -87,6 +87,9 @@ fun StatsScreen() {
     val isPro = AppSettings.isProUnlocked
 
     LaunchedEffect(app.collection.collectedCards.size) { portfolio.load(app.collection.collectedRows) }
+    LaunchedEffect(portfolio.livePrices) {
+        if (portfolio.hasLoadedOnce) app.collection.livePrices = portfolio.livePrices
+    }
 
     InkwellScaffold(
         title = "Stats",

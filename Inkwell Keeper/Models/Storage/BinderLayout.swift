@@ -112,11 +112,15 @@ struct BinderLayout: Equatable, Hashable, Sendable {
         return nil
     }
 
-    /// Maps each occupied slot to its new slot when every gap is closed, keeping order.
-    static func compactionMap(occupied: [Int]) -> [Int: Int] {
+    /// Maps each occupied slot to its new slot when every gap is closed, keeping order
+    /// and skipping pockets in `held`.
+    static func compactionMap(occupied: [Int], held: Set<Int> = []) -> [Int: Int] {
         var map: [Int: Int] = [:]
-        for (newSlot, oldSlot) in occupied.sorted().enumerated() {
+        var newSlot = 0
+        for oldSlot in occupied.sorted() {
+            while held.contains(newSlot) { newSlot += 1 }
             map[oldSlot] = newSlot
+            newSlot += 1
         }
         return map
     }
